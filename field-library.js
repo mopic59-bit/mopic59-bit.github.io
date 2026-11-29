@@ -14,7 +14,9 @@
       noMatches: '조건에 맞는 논문이 없습니다. 태그, 검색어 또는 연도를 바꿔보세요.',
       papersPending: '선정 자료를 준비 중입니다.', summaryPending: '핵심 요약을 준비 중입니다.',
       onlineDate: '온라인 공개 {date}', publicationDate: '게재일 {date}', issueDate: '정식 게재 {date}', yearCount: '{count}편', yearCountOne: '{count}편', yearMissing: '연도 미상', original: '원문 ↗', newsPending: '선정 뉴스를 준비 중입니다.',
-      dateMissing: '날짜 미등록', newsSummaryPending: '기사 요약을 준비 중입니다.', readArticle: '기사 읽기 ↗'
+      dateMissing: '날짜 미등록', newsSummaryPending: '기사 요약을 준비 중입니다.', readArticle: '기사 읽기 ↗',
+      allSources: '모든 출처', newsCount: '선정 뉴스 {total}건 중 {visible}건 표시',
+      noNewsMatches: '조건에 맞는 뉴스가 없습니다. 검색어, 연도 또는 출처를 바꿔보세요.'
     },
     en: {
       sortLabel: 'Sort by', sortAdded: 'Date added', sortPublication: 'Publication date',
@@ -28,7 +30,9 @@
       noMatches: 'No papers match these filters. Try another tag, search term, or year.',
       papersPending: 'Selected papers will be added here.', summaryPending: 'A key findings summary will be added here.',
       onlineDate: 'Published online {date}', publicationDate: 'Published {date}', issueDate: 'Journal issue {date}', yearCount: '{count} papers', yearCountOne: '{count} paper', yearMissing: 'Year unavailable', original: 'Full text ↗', newsPending: 'Selected news will be added here.',
-      dateMissing: 'Date unavailable', newsSummaryPending: 'An article summary will be added here.', readArticle: 'Read article ↗'
+      dateMissing: 'Date unavailable', newsSummaryPending: 'An article summary will be added here.', readArticle: 'Read article ↗',
+      allSources: 'All sources', newsCount: 'Showing {visible} of {total} selected news articles',
+      noNewsMatches: 'No news matches these filters. Try another search term, year, or source.'
     }
   };
   var tagLabelsEn = {
@@ -49,15 +53,18 @@
   function tagLabel(tag) { return language() === 'en' ? tagLabelsEn[tag] || tag : tag; }
 
   function start() {
+    var library = window.researchLibrary || {};
+    startPapers(library);
+    startNews(library);
+  }
+
+  function startPapers(library) {
     var tagList = document.getElementById('topic-tags');
     var searchInput = document.getElementById('topic-search');
     var yearSelect = document.getElementById('topic-year');
     var countNode = document.getElementById('topic-count');
     var paperList = document.getElementById('topic-papers');
-    var newsList = document.getElementById('topic-news');
-    if (!tagList || !searchInput || !yearSelect || !countNode || !paperList || !newsList) return;
-
-    var library = window.researchLibrary || {};
+    if (!tagList || !searchInput || !yearSelect || !countNode || !paperList) return;
     var defaultTags = ['ALL', 'AML', '림프종', '신경모세포종', '뇌종양', '기타 고형암', '비악성 혈액질환', 'CAR-T', '항체·면역치료', '표적치료', '조혈모세포이식', '지지요법'];
     var papers = (Array.isArray(library.papers) ? library.papers : []).filter(isRecord).map(function (record, index) {
       return {
@@ -94,7 +101,9 @@
     var years = unique(papers.map(function (paper) { return paper.year; })).sort(function (a, b) { return Number(b) - Number(a); });
     var latestAdded = papers.map(function (paper) { return paper.addedOn; }).filter(Boolean).sort().reverse()[0] || '';
     var recentNav = element('p', 'paper-recent-links');
-    tagList.parentNode.insertBefore(recentNav, tagList);
+    var recentMount = document.getElementById('paper-recent-controls');
+    if (recentMount) recentMount.appendChild(recentNav);
+    else tagList.parentNode.insertBefore(recentNav, tagList);
     var state = { tag: '', q: '', year: '', added: '', sort: 'publication' };
     var sortPanel = element('div', 'paper-sort');
     var sortControls = element('div', 'paper-sort-controls');
@@ -116,12 +125,13 @@
     var sortNote = element('p', 'count paper-sort-note');
     sortPanel.appendChild(sortControls);
     sortPanel.appendChild(sortNote);
-    tagList.parentNode.insertBefore(sortPanel, tagList);
+    var sortMount = document.getElementById('paper-sort-controls');
+    if (sortMount) sortMount.appendChild(sortPanel);
+    else tagList.parentNode.insertBefore(sortPanel, tagList);
 
     renderYears();
     readQuery();
     renderPapers();
-    renderNews();
 
     searchInput.addEventListener('input', function () {
       state.q = searchInput.value;
@@ -145,7 +155,6 @@
     window.addEventListener('lab-language-change', function () {
       renderYears();
       renderPapers();
-      renderNews();
     });
 
     function renderYears() {
@@ -314,25 +323,136 @@
       return button;
     }
 
+  }
+
+  function startNews(library) {
+    var newsList = document.getElementById('topic-news');
+    if (!newsList) return;
+    var searchInput = document.getElementById('news-search');
+    var yearSelect = document.getElementById('news-year');
+    var sourceSelect = document.getElementById('news-source');
+    var countNode = document.getElementById('news-count');
+    var news = (Array.isArray(library.news) ? library.news : []).filter(isRecord).map(function (record) {
+      var date = validDate(record.date);
+      return {
+        title: value(record.title),
+        titleEn: value(record.titleEn),
+        publisher: value(record.publisher) || value(record.source) || value(record.publisherEn) || value(record.sourceEn),
+        publisherEn: value(record.publisherEn) || value(record.sourceEn),
+        date: date,
+        year: validYear(record.year) || date.slice(0, 4),
+        summary: value(record.summary),
+        summaryEn: value(record.summaryEn),
+        url: safeUrl(record.url) || safeUrl(record.link)
+      };
+    }).sort(newestFirst);
+    var years = unique(news.map(function (item) { return item.year; })).sort(function (a, b) { return Number(b) - Number(a); });
+    var sources = unique(news.map(function (item) { return item.publisher; }));
+    var state = { q: '', year: '', source: '' };
+
+    readQuery();
+    renderOptions();
+    renderNews();
+
+    if (searchInput) searchInput.addEventListener('input', function () {
+      state.q = searchInput.value;
+      applyFilters();
+    });
+    if (yearSelect) yearSelect.addEventListener('change', function () {
+      state.year = yearSelect.value;
+      applyFilters();
+    });
+    if (sourceSelect) sourceSelect.addEventListener('change', function () {
+      state.source = sourceSelect.value;
+      applyFilters();
+    });
+    var resetButton = document.getElementById('news-reset');
+    if (resetButton) resetButton.addEventListener('click', function () {
+      state = { q: '', year: '', source: '' };
+      syncControls();
+      applyFilters();
+    });
+    window.addEventListener('popstate', function () {
+      readQuery();
+      renderNews();
+    });
+    window.addEventListener('lab-language-change', function () {
+      renderOptions();
+      renderNews();
+    });
+
+    function syncControls() {
+      if (searchInput) searchInput.value = state.q;
+      if (yearSelect) yearSelect.value = state.year;
+      if (sourceSelect) sourceSelect.value = state.source;
+    }
+
+    function readQuery() {
+      var params = new URL(window.location.href).searchParams;
+      var year = params.get('year') || '';
+      var source = params.get('source') || '';
+      state = { q: params.get('q') || '', year: years.indexOf(year) >= 0 ? year : '', source: sources.indexOf(source) >= 0 ? source : '' };
+      syncControls();
+    }
+
+    function sourceLabel(source) {
+      var item = news.find(function (record) { return record.publisher === source; });
+      return item ? localized(item, 'publisher') || source : source;
+    }
+
+    function renderOptions() {
+      if (yearSelect) {
+        yearSelect.replaceChildren();
+        var allYears = element('option', '', t('allYears'));
+        allYears.value = '';
+        yearSelect.appendChild(allYears);
+        years.forEach(function (year) {
+          var option = element('option', '', t('year', { year: year }));
+          option.value = year;
+          yearSelect.appendChild(option);
+        });
+      }
+      if (sourceSelect) {
+        sourceSelect.replaceChildren();
+        var allSources = element('option', '', t('allSources'));
+        allSources.value = '';
+        sourceSelect.appendChild(allSources);
+        sources.slice().sort(function (a, b) {
+          return sourceLabel(a).localeCompare(sourceLabel(b), language(), { sensitivity: 'base', numeric: true });
+        }).forEach(function (source) {
+          var option = element('option', '', sourceLabel(source));
+          option.value = source;
+          sourceSelect.appendChild(option);
+        });
+      }
+      syncControls();
+    }
+
+    function applyFilters() {
+      renderNews();
+      var url = new URL(window.location.href);
+      ['q', 'year', 'source'].forEach(function (key) {
+        if (state[key]) url.searchParams.set(key, state[key]);
+        else url.searchParams.delete(key);
+      });
+      url.hash = 'news';
+      try { window.history.replaceState(window.history.state, '', url.href); } catch (error) { /* File previews may restrict history updates. */ }
+    }
+
     function renderNews() {
-      var news = (Array.isArray(library.news) ? library.news : []).filter(isRecord).map(function (record) {
-        return {
-          title: value(record.title),
-          titleEn: value(record.titleEn),
-          publisher: value(record.publisher) || value(record.source),
-          publisherEn: value(record.publisherEn) || value(record.sourceEn),
-          date: validDate(record.date),
-          summary: value(record.summary),
-          summaryEn: value(record.summaryEn),
-          url: safeUrl(record.url) || safeUrl(record.link)
-        };
-      }).sort(newestFirst);
+      var query = state.q.trim().toLocaleLowerCase();
+      var visible = news.filter(function (item) {
+        if (state.year && item.year !== state.year) return false;
+        if (state.source && item.publisher !== state.source) return false;
+        return !query || [item.title, item.titleEn, item.summary, item.summaryEn, item.publisher, item.publisherEn].join(' ').toLocaleLowerCase().indexOf(query) >= 0;
+      });
+      if (countNode) countNode.textContent = t('newsCount', { total: news.length, visible: visible.length });
       newsList.replaceChildren();
-      if (!news.length) {
-        newsList.appendChild(element('p', 'empty news-empty', t('newsPending')));
+      if (!visible.length) {
+        newsList.appendChild(element('p', 'empty news-empty', t(news.length ? 'noNewsMatches' : 'newsPending')));
         return;
       }
-      news.forEach(function (item) {
+      visible.forEach(function (item) {
         var article = element('article', 'news-item');
         var heading = element('h3');
         heading.appendChild(linkOrText(localized(item, 'title') || t('untitled'), item.url));

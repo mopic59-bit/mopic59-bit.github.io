@@ -245,6 +245,42 @@
     "ko": "개인 논문과 뉴스 | 이재민",
     "en": "Personal Publications & News | Jae Min Lee"
   },
+  "page.publicationsTitle": {
+    "ko": "소아혈액종양 주요 논문 | 이재민",
+    "en": "Selected Publications | Jae Min Lee"
+  },
+  "page.newsTitle": {
+    "ko": "소아혈액종양 뉴스 | 이재민",
+    "en": "Pediatric Hematology & Oncology News | Jae Min Lee"
+  },
+  "sidebar.menu": { "ko": "메뉴", "en": "Menu" },
+  "sidebar.open": { "ko": "메뉴 열기", "en": "Open menu" },
+  "sidebar.close": { "ko": "메뉴 닫기", "en": "Close menu" },
+  "sidebar.home": { "ko": "홈", "en": "Home" },
+  "sidebar.research": { "ko": "연구", "en": "Research" },
+  "sidebar.practice": { "ko": "진료", "en": "Clinical practice" },
+  "sidebar.profile": { "ko": "소개", "en": "Profile" },
+  "sidebar.specialIssue": { "ko": "Special Issue", "en": "Special Issue" },
+  "sidebar.clinical": { "ko": "진료 도구", "en": "Clinical tools" },
+  "sidebar.filter": { "ko": "필터", "en": "Filters" },
+  "sidebar.search": { "ko": "검색", "en": "Search" },
+  "sidebar.browse": { "ko": "둘러보기", "en": "Browse" },
+  "sidebar.paperViews": { "ko": "논문 보기", "en": "Browse papers" },
+  "sidebar.allPapers": { "ko": "모든 논문", "en": "All papers" },
+  "sidebar.recentPapers": { "ko": "최근 추가", "en": "Recently added" },
+  "sidebar.paperFilters": { "ko": "주제·연도 필터", "en": "Topic & year filters" },
+  "sidebar.newsViews": { "ko": "뉴스 보기", "en": "Browse news" },
+  "sidebar.allNews": { "ko": "모든 뉴스", "en": "All news" },
+  "sidebar.newsFilters": { "ko": "매체·연도 필터", "en": "Source & year filters" },
+  "sidebar.personalNews": { "ko": "개인 뉴스", "en": "Personal news" },
+  "sidebar.skip": { "ko": "본문으로 바로가기", "en": "Skip to content" },
+  "nav.clinical": { "ko": "진료 도구", "en": "Clinical Tools" },
+  "news.searchLabel": { "ko": "뉴스 검색", "en": "Search news" },
+  "news.searchPlaceholder": { "ko": "뉴스 제목·요약·매체 검색", "en": "Search titles, summaries or sources" },
+  "news.yearLabel": { "ko": "뉴스 발행 연도", "en": "Publication year" },
+  "news.sourceLabel": { "ko": "뉴스 매체", "en": "News source" },
+  "news.allSources": { "ko": "모든 매체", "en": "All sources" },
+  "news.filters": { "ko": "뉴스 필터", "en": "News filters" },
   "page.description": {
     "ko": "이재민의 개인 연구 홈페이지. 소아혈액종양 진료 분야, 논문 목록과 ChatGPT 기반 연구 도구.",
     "en": "The personal research website of Jae Min Lee: pediatric hematology and oncology, publications, and research tools developed with ChatGPT."
@@ -313,7 +349,8 @@
     document.querySelectorAll('[data-language]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.getAttribute('data-language') === language));
     });
-    var pageTitle = t(document.body.getAttribute('data-page') === 'archive' ? 'page.archiveTitle' : 'page.homeTitle');
+    var pageTitles = { home: 'page.homeTitle', archive: 'page.archiveTitle', publications: 'page.publicationsTitle', news: 'page.newsTitle' };
+    var pageTitle = t(pageTitles[document.body.getAttribute('data-page')] || 'page.homeTitle');
     document.title = pageTitle;
     [['name', 'description', t('page.description')], ['property', 'og:title', pageTitle], ['property', 'og:description', t('page.ogDescription')], ['property', 'og:site_name', t('page.homeTitle')], ['property', 'og:image:alt', t('about.imageAlt')], ['property', 'og:locale', language === 'en' ? 'en_US' : 'ko_KR']].forEach(function (item) {
       var node = document.querySelector('meta[' + item[0] + '="' + item[1] + '"]');
@@ -324,7 +361,7 @@
       if (!href || href.charAt(0) === '#') return;
       try {
         var url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin || !/(?:^|\/)(?:index|personal)\.html$/.test(url.pathname)) return;
+        if (url.origin !== window.location.origin || !/(?:^|\/)(?:index|personal|publications|news)\.html$/.test(url.pathname)) return;
         url.searchParams.set('lang', language);
         link.setAttribute('href', url.href);
       } catch (error) { /* Keep the original link if it cannot be parsed. */ }
