@@ -49,3 +49,14 @@ html{scroll-padding-top:32px}body{background:#fff;color:#173b64;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-sidebar{transition:none}}
 
+
+/* Keep selectable topic tags visible at the top; native details preserves user toggle state. */
+.collection-toolbar>.publication-topics{margin:0 0 22px}
+.publication-topics>summary{padding:13px 16px;line-height:1.6}
+.publication-topics>summary:hover{background:#f1f7fe}
+.publication-topics>summary:focus-visible{outline:3px solid #4197eb;outline-offset:3px}
+.topic-panel-toggle{float:right;margin-left:16px;color:#176bc2;font-size:13px;font-weight:500}
+.publication-topics .topics-expand{display:none}
+.publication-topics:not([open]) .topics-expand{display:inline}
+.publication-topics:not([open]) .topics-collapse{display:none}
+.publication-topics .topic-tags{max-height:220px;scrollbar-width:thin}
