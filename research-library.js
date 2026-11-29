@@ -6268,6 +6268,18 @@ window.researchLibrary = {
     }
   ],
   "news": [
+    {
+      "reportId": "2026-11-30-NHI-36867",
+      "url": "https://www.law.go.kr/lsRvsDocListP.do?lsId=002813",
+      "title": "12월 1일부터 희귀·중증난치질환 급여 본인부담률 10%→7%",
+      "titleEn": "Korea lowers copayments for designated rare and intractable diseases to 7% from December 1",
+      "date": "2026-11-30",
+      "publisher": "법제처 국가법령정보센터",
+      "publisherEn": "Korean Law Information Center",
+      "summary": "11월 30일 공포된 대통령령 제36867호에 따라, 산정특례에 등록된 희귀·중증난치질환자가 등록 질환으로 진료받을 때 12월 1일 진료분부터 건강보험 급여 본인부담률이 10%에서 7%로 낮아집니다. 기존 등록자는 별도 신청이 필요 없으며, 비급여와 입원 식대는 인하 대상이 아닙니다.",
+      "summaryEn": "Presidential Decree No. 36867, promulgated on November 30, lowers the copayment from 10% to 7% for covered care for the registered condition beginning December 1, 2026. Existing registrants do not need to reapply. Noncovered services and inpatient meals are unchanged.",
+      "relatedUrl": "https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1492645&mid=a10503010100"
+    },
     {"reportId": "2026-11-28-N03", "url": "https://medigatenews.com/news/379928785", "title": "김윤 의원 달빛어린이병원 수만 늘려선 한계…소아의료 야간 대기비용 보상해야", "titleEn": "Proposal to compensate standby capacity for nighttime pediatric care", "date": "2026-11-27", "publisher": "메디게이트뉴스", "publisherEn": "Medi:Gate News", "summary": "야간 소아진료 인력과 시설의 대기 비용을 보상하자는 제안을 다뤘습니다. 확정된 급여 변경은 아닙니다.", "summaryEn": "The article covers a proposal to compensate standby staffing and facilities for nighttime pediatric care. It is not an enacted reimbursement change."},
     {"reportId": "2026-11-28-N01", "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3044862", "title": "소아암에서 간암·췌장암까지…국립암센터 양성자 치료 20년, 달라진 질문", "titleEn": "Twenty years of proton therapy at Korea’s National Cancer Center", "date": "2026-11-28", "publisher": "청년의사", "publisherEn": "The Young Doctors", "summary": "국립암센터 양성자치료센터장 인터뷰로, 소아암에서 다른 암종으로 치료 적용이 확대된 과정과 장비 도입 계획을 다룹니다.", "summaryEn": "An interview discusses the expansion of proton therapy beyond pediatric cancer and plans for new equipment."},
     {"reportId": "2026-11-26-N01", "url": "https://www.medigatenews.com/news/2904155707", "title": "법정대리인 없어도 위급환자 진료 가능…응급의료 동의 절차 명확화", "titleEn": "Korea clarifies consent procedures for emergency care", "summary": "의사결정능력이 없는 위급환자의 응급진료가 법정대리인 부재나 동의 거부 등으로 지연될 우려가 있을 때 적용하는 동의 절차가 구체화됐다고 보도했습니다. 같은 사안을 청년의사도 보도했습니다.", "summaryEn": "The outlets reported that Korea clarified consent procedures when absence or refusal of a legal representative could delay emergency care for a critically ill patient without decision-making capacity.", "date": "2026-11-25", "publisher": "메디게이트뉴스 · 청년의사", "publisherEn": "Medi:Gate News · The Young Doctors", "relatedUrl": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3044877"},
