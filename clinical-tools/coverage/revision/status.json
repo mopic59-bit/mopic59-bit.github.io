@@ -7,126 +7,93 @@
     "sourceUrl": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283320"
   },
   "lastSuccessfulCheckAt": "2026-11-28T23:25:51.143357+00:00",
-  "pending": null,
-  "lastAttemptAt": "2026-11-28T23:25:51.143357+00:00",
+  "pending": {
+    "fingerprint": "cf3c4f315d0f1d2a59e94e74ca1e771bad5f0e397dffb08aa8ee40768486e9b4",
+    "detectedAt": "2026-11-30T23:11:30.022270+00:00",
+    "changeCount": 1,
+    "governingChange": true,
+    "reportPath": "revision/pending/cf3c4f315d0f1d2a59e94e74ca1e771bad5f0e397dffb08aa8ee40768486e9b4/changes.json",
+    "observationPath": "revision/pending/cf3c4f315d0f1d2a59e94e74ca1e771bad5f0e397dffb08aa8ee40768486e9b4/observation.json"
+  },
+  "lastAttemptAt": "2026-11-30T23:11:30.022270+00:00",
   "observed": {
-    "id": "2100000283320",
-    "notice": "2026-162",
-    "issuedDate": "2026-07-30",
-    "effectiveDate": "2026-07-31",
-    "sourceUrl": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000283320",
-    "discoveryUrl": "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EB%B3%B8%EC%9D%B8%EC%9D%BC%EB%B6%80%EB%B6%80%EB%8B%B4%EA%B8%88%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B8%B0%EC%A4%80",
-    "annexCount": 15,
-    "secondary": [
+    "notice": "2026-243",
+    "issuedDate": "2026-11-30",
+    "effectiveDate": "2026-12-01",
+    "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1492709",
+    "category": "governing_notice",
+    "changedSections": [
+      "제5조",
+      "별지 제2호서식",
+      "별첨 2"
+    ],
+    "summary": "제5조 희귀·중증난치 급여 본인부담률 10%→7% 및 시행령 인용 조문 정비. 별지 제2호 등록 신청서 개정. 별첨 2 관상동맥 스텐트 삽입술 M6500–M6505, 관상동맥 내 쇄석술 M6573·M6574 추가. 신구대비표상 상병 및 약제성분 항목은 동일.",
+    "attachmentSources": [
       {
-        "id": "1491466",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」일부개정",
-        "notice": "2026-162호",
-        "postedDate": "2026-07-30",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2026-162호 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 제2026-101호, 2026.4.29.)을 다음과 같이 개정·발령합니다. 2026년 7월 30일 보건복지부장관 ○ 주요 개정 사항: 심장질환 수술명·수술코드 신설 ○ 시행일: 2026. 7. 31.",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1491466"
+        "kind": "governing_notice",
+        "format": "hwpx",
+        "sha256": "df0cb14ca2e23945c5d214cd8c9de3ea0ecac0338f3beaa33c1862c89b7f26e7",
+        "bytes": 64394,
+        "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=1",
+        "archivePath": "revision/pending/cf3c4f315d0f1d2a59e94e74ca1e771bad5f0e397dffb08aa8ee40768486e9b4/mohw-2026-243.hwpx"
       },
       {
-        "id": "1491103",
-        "title": "[지침] 「본인일부부담금 산정특례에 관한 기준」질의응답 개정본",
-        "notice": "",
-        "postedDate": "2026-07-01",
-        "category": "supplement",
-        "summary": "「본인일부부담금 산정특례에 관한 기준」질의응답 개정본을 붙임과 같이 게시하오니, 업무에 참고하시기 바랍니다. ○ 개선내용 - 만성골수성백혈병의 질환 특성을 고려하여 만성골수성백혈병 재등록 기준 개선 - ‘산정특례제도 질의응답’에 만성골수성백혈병(C92.1)의 경우 24개월 이내 항암제 처방이력 등이 있는 경우 재등록 할 수 있도록 하는 내용 추가 ○ 적용일자 - ’26. 7. 1. 시행",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1491103"
+        "kind": "governing_notice",
+        "format": "pdf",
+        "sha256": "1d6948a00cd896190917efa7407a87ce2c4c02a43cc328252042d4cb65fb6a79",
+        "bytes": 363235,
+        "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=2",
+        "distributionCopySHA256Match": true,
+        "distributionSourceUrl": "https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47818&attachNo=427416&mode=download",
+        "archivePath": "revision/pending/cf3c4f315d0f1d2a59e94e74ca1e771bad5f0e397dffb08aa8ee40768486e9b4/mohw-2026-243.pdf"
       },
       {
-        "id": "1490370",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」일부개정",
-        "notice": "2026-101호",
-        "postedDate": "2026-04-29",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2026-101호 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 제2026-79호, 2026.3.31.)을 다음과 같이 개정·발령합니다. 2026년 4월 29일 보건복지부장관 ○ 주요 개정 사항: 심장질환 수술명·수술코드 신설 ○ 시행일: 2026. 5. 1.",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1490370"
+        "kind": "supplement_qa",
+        "format": "hwpx",
+        "sha256": "32e81e69830855171bc87a93cea25f2d3e4fd1d327a31c74112f6d4f68bf13ec",
+        "bytes": 642529,
+        "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=3"
       },
       {
-        "id": "1489910",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」일부개정",
-        "notice": "2026-79호",
-        "postedDate": "2026-03-31",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2026-79호 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 제2025-231호, 2025.12.30.)을 다음과 같이 개정·발령합니다. 2026년 3월 31일 보건복지부장관 ○ 주요 개정 사항: 심장질환 상병명·수술코드 변경 ○ 시행일: 2026. 4. 1.",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1489910"
+        "kind": "supplement_qa",
+        "format": "pdf",
+        "sha256": "637d51bd6446408594b2daf797362f972b1e95908913848e80ed159b19a353f1",
+        "bytes": 1044155,
+        "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=4",
+        "distributionCopySHA256Match": true,
+        "distributionSourceUrl": "https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47818&attachNo=427417&mode=download"
       },
       {
-        "id": "1488427",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」일부개정",
-        "notice": "2025-231호",
-        "postedDate": "2025-12-30",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2025 - 231호 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 2025-199호, 2025.11.28.)을 다음과 같이 개정·발령합니다. 2025년 12월 30일 보건복지부장관 「본인일부부담금 산정특례에 관한 기준」일부개정 본인일부부담금 산정특례에 관한 기준 일부를 다음과 같이 개정한다. [별표4], [별표4의2]를 별지와 같이 한다...",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1488427"
+        "kind": "supplement_qa_summary",
+        "format": "hwpx",
+        "sha256": "57cfb03c4a58bdc6dbec2b727eb99044a93de68e112aaecb0b0f2d019ecdf3eb",
+        "bytes": 69632,
+        "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=5"
       },
       {
-        "id": "1488067",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」일부개정",
-        "notice": "보건복지부 고시 제2025-199호",
-        "postedDate": "2025-11-28",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2025-199호 「국민건강보험법 시행령」 제19조제1항 및 [별표2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 제2024-275호, 2024.12.27)을 다음과 같이 개정·발령합니다. 2025년 11월 28일 보건복지부장관",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1488067"
-      },
-      {
-        "id": "1484098",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」일부개정",
-        "notice": "고시: 2024-275호",
-        "postedDate": "2024-12-27",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2024 - 275호 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 2023-286호, 2023.12.28.)을 다음과 같이 개정 고시합니다. 2024년 12월 27일 보건복지부장관 「본인일부부담금 산정특례에 관한 기준」일부개정 본인일부부담금 산정특례에 관한 기준 일부를 다음과 같이 개정한다. 제7조제3항 중 “30일 이후”를 “3..",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1484098"
-      },
-      {
-        "id": "1479557",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」 일부개정",
-        "notice": "2023-286호",
-        "postedDate": "2023-12-28",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2023-286호 「본인일부부담금 산정특례에 관한 기준」 일부개정 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 제2023-269호, 2023.12.26.)을 다음과 같이 개정·발령합니다. 2023년 12월 28일 보건복지부장관 ○ 주요내용 - 요양급여 행위 목록 개정·신설 등에 따라 산정특례 대상 목록 개정(안 [별첨 1]..",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1479557"
-      },
-      {
-        "id": "1479490",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」 일부개정",
-        "notice": "2023-269호",
-        "postedDate": "2023-12-26",
-        "category": "governing_notice",
-        "summary": "보건복지부 고시 제2023 - 269호 「본인일부부담금 산정특례에 관한 기준」 일부개정 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 2023-100호, 2023.5.31.)을 다음과 같이 개정 고시합니다. 2023년 12월 26일 보건복지부장관 ○ 주요내용 - 신규 산정특례 희귀질환 목록 추가(안 [별표4]) - 간질환에 의한 응고인자 결핍 상병 재분류(안 [별표..",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1479490"
-      },
-      {
-        "id": "376496",
-        "title": "[고시] 「본인일부부담금 산정특례에 관한 기준」 일부개정",
-        "notice": "2023-100호",
-        "postedDate": "2023-05-31",
-        "category": "governing_notice",
-        "summary": "「본인일부부담금 산정특례에 관한 기준」 고시 일부개정 「국민건강보험법 시행령」제19조제1항 및 [별표 2]에 의한 「본인일부부담금 산정특례에 관한 기준」(보건복지부 고시 제2022-294호, 2022.12.27.)을 다음과 같이 개정발령합니다. 2023년 5월 31일 보건복지부장관 ○ 주요내용 - 산정특례 대상 심장질환 수술명(수술코드) (안 [별첨 2]) ○ 시행일 : 2023. 6. 1. ○ 문의..",
-        "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=376496"
+        "kind": "supplement_qa_summary",
+        "format": "pdf",
+        "sha256": "664ffd8e807e030bbf7c551fcdeceef816ebcf3f46b945a6e4135ba4e43c08f1",
+        "bytes": 227580,
+        "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=6"
       }
     ]
   },
-  "lastError": null,
-  "checkState": "success",
-  "revisionState": "unchanged",
+  "lastError": "복지부 발령 원문은 제2026-243호이나 국가법령정보센터 이름 기반 조회에서는 제2026-162호가 반환되었습니다. 신 고시 통합 판본의 별표·서식 비교를 완료하지 못했습니다.",
+  "checkState": "partial",
+  "revisionState": "pending",
   "secondary": {
-    "checkedAt": "2026-11-28T23:25:51.143357+00:00",
-    "summary": "복지부 산정특례 제목 검색과 심평원 공식 제목 검색의 뉴스/알림·제도/정책 범위를 확인했습니다. 질의응답·지침과 행정예고는 정식 고시와 구분합니다.",
+    "checkedAt": "2026-11-30T23:11:30.022270+00:00",
+    "summary": "복지부 고시 제목 검색에서 제2026-243호(11월 30일 발령, 12월 1일 시행)를 확인했습니다. 제5조·별지 제2호서식·별첨 2는 승인 대기이며, 검색·표와 반영 기준은 유지합니다. 심평원 공식 제목 검색 뉴스/알림 및 제도/정책 24쪽과 질의응답 1쪽, 기존 공지 본문·첨부 링크를 확인했습니다. 확인한 검색 결과에 제2026-243호 게시물은 없었습니다.",
     "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&keyField=TITLE&keyWord=%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80"
   },
-  "lastPrimaryCheckAt": "2026-11-28T23:25:51.143357+00:00",
+  "lastPrimaryCheckAt": "2026-11-30T23:11:30.022270+00:00",
   "hira": {
     "state": "success",
-    "checkedAt": "2026-11-28T23:27:12.161229+00:00",
+    "checkedAt": "2026-11-30T23:12:46.843757+00:00",
     "officialSearchConfirmed": true,
     "latestSearchCoverageConfirmed": true,
     "comprehensiveSearchConfirmed": true,
-    "summary": "심평원 공식 제목 검색: 고시명 뉴스/알림 30건, 고시명 제도/정책 41건, 산정특례 뉴스/알림 45건, 산정특례 제도/정책 105건. 기존 제2026-162호 공지와 질의응답 제목 검색을 교차 확인했습니다.",
-    "scope": "심평원 공식 통합검색의 고시명·산정특례 제목 검색 중 뉴스/알림 및 제도/정책 전 페이지에 한함",
     "groups": [
       {
         "queryType": "exact",
@@ -201,8 +168,8 @@
         "sourceUrl": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12195&brdScnBltNo=4&pgmid=HIRAA020002000100",
         "httpStatus": 200,
         "bytes": 175334,
-        "sha256": "c3aa0b97f1d25a6b55362d8a259b39a60e747f71ba14aba53b1069c5499d539f",
-        "checkedAt": "2026-11-28T23:26:02.738435+00:00",
+        "sha256": "91b94dace29ba245e3ce91427cb8333cd5700d94d12c713bc88d955dd395b82f",
+        "checkedAt": "2026-11-30T23:12:18.202355+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -214,7 +181,7 @@
         "httpStatus": 200,
         "bytes": 154751,
         "sha256": "21d9d66be42d137273ae7e1a60c494e9f227800926fafc569173657fd1a64cd0",
-        "checkedAt": "2026-11-28T23:26:01.900433+00:00",
+        "checkedAt": "2026-11-30T23:12:20.209129+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -238,10 +205,10 @@
         "httpStatus": 200,
         "bytes": 164671,
         "sha256": "c992d9aceaede431cb24a8e693e9bc37ef486324d3985a36589f507ae0e0a187",
-        "checkedAt": "2026-11-28T23:26:13.247767+00:00",
+        "checkedAt": "2026-11-30T23:12:25.520040+00:00",
         "method": "GET",
         "errors": [
-          "GET: AssertionError: ('wrong visible row count', 0, 30, 0)"
+          "GET: AssertionError: search page returned zero category rows"
         ],
         "ok": true,
         "categoryTotal": 30,
@@ -264,10 +231,10 @@
         "httpStatus": 200,
         "bytes": 162328,
         "sha256": "6e9d7bc61239650744320b7b8f38f11b80f91c051e530ff10b3c8b1569693b4c",
-        "checkedAt": "2026-11-28T23:26:12.135937+00:00",
+        "checkedAt": "2026-11-30T23:12:24.865797+00:00",
         "method": "GET",
         "errors": [
-          "GET: AssertionError: ('wrong visible row count', 0, 30, 10)"
+          "GET: AssertionError: search page returned zero category rows"
         ],
         "ok": true,
         "categoryTotal": 30,
@@ -290,9 +257,11 @@
         "httpStatus": 200,
         "bytes": 167000,
         "sha256": "e1f60e87256976ad9832f9a6b477a687e5ba159863f2a636805ebd9b58c24dca",
-        "checkedAt": "2026-11-28T23:26:02.206533+00:00",
+        "checkedAt": "2026-11-30T23:12:26.752848+00:00",
         "method": "GET",
-        "errors": [],
+        "errors": [
+          "GET: AssertionError: search page returned zero category rows"
+        ],
         "ok": true,
         "categoryTotal": 30,
         "visibleRows": 10,
@@ -314,27 +283,21 @@
         "httpStatus": 200,
         "bytes": 161497,
         "sha256": "f8be3b431b72eae3100067b0c2116d6f1c693ae2e1f944d1fd35008a60ce0184",
-        "checkedAt": "2026-11-28T23:26:57.792129+00:00",
+        "checkedAt": "2026-11-30T23:12:19.608044+00:00",
         "method": "GET",
-        "errors": [
-          "GET: AssertionError: ('wrong visible row count', 0, 41, 0)",
-          "GET: AssertionError: search page returned zero category rows",
-          "GET: AssertionError: search page returned zero category rows",
-          "POST: AssertionError: search page returned zero category rows",
-          "GET: AssertionError: search page returned zero category rows"
-        ],
+        "errors": [],
         "ok": true,
         "categoryTotal": 41,
         "visibleRows": 10,
         "page": 1,
         "firstRow": {
-          "id": "53175",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53175",
+          "id": "53175')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53175')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실[행위] 고시 제2026-162호 「 본인 일부 부담금 산정 특례에 관한 기준」 일부개정"
         },
         "lastRow": {
-          "id": "51633",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51633",
+          "id": "51633')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51633')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실[행위] 고시 제2020-201호 「 본인 일부 부담금 산정 특례에 관한 기준」 일부개정"
         }
       },
@@ -344,7 +307,7 @@
         "httpStatus": 200,
         "bytes": 164037,
         "sha256": "8f0f889f33ff77211a38e09ca870c9f31bae2b508df921bd788811882585cd51",
-        "checkedAt": "2026-11-28T23:26:13.399742+00:00",
+        "checkedAt": "2026-11-30T23:12:25.687854+00:00",
         "method": "GET",
         "errors": [
           "GET: AssertionError: search page returned zero category rows"
@@ -354,13 +317,13 @@
         "visibleRows": 10,
         "page": 2,
         "firstRow": {
-          "id": "51607",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51607",
+          "id": "51607')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51607')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실[행위] 고시 제2020-176호 「 본인 일부 부담금 산정 특례에 관한 기준」 일부개정"
         },
         "lastRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20160101&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20160101&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20160101&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석「 본인 일부 부담금 산정 특례에 관한 기준」 일부개정 관련 질의응답 안내"
         }
       },
@@ -370,21 +333,23 @@
         "httpStatus": 200,
         "bytes": 165120,
         "sha256": "7d6212024c3928ad6d1bd021633aed73f1cf269ec2fe6e13b9b382755dc6f05b",
-        "checkedAt": "2026-11-28T23:26:02.714694+00:00",
+        "checkedAt": "2026-11-30T23:12:24.860215+00:00",
         "method": "GET",
-        "errors": [],
+        "errors": [
+          "GET: AssertionError: search page returned zero category rows"
+        ],
         "ok": true,
         "categoryTotal": 41,
         "visibleRows": 10,
         "page": 3,
         "firstRow": {
-          "id": "50193",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=50193",
+          "id": "50193')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=50193')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실[고시 제2015-77호] 고시 개정 안내 「 본인 일부 부담금 산정 특례에 관한 기준 일부 개정」"
         },
         "lastRow": {
-          "id": "48795",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48795",
+          "id": "48795')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48795')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(제2009-87호) 본인 일부 부담금 산정 특례에 관한 기준 개정고시 안내"
         }
       },
@@ -394,7 +359,7 @@
         "httpStatus": 200,
         "bytes": 160484,
         "sha256": "d444c0db57d30a7bb4d84e180b4078e7a6272a7a95148ab8c09edf743b207a82",
-        "checkedAt": "2026-11-28T23:26:12.692016+00:00",
+        "checkedAt": "2026-11-30T23:12:25.655251+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -402,13 +367,13 @@
         "visibleRows": 10,
         "page": 4,
         "firstRow": {
-          "id": "48703",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48703",
+          "id": "48703')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48703')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(고시 제2009-8호) 본인 일부 부담금 산정 특례에 관한 기준 개정고시 안내"
         },
         "lastRow": {
-          "id": "16555",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=16555",
+          "id": "16555')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=16555')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(고시 제2004-94호) 본인 일부 부담금 산정 특례에 관한 기준"
         }
       },
@@ -418,21 +383,23 @@
         "httpStatus": 200,
         "bytes": 142450,
         "sha256": "3a9ee772cf557d629e17c29379ac72dce2a3972e8568516dd2a867950dc3627d",
-        "checkedAt": "2026-11-28T23:26:12.641359+00:00",
+        "checkedAt": "2026-11-30T23:12:28.595611+00:00",
         "method": "GET",
-        "errors": [],
+        "errors": [
+          "GET: AssertionError: 503"
+        ],
         "ok": true,
         "categoryTotal": 41,
         "visibleRows": 1,
         "page": 5,
         "firstRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040220&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040220&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040220&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석 본인 일부 부담금 산정 특례에 관한 기준 관련 질의에 대한 회신"
         },
         "lastRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040220&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040220&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040220&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석 본인 일부 부담금 산정 특례에 관한 기준 관련 질의에 대한 회신"
         }
       },
@@ -442,7 +409,7 @@
         "httpStatus": 200,
         "bytes": 163297,
         "sha256": "100664674722017040602a1ad9035309d1e7154347304a7c55ef3464185a7df9",
-        "checkedAt": "2026-11-28T23:26:13.259169+00:00",
+        "checkedAt": "2026-11-30T23:12:25.455031+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -464,9 +431,9 @@
         "name": "full-broad-news-10",
         "sourceUrl": "https://www.hira.or.kr/co/search.do?resultCount=10&totalCnt=45&searchField=subject&pageStart=10&analyzer=on&query=%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80&searchWord=%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80&collection=news&sort=DESC&analyzerFlag=on",
         "httpStatus": 200,
-        "bytes": 161543,
-        "sha256": "f618e6e30e8ce40fdbcc0e29bac79176ed2031480a48ac4ef1b8860062287506",
-        "checkedAt": "2026-11-28T23:26:11.562893+00:00",
+        "bytes": 161491,
+        "sha256": "980b506f676a3edba6ff507860c5e2c9b1fbbebe0f87e72f6bd336b7aa718537",
+        "checkedAt": "2026-11-30T23:12:27.799670+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -490,7 +457,7 @@
         "httpStatus": 200,
         "bytes": 161381,
         "sha256": "eebec90057f5adf4738efa0712360988d86e045c5b2b7e982df1b950fe8d596d",
-        "checkedAt": "2026-11-28T23:26:21.601602+00:00",
+        "checkedAt": "2026-11-30T23:12:27.835831+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -514,7 +481,7 @@
         "httpStatus": 200,
         "bytes": 165025,
         "sha256": "5e1545b097ce209afb19684c473b3da0db1b509e15fbfc38dfd550995cb032af",
-        "checkedAt": "2026-11-28T23:26:22.239382+00:00",
+        "checkedAt": "2026-11-30T23:12:27.749299+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -538,7 +505,7 @@
         "httpStatus": 200,
         "bytes": 150740,
         "sha256": "58ad3e2f22afb9d5c53884436848d02bad72294586419d320c82eb346db5727e",
-        "checkedAt": "2026-11-28T23:26:22.325099+00:00",
+        "checkedAt": "2026-11-30T23:12:27.487265+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -562,7 +529,7 @@
         "httpStatus": 200,
         "bytes": 161616,
         "sha256": "491f501edc5adb5e0f9cf8b54ab8daafe3efa143ece4809a326e2eafdf4fb30d",
-        "checkedAt": "2026-11-28T23:26:22.729946+00:00",
+        "checkedAt": "2026-11-30T23:12:27.466652+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -570,13 +537,13 @@
         "visibleRows": 10,
         "page": 1,
         "firstRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20261112&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20261112&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20261112&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 고시예약진료시 본인일부부담금 산정 특례 적용여부"
         },
         "lastRow": {
-          "id": "51725",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51725",
+          "id": "51725')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51725')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(고시 제2020-308호)「본인일부부담금 산정 특례에 관한 기준」일부개정"
         }
       },
@@ -584,9 +551,9 @@
         "name": "full-broad-payinfo-10",
         "sourceUrl": "https://www.hira.or.kr/co/search.do?resultCount=10&totalCnt=105&searchField=subject&pageStart=10&analyzer=on&query=%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80&searchWord=%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80&collection=payinfo&sort=DESC&analyzerFlag=on",
         "httpStatus": 200,
-        "bytes": 159609,
-        "sha256": "fb61f5098a61824db79c8a8925271ea937211060b4ec67409b3ad0e7a09d4589",
-        "checkedAt": "2026-11-28T23:26:22.491443+00:00",
+        "bytes": 159557,
+        "sha256": "6cae989b21c277874447656b14bab1ec74c004e78ef47090e1ef26b7f231a03e",
+        "checkedAt": "2026-11-30T23:12:27.912082+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -594,13 +561,13 @@
         "visibleRows": 10,
         "page": 2,
         "firstRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20201224&sno=3&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20201224&sno=3&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20201224&sno=3&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 고시상급종합병원 외래 “약국 요양급여비용총액의 본인부담률 산정 특례 대상” 질환의 재진환자 수가 산정기준"
         },
         "lastRow": {
-          "id": "51206",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51206",
+          "id": "51206')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51206')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실[행위] 고시 제 2019-29호 「본인일부부담금 산정 특례에 관한 기준」 일부개정"
         }
       },
@@ -610,7 +577,7 @@
         "httpStatus": 200,
         "bytes": 161178,
         "sha256": "a97f568543e6cfbf1c52acd7f123ab573fe7c4fae6be86944eb965f501ae0cff",
-        "checkedAt": "2026-11-28T23:26:22.206793+00:00",
+        "checkedAt": "2026-11-30T23:12:31.981741+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -618,13 +585,13 @@
         "visibleRows": 10,
         "page": 3,
         "firstRow": {
-          "id": "51132",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51132",
+          "id": "51132')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=51132')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실고시 제2018-224호 「본인일부부담금 산정 특례에 관한 기준」일부개정"
         },
         "lastRow": {
-          "id": "50409",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=50409",
+          "id": "50409')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=50409')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(행정해석) 보험급여과-7085호「본인일부부담금 산정 특례에 관한 기준」일부개정 관련 질의응답 안내"
         }
       },
@@ -634,7 +601,7 @@
         "httpStatus": 200,
         "bytes": 158891,
         "sha256": "204ec7ea19151ba906dd3f986cfa7d46492676e2c0c929a4a7b0ec38e894ac76",
-        "checkedAt": "2026-11-28T23:26:21.872161+00:00",
+        "checkedAt": "2026-11-30T23:12:32.138620+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -642,13 +609,13 @@
         "visibleRows": 10,
         "page": 4,
         "firstRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20160101&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20160101&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20160101&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석「본인일부부담금 산정 특례에 관한 기준」일부개정 관련 질의응답 안내"
         },
         "lastRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20141002&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20141002&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20141002&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석희귀난치성질환 산정 특례 재등록 관련 협조요청(재등록관련 질의응답)"
         }
       },
@@ -658,7 +625,7 @@
         "httpStatus": 200,
         "bytes": 161607,
         "sha256": "2644f65d0ca3fc6696d62408f2ca584ac70042f0fb3133727921494832993e85",
-        "checkedAt": "2026-11-28T23:26:27.035442+00:00",
+        "checkedAt": "2026-11-30T23:12:32.134364+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -666,13 +633,13 @@
         "visibleRows": 10,
         "page": 5,
         "firstRow": {
-          "id": "50050",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=50050",
+          "id": "50050')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=50050')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(보험급여과-3460,3461,3580호)희귀난치성질환 산정 특례 재등록 관련 질의응답"
         },
         "lastRow": {
-          "id": "49858",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=49858",
+          "id": "49858')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=49858')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(보험급여과-291호) 「희귀난치성질환 본인일부부담금 산정 특례 대상 확대 관련」 협조요청"
         }
       },
@@ -682,7 +649,7 @@
         "httpStatus": 200,
         "bytes": 156093,
         "sha256": "cd8965ebe55068bbe2e52a000c39ec2998cbdb6ea8605b5e7227ad2f10ff6708",
-        "checkedAt": "2026-11-28T23:26:26.991959+00:00",
+        "checkedAt": "2026-11-30T23:12:31.779983+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -690,13 +657,13 @@
         "visibleRows": 10,
         "page": 6,
         "firstRow": {
-          "id": "49852",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=49852",
+          "id": "49852')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=49852')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(고시 제2014-8호) 본인일부부담금 산정 특례에 관한 기준 개정고시 안내"
         },
         "lastRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20101104&sno=501&mtgMtrRegSno=14&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20101104&sno=501&mtgMtrRegSno=14&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20101104&sno=501&mtgMtrRegSno=14&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석희귀난치성질환자 산정 특례 적용이 확진일로부터 소급이 가능한 경우는"
         }
       },
@@ -706,7 +673,7 @@
         "httpStatus": 200,
         "bytes": 154229,
         "sha256": "0878d69359094998f6bbaff8e1efc1d8e349ac5c22b0878cda4146be4c06093c",
-        "checkedAt": "2026-11-28T23:26:26.815214+00:00",
+        "checkedAt": "2026-11-30T23:12:32.137811+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -714,13 +681,13 @@
         "visibleRows": 10,
         "page": 7,
         "firstRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20101104&sno=501&mtgMtrRegSno=12&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20101104&sno=501&mtgMtrRegSno=12&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20101104&sno=501&mtgMtrRegSno=12&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석건강보험 희귀난치성질환 산정 특례 대상자가 의료급여로 자격이 변경된 후에도 계속 산정 특례 대상자가 되는지"
         },
         "lastRow": {
-          "id": "48838",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48838",
+          "id": "48838')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48838')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실희귀난치성질환자 산정 특례 대상 관련 질병군진료 세부작성요령"
         }
       },
@@ -730,7 +697,7 @@
         "httpStatus": 200,
         "bytes": 163183,
         "sha256": "5cbbb8432ccdecf2553be83b62c5ab1b4df06524adaa05b42145d48ba5e8040f",
-        "checkedAt": "2026-11-28T23:26:26.977797+00:00",
+        "checkedAt": "2026-11-30T23:12:31.931479+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -738,13 +705,13 @@
         "visibleRows": 10,
         "page": 8,
         "firstRow": {
-          "id": "16651",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=16651",
+          "id": "16651')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=16651')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(고시 제2009-97호) 본인일부부담금 산정 특례에관한기준 개정내용 반영 등 관련 청구방법 개정고시"
         },
         "lastRow": {
-          "id": "16589",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=16589",
+          "id": "16589')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=16589')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실(고시 제2007-43호) 대행청구, 산정 특례 특정기호, 저함량 배수처방조제관련 청구방법 고시개정"
         }
       },
@@ -754,7 +721,7 @@
         "httpStatus": 200,
         "bytes": 155558,
         "sha256": "ec036dbc51eccce23670b1f40a19734b7fc29cf220fc725d8c716093324a250b",
-        "checkedAt": "2026-11-28T23:26:26.491038+00:00",
+        "checkedAt": "2026-11-30T23:12:32.260094+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -762,13 +729,13 @@
         "visibleRows": 10,
         "page": 9,
         "firstRow": {
-          "id": "48261",
-          "sourcePath": "/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48261",
+          "id": "48261')",
+          "sourcePath": "javascript:bbsView('/rc/drug/insuadtcrtr/bbsView.do?isPopupYn=Y&pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48261')",
           "title": "홈>제도정책>보험인정기준>보험인정기준>자료실본인일부부담금 산정 특례에 관한 기준 개정고시(2007-40호)"
         },
         "lastRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20050826&sno=2&mtgMtrRegSno=7&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20050826&sno=2&mtgMtrRegSno=7&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20050826&sno=2&mtgMtrRegSno=7&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석질의 : 현재까지 산정 특례 대상이던 암환자가 등록하지 않을 경우 본인일부부담률"
         }
       },
@@ -778,7 +745,7 @@
         "httpStatus": 200,
         "bytes": 154460,
         "sha256": "f0a87cef38cad28f00b530c32d3edd2b07a192184590c48f64777b4a486f8dad",
-        "checkedAt": "2026-11-28T23:26:26.787557+00:00",
+        "checkedAt": "2026-11-30T23:12:32.084646+00:00",
         "method": "GET",
         "errors": [],
         "ok": true,
@@ -786,13 +753,13 @@
         "visibleRows": 10,
         "page": 10,
         "firstRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20050826&sno=2&mtgMtrRegSno=6&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20050826&sno=2&mtgMtrRegSno=6&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20050826&sno=2&mtgMtrRegSno=6&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석질의 : 중증질환자 산정 특례 대상은 비급여항목도 10% 적용여부"
         },
         "lastRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040503&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040503&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040503&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석본인일부부담금 산정 특례에관한 기준 관련 질의에 대한 회신"
         }
       },
@@ -802,27 +769,31 @@
         "httpStatus": 200,
         "bytes": 147585,
         "sha256": "7996fb90d42c1089534da0fb3af0b8b3c1c188863e56247d0c0c27ac0bcd3e12",
-        "checkedAt": "2026-11-28T23:26:27.156981+00:00",
+        "checkedAt": "2026-11-30T23:12:46.843757+00:00",
         "method": "GET",
-        "errors": [],
+        "errors": [
+          "이전 HTTP 요청 시간 초과"
+        ],
         "ok": true,
         "categoryTotal": 105,
         "visibleRows": 5,
         "page": 11,
         "firstRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040318&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040318&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20040318&sno=1&mtgMtrRegSno=1&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석본인일부부담금 산정 특례에관한기준 관련 질의에 대한 회신"
         },
         "lastRow": {
-          "id": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20010727&sno=2&mtgMtrRegSno=7&brdScnBltNo=4&brdBltNo=",
-          "sourcePath": "/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20010727&sno=2&mtgMtrRegSno=7&brdScnBltNo=4&brdBltNo=",
+          "id": "')",
+          "sourcePath": "javascript:bbsView('/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20010727&sno=2&mtgMtrRegSno=7&brdScnBltNo=4&brdBltNo=')",
           "title": "제도·정책 > 보험인정기준 > 행정해석소아암 환자의 범주와 해당상병으로 치료를 받은 당일의 외래진료의 범주 및 소아암 환자의 합병증만 단독 치료시에도 산정 특례에 해당되는지 여부"
         }
       }
     ],
+    "scope": "심평원 공식 통합검색의 고시명·산정특례 제목 검색 중 뉴스/알림 및 제도/정책 전 페이지에 한함",
+    "summary": "심평원 공식 제목 검색 뉴스/알림 및 제도/정책 24쪽과 질의응답 1쪽, 기존 공지 본문·첨부 링크를 확인했습니다. 확인한 검색 결과에 제2026-243호 게시물은 없었습니다.",
     "baselineComparison": {
-      "previousRun": "2026-11-28 KST",
+      "previousRun": "2026-11-29 KST",
       "normalizedSearchPagesMatched": 25,
       "knownNoticeBodyAndLinksMatch": true,
       "differentPages": [],
@@ -939,5 +910,16 @@
       "matchedFiles": 30,
       "matchedAnnexes": 15
     }
+  },
+  "lastLawCenterObservation": {
+    "id": "2100000283320",
+    "notice": "2026-162",
+    "issuedDate": "2026-07-30",
+    "effectiveDate": "2026-07-31",
+    "sourceUrl": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000283320",
+    "discoveryUrl": "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EB%B3%B8%EC%9D%B8%EC%9D%BC%EB%B6%80%EB%B6%80%EB%8B%B4%EA%B8%88%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B8%B0%EC%A4%80",
+    "annexCount": 15,
+    "checkedFiles": 30,
+    "matchesAppliedOriginals": 30
   }
 }
