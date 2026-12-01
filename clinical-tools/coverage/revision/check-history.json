@@ -9820,5 +9820,231 @@
     },
     "sourceDivergence": "복지부 발령 원문은 제2026-243호이나 국가법령정보센터 이름 기반 조회에서는 제2026-162호가 반환되었습니다. 신 고시 통합 판본의 별표·서식 비교를 완료하지 못했습니다.",
     "notificationReason": "같은 고시와 세부 변경을 2026-12-01 KST에 이미 안내함. 사이트 문구 승인과 데이터 반영 승인은 별개."
+  },
+  {
+    "checkedAt": "2026-12-01T23:28:01.973327+00:00",
+    "result": "pending",
+    "notifyChange": false,
+    "checkState": "partial",
+    "lastSuccessfulCheckAt": "2026-11-28T23:25:51.143357+00:00",
+    "checkedFiles": 30,
+    "checkedAnnexes": 15,
+    "primaryCheckComplete": false,
+    "primaryEvidence": {
+      "id": "2100000283320",
+      "notice": "2026-162",
+      "issuedDate": "2026-07-30",
+      "effectiveDate": "2026-07-31",
+      "sourceUrl": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000283320",
+      "discoveryUrl": "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EB%B3%B8%EC%9D%B8%EC%9D%BC%EB%B6%80%EB%B6%80%EB%8B%B4%EA%B8%88%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B8%B0%EC%A4%80",
+      "annexCount": 15,
+      "checkedFiles": 30,
+      "matchesAppliedOriginals": 30
+    },
+    "secondaryState": "success",
+    "mohwVerification": {
+      "titleSearchConfirmed": true,
+      "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&keyField=TITLE&keyWord=%EC%82%B0%EC%A0%95%ED%8A%B9%EB%A1%80",
+      "files": [
+        {
+          "ok": true,
+          "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=1",
+          "same": true,
+          "bytes": 64394,
+          "sha256": "df0cb14ca2e23945c5d214cd8c9de3ea0ecac0338f3beaa33c1862c89b7f26e7",
+          "valid": true
+        },
+        {
+          "ok": true,
+          "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=2",
+          "same": true,
+          "bytes": 363235,
+          "sha256": "1d6948a00cd896190917efa7407a87ce2c4c02a43cc328252042d4cb65fb6a79",
+          "valid": true
+        },
+        {
+          "ok": true,
+          "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=3",
+          "same": true,
+          "bytes": 642529,
+          "sha256": "32e81e69830855171bc87a93cea25f2d3e4fd1d327a31c74112f6d4f68bf13ec",
+          "valid": true
+        },
+        {
+          "ok": true,
+          "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=4",
+          "same": true,
+          "bytes": 1044155,
+          "sha256": "637d51bd6446408594b2daf797362f972b1e95908913848e80ed159b19a353f1",
+          "valid": true
+        },
+        {
+          "ok": true,
+          "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=5",
+          "same": true,
+          "bytes": 69632,
+          "sha256": "57cfb03c4a58bdc6dbec2b727eb99044a93de68e112aaecb0b0f2d019ecdf3eb",
+          "valid": true
+        },
+        {
+          "ok": true,
+          "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=6",
+          "same": true,
+          "bytes": 227580,
+          "sha256": "664ffd8e807e030bbf7c551fcdeceef816ebcf3f46b945a6e4135ba4e43c08f1",
+          "valid": true
+        }
+      ],
+      "rows": [
+        [
+          "1492709",
+          "2026-243호",
+          "2026-11-30",
+          "governing_notice"
+        ],
+        [
+          "1491466",
+          "2026-162호",
+          "2026-07-30",
+          "governing_notice"
+        ],
+        [
+          "1491103",
+          "",
+          "2026-07-01",
+          "supplement"
+        ],
+        [
+          "1490370",
+          "2026-101호",
+          "2026-04-29",
+          "governing_notice"
+        ],
+        [
+          "1489910",
+          "2026-79호",
+          "2026-03-31",
+          "governing_notice"
+        ],
+        [
+          "1488427",
+          "2025-231호",
+          "2025-12-30",
+          "governing_notice"
+        ],
+        [
+          "1488067",
+          "보건복지부 고시 제2025-199호",
+          "2025-11-28",
+          "governing_notice"
+        ],
+        [
+          "1484098",
+          "고시: 2024-275호",
+          "2024-12-27",
+          "governing_notice"
+        ],
+        [
+          "1479557",
+          "2023-286호",
+          "2023-12-28",
+          "governing_notice"
+        ],
+        [
+          "1479490",
+          "2023-269호",
+          "2023-12-26",
+          "governing_notice"
+        ]
+      ]
+    },
+    "hiraEvidence": {
+      "state": "success",
+      "checkedAt": "2026-12-01T23:28:50.017798+00:00",
+      "officialSearchConfirmed": true,
+      "latestSearchCoverageConfirmed": true,
+      "comprehensiveSearchConfirmed": false,
+      "scope": "심평원 공식 통합검색의 고시명·산정특례 제목 검색 중 뉴스/알림 및 제도/정책 전 페이지에 한함",
+      "summary": "심평원 공식 제목 검색 25/25쪽 확인 및 기존 공지 본문·첨부 링크 확인. 확인 범위 내 새 개정 게시물 없음.",
+      "verifiedPages": 25,
+      "matchedPreviousPages": 25,
+      "knownNoticeBodyAndLinksMatch": true,
+      "unverifiedPages": []
+    },
+    "sourceDivergence": "국가법령정보센터 이름 조회가 제2026-162호를 반환해, 제2026-243호 통합 판본의 별표·서식 비교는 완료하지 못했습니다.",
+    "notificationReason": "제2026-243호는 이미 안내했으며 기존 승인 대기를 유지합니다.",
+    "changes": [
+      {
+        "field": "secondary_notice",
+        "classification": "governing_notice",
+        "before": null,
+        "after": {
+          "id": "1492709",
+          "title": "새글 [고시] 「본인일부부담금 산정특례에 관한 기준」일부개정",
+          "notice": "2026-243",
+          "postedDate": "2026-11-30",
+          "category": "governing_notice",
+          "summary": "제5조 희귀·중증난치 급여 본인부담률 10%→7% 및 시행령 인용 조문 정비. 별지 제2호 등록 신청서 개정. 별첨 2 관상동맥 스텐트 삽입술 M6500–M6505, 관상동맥 내 쇄석술 M6573·M6574 추가. 신구대비표상 상병 및 약제성분 항목은 동일.",
+          "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1492709",
+          "issuedDate": "2026-11-30",
+          "effectiveDate": "2026-12-01",
+          "changedSections": [
+            "제5조",
+            "별지 제2호서식",
+            "별첨 2"
+          ],
+          "attachmentSources": [
+            {
+              "kind": "governing_notice",
+              "format": "hwpx",
+              "sha256": "df0cb14ca2e23945c5d214cd8c9de3ea0ecac0338f3beaa33c1862c89b7f26e7",
+              "bytes": 64394,
+              "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=1",
+              "archivePath": "revision/pending/cf3c4f315d0f1d2a59e94e74ca1e771bad5f0e397dffb08aa8ee40768486e9b4/mohw-2026-243.hwpx"
+            },
+            {
+              "kind": "governing_notice",
+              "format": "pdf",
+              "sha256": "1d6948a00cd896190917efa7407a87ce2c4c02a43cc328252042d4cb65fb6a79",
+              "bytes": 363235,
+              "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=2",
+              "distributionCopySHA256Match": true,
+              "distributionSourceUrl": "https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47818&attachNo=427416&mode=download",
+              "archivePath": "revision/pending/cf3c4f315d0f1d2a59e94e74ca1e771bad5f0e397dffb08aa8ee40768486e9b4/mohw-2026-243.pdf"
+            },
+            {
+              "kind": "supplement_qa",
+              "format": "hwpx",
+              "sha256": "32e81e69830855171bc87a93cea25f2d3e4fd1d327a31c74112f6d4f68bf13ec",
+              "bytes": 642529,
+              "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=3"
+            },
+            {
+              "kind": "supplement_qa",
+              "format": "pdf",
+              "sha256": "637d51bd6446408594b2daf797362f972b1e95908913848e80ed159b19a353f1",
+              "bytes": 1044155,
+              "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=4",
+              "distributionCopySHA256Match": true,
+              "distributionSourceUrl": "https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47818&attachNo=427417&mode=download"
+            },
+            {
+              "kind": "supplement_qa_summary",
+              "format": "hwpx",
+              "sha256": "57cfb03c4a58bdc6dbec2b727eb99044a93de68e112aaecb0b0f2d019ecdf3eb",
+              "bytes": 69632,
+              "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=5"
+            },
+            {
+              "kind": "supplement_qa_summary",
+              "format": "pdf",
+              "sha256": "664ffd8e807e030bbf7c551fcdeceef816ebcf3f46b945a6e4135ba4e43c08f1",
+              "bytes": 227580,
+              "sourceUrl": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492709&seq=6"
+            }
+          ]
+        }
+      }
+    ]
   }
 ]
