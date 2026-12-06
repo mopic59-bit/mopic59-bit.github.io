@@ -10,6 +10,46 @@ concurrency:
   group: hira-pages-data
   cancel-in-progress: false
 jobs:
+  retain-completed-categories:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.name == 'Build HIRA public code history' &&
+      github.event.workflow_run.head_branch == 'hira-build-full' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: public-index-*
+          path: ${{ runner.temp }}/ready
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Publish the groups that passed index verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "HIRA public data build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin "$DEFAULT_BRANCH"
+            git checkout --detach FETCH_HEAD
+            python3 hira-codes/tools/adopt_checked_groups.py "$RUNNER_TEMP/ready"
+            git add hira-codes/data
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish HIRA categories that completed historical verification"
+            if git push origin "HEAD:$DEFAULT_BRANCH"; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+          done
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
   attachments:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
