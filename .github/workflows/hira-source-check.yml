@@ -1,4 +1,4 @@
-name: HIRA source availability
+name: Index HIRA official attachment links
 on:
   push:
     branches: [hira-source-backfill]
@@ -6,26 +6,45 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: hira-source-archive
+  cancel-in-progress: false
 jobs:
-  verify:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0,1,2,3]
     steps:
-      - name: Check archive notices and attachment endpoint
-        shell: python
+      - uses: actions/checkout@v4
+      - name: Read official attachment controls
+        run: python3 hira-codes/tools/index_attachments.py hira-codes/data/notices-2944a1793a90.bin parts --workers 1 --slice ${{ matrix.part }} --parts 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hira-links-${{ matrix.part }}
+          path: parts/
+          retention-days: 2
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hira-links-*
+          path: parts
+      - name: Validate and save catalog
         run: |
-          import re, html, urllib.request
-          pages = {
-            "December fee schedule": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53242&isPopupYn=Y",
-            "Historical drug master": "https://www.hira.or.kr/bbsDummyKR.do?pgmid=HIRAA030014050000&brdScnBltNo=4&brdBltNo=1475"
-          }
-          for name, url in pages.items():
-              req=urllib.request.Request(url,headers={"User-Agent":"HIRA public archive source check/1.0","Accept-Language":"ko"})
-              with urllib.request.urlopen(req, timeout=30) as resp:
-                  body=resp.read(2000000)
-                  print(name,resp.status,len(body),"bytes")
-              text=body.decode("utf-8","replace")
-              for element in ("title","h1","h2"):
-                  print(element,[html.unescape(re.sub("<[^>]*>","",s)).strip()[:140] for s in re.findall(f"<{element}[^>]*>(.*?)</{element}>",text,re.I|re.S)][:4])
-              print("Attachment controls",[(s[:160]) for s in text.splitlines() if re.search(r'xlsx|\.xls\b|첨부파일|다운로드|fileDown|file_down|bbsCDownLoad|fileSn',s,re.I)][:12])
-              print("Page text",re.sub(r"\s+"," ",re.sub("<[^>]+>"," ",re.sub(r"<(script|style)\b.*?</\1>","",text,flags=re.S|re.I))).strip()[:800])
+          python3 hira-codes/tools/merge_attachments.py parts hira-codes/data/notices-2944a1793a90.bin hira-codes/data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hira-codes/data/official-attachments.bin hira-codes/data/official-attachments.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Index official HIRA notice attachments"
+            git push origin HEAD:hira-source-backfill
+          fi
