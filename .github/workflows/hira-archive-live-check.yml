@@ -1,0 +1,53 @@
+name: Verify published historical HIRA archive
+on:
+  push:
+    branches: [hira-archive-20261207]
+    paths: ['.github/workflows/hira-archive-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  check-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d45eb66fb3cd7d2cf3945a7ae3ce050af16d18d
+          sparse-checkout: hira-codes
+      - name: Compare the public search and sample source records with the verified commit
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          import gzip, hashlib, json, pathlib, time, urllib.request
+          root = pathlib.Path('hira-codes')
+          origin = 'https://mopic59-bit.github.io/hira-codes/'
+          coverage = json.loads((root/'data/coverage.json').read_bytes())
+          assert coverage['edition']=='archive' and set(coverage['groups'])=={'drug','fee','material','drg'}
+          names = ['index.html','app.js','search.js','fields.js','events.js','data/coverage.json','data/'+coverage['board']]
+          for group, code in [('drug','677200290'),('fee','C8031'),('material','BC5101MM'),('drg','G08100')]:
+              name='data/'+group+'.json'
+              names.append(name)
+              meta = json.loads((root/name).read_bytes())
+              for part in meta['indexes']:
+                  rows=json.loads(gzip.decompress((root/'data'/part).read_bytes()))
+                  row=next((r for r in rows if r[0]==code),None)
+                  if row:
+                      if group!='drg': assert row[8]
+                      names.extend('data/'+x for x in [part,meta['histories'][row[4]],meta['sources'],meta['routes']])
+                      print(group,code,meta['codes'],meta['events'],flush=True)
+                      break
+              else: raise ValueError('Missing reference code '+code)
+          for attempt in range(60):
+              try:
+                  for name in names:
+                      url=origin+name+'?archive=5d45eb66fb3cd7d2cf3945a7ae3ce050af16d18d&check='+str(attempt)
+                      with urllib.request.urlopen(url, timeout=25) as response:
+                          actual = response.read()
+                      if actual!=(root/name).read_bytes(): raise ValueError('Waiting for '+name)
+                  print('Public HTTPS verified:',len(names),'search, catalog, index, history and source files.')
+                  break
+              except (OSError,ValueError) as exc:
+                  if attempt==59: raise
+                  print(exc,flush=True)
+                  time.sleep(10)
+          PY
