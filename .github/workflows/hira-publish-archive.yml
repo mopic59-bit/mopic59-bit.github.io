@@ -83,6 +83,13 @@ jobs:
               if new['codes'] < old['codes'] or new['events'] < old['events']:raise ValueError("Unexpected coverage decrease: "+k)
           PY
             git restore --source="$ref" --staged --worktree -- hira-codes/data
+            if [ ! -f hira-codes/data/official-attachments.json ] && git cat-file -e HEAD:hira-codes/data/official-attachments.json; then
+              git restore --source=HEAD --staged --worktree -- hira-codes/data/official-attachments.json hira-codes/data/official-attachments.bin
+            fi
+            if [ -f hira-codes/data/official-attachments.json ]; then
+              python3 hira-codes/tools/attach_register.py
+              git add hira-codes/data/coverage.json
+            fi
             python3 hira-codes/tools/verify.py
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Publish verified historical HIRA indices from public sources (run $SOURCE_RUN)"
