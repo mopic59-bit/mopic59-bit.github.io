@@ -19,7 +19,8 @@ def adopt(downloads,data):
         if not summary.is_file() or not status.is_file():continue
         new=json.loads(summary.read_bytes())
         old=json.loads((data/summary.name).read_bytes())
-        if new["key"]!=name or new["codes"]<old["codes"] or new["events"]<old["events"]:
+        if (new["key"]!=name or new["codes"]<old["codes"] or new["events"]<old["events"]
+                or new.get("fieldCodes",0)<old.get("fieldCodes",0)):
             print("Retaining current group:",name)
             continue
         verify(folder,name)
@@ -41,7 +42,8 @@ def adopt(downloads,data):
     current["asof"]=datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     notes=[]
     for name in current["groups"]:
-        notes.extend(json.loads((data/(name+"-coverage.json")).read_bytes())["notes"])
+        summary=data/(name+"-coverage.json")
+        if summary.is_file():notes.extend(json.loads(summary.read_bytes())["notes"])
     current["notes"]=[*notes,"전체 기간 수집에서 검증을 마친 분류를 반영했습니다. 분류마다 수록한 판본과 날짜가 다릅니다."]
     coverage_path.write_text(json.dumps(current,ensure_ascii=False,indent=2),encoding="utf8")
     if (data/"official-attachments.bin").is_file():attach(data)

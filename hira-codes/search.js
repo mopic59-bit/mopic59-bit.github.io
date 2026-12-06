@@ -1,5 +1,5 @@
 "use strict";
-importScripts("events.js");
+importScripts("events.js","fields.js");
 const folder = "data/";
 const cache = new Map();
 let meta, chunks, revision = 0, matches = [], activeQuery;
@@ -24,9 +24,19 @@ async function index(part) {
 }
 function observe(row, group, q) {
   if (q.kind && row[2] !== q.kind) return null;
+  const schema=FIELD_SCHEMA[row[2]]||[], pos=schema.indexOf(q.field);
+  if(q.field && pos<0)return null;
   if (q.terms.length) {
-    const hay = normalize([row[0], row[1], row[3]].join(" | "));
-    if (!q.terms.every(t => hay.includes(t))) return null;
+    const fields=row[8]||[];
+    const nameLabel={"약제":"제품명","행위":"한글명","검사":"한글명","치료재료":"품명"}[row[2]];
+    if(q.field){
+      const values=pos===0?[row[0]]:fields.map(v=>v[pos]);
+      if(q.field===nameLabel)values.push(row[1]);
+      if(!values.some(v=>{const text=normalize(v);return q.terms.every(t=>text.includes(t));}))return null;
+    }else{
+      const hay=normalize([row[0],row[1],row[3],...fields.flatMap(v=>v.slice(1,-1))].join(" | "));
+      if(!q.terms.every(t=>hay.includes(t)))return null;
+    }
   }
   const events = row[6];
   for (let i = events.length - 2; i >= 0; i -= 2) {
@@ -98,7 +108,7 @@ async function showPage(page,id) {
   if (revision!==id) return;
   const rows=ids.map(n=>{
     const p=Math.floor(n/8192),r=data.get(p)[n%8192],g=chunks[p].group;
-    return [r[0],r[1],r[2],g.key,r[4],r[5],...observe(r,g,activeQuery),r[7]||[]];
+    return [r[0],r[1],r[2],g.key,r[4],r[5],...observe(r,g,activeQuery),r[7]||[],chooseFieldRow(r,activeQuery),r[8]||[]];
   });
   postMessage({type:"results",id,total:matches.length,page,rows});
 }
@@ -113,14 +123,16 @@ async function exportMatches(id) {
     const s=String(value??"");
     return '"'+(/^[=+@\-\t\r]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
   };
-  const encoder=new TextEncoder(),parts=["\uFEFF분류,코드,대표 명칭,마지막 일치 이력,일치 이력 날짜\r\n"];
+  const exportFields=[...new Set(Object.values(FIELD_SCHEMA).flatMap(v=>v.slice(1)))];
+  const encoder=new TextEncoder(),parts=["\uFEFF"+["분류","코드","대표 명칭",...exportFields,"항목 판본일","마지막 일치 이력","일치 이력 날짜"].join(",")+"\r\n"];
   for(const [part,positions] of slots){
     const rows=await index(part);
     if(id!==revision)return;
     const output=[];
     for(const offset of positions){
       const row=rows[offset],[day,label]=observe(row,chunks[part].group,activeQuery);
-      output.push([row[2],row[0],row[1],label,day].map(quoted).join(","));
+      const fields=chooseFieldRow(row,activeQuery),schema=FIELD_SCHEMA[row[2]]||[];
+      output.push([row[2],row[0],row[1],...exportFields.map(t=>schema.includes(t)?fields?.[schema.indexOf(t)]||"":""),fields?.[0]||"",label,day].map(quoted).join(","));
     }
     parts.push(encoder.encode(output.join("\r\n")+"\r\n"));
   }

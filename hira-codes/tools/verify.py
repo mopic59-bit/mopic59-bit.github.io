@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 from functools import lru_cache
 
@@ -17,10 +18,19 @@ def verify(root,key):
     fetch_patch=lru_cache(maxsize=4)(read)
     last,rows=-1,[]
     count,changes=0,0
+    field_codes=0
     seen=set()
     for part in info["indexes"]:
         for row in read(part):
             code,name,kind,_,shard,offset,periods=row[:7]
+            if len(row)>8 and row[8]:
+                field_codes+=1
+                for variant in row[8]:
+                    if len(variant)!={"drug":6,"fee":5,"material":5}[key]:
+                        raise ValueError("Unexpected field count: "+code)
+                    date.fromisoformat(variant[0])
+                    if not isinstance(variant[-1],int) or not 0<=variant[-1]<len(sources):
+                        raise ValueError("Unknown field source: "+code)
             if last!=shard:
                 rows=read(info["histories"][shard])
                 last=shard
@@ -41,6 +51,7 @@ def verify(root,key):
             count+=1
             changes+=len(events)
     if (count,changes)!=(info["codes"],info["events"]):raise ValueError(key+" totals mismatch")
+    if field_codes!=info.get("fieldCodes",0):raise ValueError(key+" field count mismatch")
     print(key,count,changes,"OK",flush=True)
 
 

@@ -117,10 +117,12 @@ jobs:
           src=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'hira-release.json').read_bytes())
           if src['coverage']['edition'] != 'full':raise ValueError("Historical source range required")
           root=pathlib.Path('hira-codes/data')
-          for k in ('drug','fee','material'):
+          current=json.loads((root/'coverage.json').read_bytes())
+          if not set(current['groups']).issubset(src['coverage']['groups']):raise ValueError('Published categories must be preserved')
+          for k in current['groups']:
               old=json.loads((root/(k+'.json')).read_bytes())
               new=src['groups'][k]
-              if new['codes'] < old['codes'] or new['events'] < old['events']:raise ValueError("Unexpected coverage decrease: "+k)
+              if new.get('fieldCodes',0) < old.get('fieldCodes',0) or new['codes'] < old['codes'] or new['events'] < old['events']:raise ValueError("Unexpected coverage decrease: "+k)
           PY
             git restore --source="$ref" --staged --worktree -- hira-codes/data
             if [ ! -f hira-codes/data/official-attachments.json ] && git cat-file -e HEAD:hira-codes/data/official-attachments.json; then
