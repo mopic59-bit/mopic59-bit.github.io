@@ -165,7 +165,7 @@ async function showBoard(){
     ["전체 분류","약제","행위","치료재료","포괄수가(DRG)"].forEach((t,i)=>sel.add(new Option(t,i?t:"")));
     year.setAttribute("aria-label","게시 연도");year.add(new Option("게시 연도 전체",""));
     [...new Set(rows.map(r=>r.posted.slice(0,4)).filter(Boolean))].sort().reverse().forEach(y=>year.add(new Option(y+"년",y)));
-    ["첨부 및 원본 전체","기수집 파일 있음","기수집 파일 없음","공식 첨부 링크 있음","기수집 파일 없음 · 공식 첨부 있음","공식 첨부 링크 미수록"].forEach((t,i)=>st.add(new Option(t,String(i))));
+    ["첨부 및 원본 전체","보유 파일 연결됨","보유 파일 미연결","공식 첨부 링크 있음","보유 파일 미연결 · 공식 첨부 있음","공식 첨부 링크 미수록"].forEach((t,i)=>st.add(new Option(t,String(i))));
     const entry=r=>attachmentIndex[r.category+"/"+r.id];
     const files=r=>entry(r)?.[1]||[];
     const status=r=>files(r).length?"공식 첨부 링크 있음":entry(r)?.[0]==="첨부 미표시"?"원문에 첨부 미표시":"공식 첨부 확인 필요";
@@ -187,7 +187,7 @@ async function showBoard(){
       visible=hits;download.disabled=!hits.length;
       summary.textContent=fmt(hits.length)+"개 게시물 · 공식 첨부 링크 "+fmt(hits.reduce((n,r)=>n+files(r).length,0))+"개";
       list.replaceChildren();hits.slice(0,n).forEach(r=>{const div=node("div",undefined,"boardrow");const url=official(r.url);div.append(url?link(r.title,url):node("span",r.title));
-        div.append(node("small",r.category+" · 게시 "+r.posted+(r.effective?" · 제목상 시행 "+r.effective:"")+" · "+(r.localFiles.length?"기수집 원본 "+r.localFiles.length+"개":"기수집 원본 없음")));
+        div.append(node("small",r.category+" · 게시 "+r.posted+(r.effective?" · 제목상 시행 "+r.effective:"")+" · "+(r.localFiles.length?"기수집 원본 "+r.localFiles.length+"개":"보유 파일 미연결")));
         const set=attachmentIndex[r.category+"/"+r.id];
         if(set?.[1]?.length){
           const det=node("details");det.append(node("summary","공식 첨부 "+set[1].length+"개"));

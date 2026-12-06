@@ -3,11 +3,12 @@ import argparse
 import collections
 import csv
 import datetime as dt
+import gzip
 import json
 import re
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from openpyxl import load_workbook
 
@@ -27,7 +28,26 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def build(root, manifest, output, drug_seed=None):
+def attachment_names(path):
+    by_name = collections.defaultdict(set)
+    if path and path.is_file():
+        for key, (_, files) in json.loads(gzip.decompress(path.read_bytes())).items():
+            category, post = key.rsplit("/", 1)
+            for name, extension, url in files:
+                address = urlsplit(url)
+                if ((address.scheme, address.netloc, address.path) != ("https", "www.hira.or.kr", "/bbs/bbsCDownLoad.do")
+                        or parse_qs(address.query).get("apndBrdBltNo") != [post]):
+                    raise ValueError("Official attachment does not match notice " + post)
+                base = canonical(name)
+                suffix = Path(base).suffix
+                if suffix in FILE_TYPES or suffix == ".etc":
+                    base = base[:-len(suffix)]
+                by_name[category,base].add(post)
+    return by_name
+
+
+def build(root, manifest, output, drug_seed=None, attachments=None):
+    official_names = attachment_names(attachments or Path(__file__).resolve().parents[1]/"data"/"official-attachments.bin")
     book = load_workbook(manifest, read_only=True, data_only=True)
     notices = {}
     for cat, date, basis, posted, title, ground, icon, status, url, post, board in list(book["posts"].values)[1:]:
@@ -73,6 +93,10 @@ def build(root, manifest, output, drug_seed=None):
             numbered = DATED_ID.match(file.name) or (DRUG_ID.match(file.name) if cat == "약제" else None)
             candidates = names[(cat, canonical(file.name), file.stat().st_size)]
             post = numbered[1] if numbered else next(iter(candidates)) if len(candidates) == 1 else None
+            if not post:
+                official = official_names[cat, canonical(file.stem)]
+                if len(official) == 1:
+                    post = next(iter(official))
             if (cat, post) in notices:
                 notices[(cat, post)]["localFiles"].append(file.name)
             else:
@@ -94,9 +118,10 @@ def build(root, manifest, output, drug_seed=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, required=True, help="Parent of the three original data directories")
+    parser.add_argument("--root", type=Path, required=True, help="Parent of the original data directories")
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--drug-seed", type=Path)
+    parser.add_argument("--attachments", type=Path, help="Official attachment register for matching original filenames")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    build(args.root, args.manifest, args.out, args.drug_seed)
+    build(args.root, args.manifest, args.out, args.drug_seed, args.attachments)
