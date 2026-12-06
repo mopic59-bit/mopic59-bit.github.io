@@ -59,6 +59,9 @@ def pack(key, records, sources_path, out):
                 periods.extend((i,j))
             index_buffer.append([code, name, kind, " | ".join(s for s in aliases if s != name),
                                  len(meta["histories"]), len(records_buffer), periods])
+            if row.get("fields"):
+                index_buffer[-1].extend([[],row["fields"]])
+                meta["fieldCodes"] = meta.get("fieldCodes", 0) + 1
             records_buffer.append([code, events])
             history_size += len(line)
             meta["kinds"][kind] += 1
@@ -78,7 +81,7 @@ def pack(key, records, sources_path, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=["drug","fee","material"])
+    parser.add_argument("group", choices=["drug","fee","material","drg"])
     parser.add_argument("records", type=Path)
     parser.add_argument("sources", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1]/"data")

@@ -5,8 +5,8 @@ const node = (tag, text, cls) => {
 };
 const button = (text, fn, cls) => {const b=node("button",text,cls);b.type="button";b.onclick=fn;return b;};
 const fmt = n => n.toLocaleString("ko-KR");
-const labels = {drug:"약제",fee:"행위 · 검사",material:"치료재료"};
-const types=["전체","약제","행위","검사","치료재료"];
+const labels = {drug:"약제",fee:"행위 · 검사",material:"치료재료",drg:"포괄수가(DRG)"};
+const types=["전체","약제","행위","검사","치료재료","포괄수가(DRG)"];
 let meta={}, coverage, worker, generation=0,pageNum=1, current, openToken=0, autoOpen="";
 const binary = async path => {
   const r=await fetch("data/"+path);
@@ -23,10 +23,20 @@ function official(url) {
 }
 function link(title,url){const a=node("a",title);a.href=url;a.target="_blank";a.rel="noopener";return a;}
 function hint(t){$("items").replaceChildren(node("div",t,"hint"));$("pager").replaceChildren();}
-function takeQuery(){return {text:$("q").value.trim(),kind:document.querySelector("[name=kind]:checked")?.value||"",start:$("start").value,end:$("end").value,label:$("event").value};}
+function takeQuery(){return {text:$("q").value.trim(),kind:document.querySelector("[name=kind]:checked")?.value||"",field:$("field").value,start:$("start").value,end:$("end").value,label:$("event").value};}
+function fieldChoices(selected=""){
+  const kind=takeQuery().kind,schema=kind?(FIELD_SCHEMA[kind]||[]):[...new Set(Object.values(FIELD_SCHEMA).flat())];
+  $("field").replaceChildren(new Option("모든 항목",""),...schema.map(k=>new Option(k,k)));
+  if(schema.includes(selected))$("field").value=selected;
+}
+function fieldsView(kind,code,values){
+  const dl=node("dl",undefined,"source-fields"),schema=FIELD_SCHEMA[kind]||[];
+  schema.forEach((label,i)=>{const cell=node("div");cell.append(node("dt",label),node("dd",i===0?code:(values?.[i]||"원문 미기재")));dl.append(cell);});
+  return dl;
+}
 function updateUrl(q, code="") {
   const url=new URL(location.href);url.search="";
-  for(const [k,v] of Object.entries({q:q.text,kind:q.kind,from:q.start,to:q.end,event:q.label,code}))if(v)url.searchParams.set(k,v);
+  for(const [k,v] of Object.entries({q:q.text,kind:q.kind,field:q.field,from:q.start,to:q.end,event:q.label,code}))if(v)url.searchParams.set(k,v);
   history.replaceState(null,"",url);
 }
 function run(resetLink=true){
@@ -46,6 +56,11 @@ function renderResults(m) {
   m.rows.forEach(r=>{
     const b=button("",()=>openHistory(r),"hit");
     [[r[2],"tag"],[r[0],"mono"],[r[1],"name"],[r[7],"badge"],[r[6],"date"]].forEach(([v,c])=>b.append(node("span",v,c)));
+    if(r[9]){
+      const details=fieldsView(r[2],r[0],r[9]);
+      const edition=node("div");edition.append(node("dt","항목 판본일"),node("dd",r[9][0]));
+      details.append(edition);b.append(details);b.classList.add("with-fields");
+    }
     $("items").append(b);
   });
   const max=Math.ceil(m.total/25), goto=p=>worker.postMessage({type:"page",id:generation,page:p});
@@ -95,6 +110,13 @@ async function openHistory(r){
     const attachments=await allAttachments();
     if(token!==openToken)return;
     const frag=document.createDocumentFragment();
+    if(r[9]){
+      const show=(v)=>{const section=node("section",undefined,"field-panel");section.append(fieldsView(r[2],r[0],v));
+        const source=sources[v[v.length-1]],url=official(source?.[2]);
+        section.append(url?link(v[0]+" 판본 · "+source[0],url):node("small",v[0]+" 판본"));return section;};
+      frag.append(show(r[9]));
+      if(r[10]?.length>1){const variants=node("details");variants.append(node("summary","다른 판본의 항목 보기"));for(const v of r[10])if(v.join()!==r[9].join())variants.append(show(v));frag.append(variants);}
+    }
     const namesByDate=new Map();
     for(const e of events){if(!namesByDate.has(e[0]))namesByDate.set(e[0],new Set());namesByDate.get(e[0]).add(e[2]);}
     const sharedSchedule=(r[2]==="행위"||r[2]==="검사")&&[...namesByDate.values()].some(names=>names.size>1);
@@ -118,7 +140,7 @@ async function openHistory(r){
         const d=node("details");d.append(node("summary","직전 기록과 상세 비교"),node("p","직전　"+prev[4]),node("p","이번　"+e[4]));article.append(d);
       }
       if(s){const div=node("div",undefined,"source");const title=[s[0],s[1]].filter(Boolean).join(" · ");const u=official(s[2]);div.append(u?link(title,u):node("span",title));
-        if(u){const id=new URL(u).searchParams.get("brdBltNo"),category=r[2]==="검사"?"행위":r[2],files=(attachments[category+"/"+id]||attachments["약제/"+id])?.[1];
+        if(u){const id=new URL(u).searchParams.get("brdBltNo"),category=r[2]==="검사"?"행위":r[2],files=attachments[category+"/"+id]?.[1];
           if(files?.length){const box=node("details");box.append(node("summary","이 게시물의 공식 첨부 "+files.length+"개"));
             box.ontoggle=()=>{if(!box.open||box.children.length>1)return;for(const [n,,address] of files){const href=official(address);if(href){const line=node("div");line.append(link(n,href));box.append(line);}}};div.append(box);}
         }article.append(div);}
@@ -140,7 +162,7 @@ async function showBoard(){
     const [rows,attachmentIndex]=await Promise.all([binary(coverage.board),allAttachments()]);
     const sel=node("select"),year=node("select"),st=node("select"),inp=node("input"),summary=node("p"),list=node("div"),more=button("더 보기",()=>render(limit+40));
     inp.type="search";inp.placeholder="게시물 제목·고시번호";inp.setAttribute("aria-label","게시물 검색");sel.setAttribute("aria-label","게시물 분류");st.setAttribute("aria-label","원본 확보 상태");
-    ["전체 분류","약제","행위","치료재료"].forEach((t,i)=>sel.add(new Option(t,i?t:"")));
+    ["전체 분류","약제","행위","치료재료","포괄수가(DRG)"].forEach((t,i)=>sel.add(new Option(t,i?t:"")));
     year.setAttribute("aria-label","게시 연도");year.add(new Option("게시 연도 전체",""));
     [...new Set(rows.map(r=>r.posted.slice(0,4)).filter(Boolean))].sort().reverse().forEach(y=>year.add(new Option(y+"년",y)));
     ["기수집 원본 전체","기수집 파일 있음","기수집 파일 없음"].forEach((t,i)=>st.add(new Option(t,String(i))));
@@ -172,10 +194,14 @@ async function showBoard(){
 async function init(){
   const p=new URLSearchParams(location.search);
   for(const t of types){const label=node("label"),radio=node("input");radio.type="radio";radio.name="kind";radio.value=t==="전체"?"":t;radio.checked=radio.value===(types.includes(p.get("kind"))?p.get("kind"):"");label.append(radio,document.createTextNode(t));$("types").append(label);}
+  fieldChoices(p.get("field")||"");
+  $("types").addEventListener("change",()=>{fieldChoices($("field").value);if(worker)run();});
+  $("field").addEventListener("change",()=>{if(worker&&$("q").value.trim())run();});
+  $("form").addEventListener("reset",()=>setTimeout(()=>fieldChoices(),0));
   $("form").onsubmit=e=>{e.preventDefault();run();};$("end").oninput=$("start").oninput=()=>$("end").setCustomValidity("");
   $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("start").value=$("end").value=$("event").value="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());hint("코드나 명칭을 입력하거나 기간과 이력 구분을 선택하세요.");$("status").textContent="검색 대기";$("q").focus();};
   $("close").onclick=()=>$("history").close();$("history").onclose=()=>{openToken++;current=null;};$("share").onclick=copyLink;$("board").ontoggle=showBoard;
-  for(const [word,kind] of [["조스파타","약제"],["골수","검사"],["이식","행위"],["카테터","치료재료"]])$("examples").append(button(word,()=>{$("q").value=word;document.querySelector('[name=kind][value="'+kind+'"]').checked=true;run();}));
+  for(const [word,kind] of [["rituximab","약제"],["골수","검사"],["EB446","행위"],["카테터","치료재료"],["G08100","포괄수가(DRG)"]])$("examples").append(button(word,()=>{$("q").value=word;document.querySelector('[name=kind][value="'+kind+'"]').checked=true;fieldChoices();run();}));
   try{
     if(!window.Worker || !window.DecompressionStream)throw new Error("최신 Chrome, Edge, Safari 또는 Firefox에서 열어 주세요.");
     coverage=await json("coverage.json");const groups=await Promise.all(coverage.groups.map(k=>json(k+".json")));

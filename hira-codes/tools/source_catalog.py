@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from openpyxl import load_workbook
 
 
-FOLDERS = {"행위": "행위 코드", "약제": "약품급여목록표", "치료재료": "재료 코드"}
+FOLDERS = {"행위": "행위 코드", "약제": "약품급여목록표", "치료재료": "재료 코드", "포괄수가(DRG)": "포괄수가(DRG)"}
 FILE_TYPES = {".xls", ".xlsx", ".xlsb", ".xlsm", ".zip", ".hwp", ".hwpx", ".pdf"}
 TABLE_TYPES = {".xls", ".xlsx", ".xlsb", ".xlsm", ".zip"}
 DATED_ID = re.compile(r"^\d{4}-\d{2}-\d{2}_(\d+)_")
@@ -63,7 +63,7 @@ def build(root, manifest, output, drug_seed=None):
         unmatched = []
         count = tables = 0
         for file in sorted((root / folder).rglob("*")):
-            if not file.is_file() or file.suffix.lower() not in FILE_TYPES:
+            if not file.is_file() or file.name.startswith('~$') or file.suffix.lower() not in FILE_TYPES or file.resolve()==manifest.resolve():
                 continue
             count += 1
             tables += file.suffix.lower() in TABLE_TYPES

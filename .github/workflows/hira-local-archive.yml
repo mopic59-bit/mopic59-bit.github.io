@@ -1,0 +1,46 @@
+name: Assemble verified local HIRA archive
+on:
+  push:
+    branches: [hira-archive-20261207]
+    paths: ['archive-input/**', 'archive-build/**', '.github/workflows/hira-local-archive.yml', 'hira-codes/tools/**', 'hira-codes/*.js']
+permissions:
+  contents: write
+concurrency:
+  group: hira-local-archive
+  cancel-in-progress: false
+jobs:
+  publish-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hira-codes
+            archive-input
+            archive-build
+      - name: Merge historical sources and verify code, date and source pointers
+        shell: bash
+        run: |
+          set -euo pipefail
+          pids=()
+          for group in drug fee material drg; do
+            python3 -u hira-codes/tools/merge_archive.py "$group" hira-codes/data archive-input "$RUNNER_TEMP/$group" > "$RUNNER_TEMP/$group.log" 2>&1 &
+            pids+=("$!")
+          done
+          failed=0
+          for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          for group in drug fee material drg; do cat "$RUNNER_TEMP/$group.log"; done
+          exit "$failed"
+      - name: Verify the search worker and CSV with source-qualified examples
+        run: |
+          if [ -f hira-codes/data/official-attachments.json ]; then python3 hira-codes/tools/attach_register.py; fi
+          node archive-build/check-search.cjs hira-codes
+          du -sh hira-codes/data
+      - name: Record the checked candidate
+        run: |
+          git config user.name "HIRA public data build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hira-codes/data
+          git commit -m "Verify and assemble the four source-linked HIRA historical indexes"
+          git push origin HEAD:refs/heads/hira-archive-20261207

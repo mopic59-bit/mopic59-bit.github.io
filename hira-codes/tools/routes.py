@@ -18,7 +18,8 @@ def build(root, group):
         pairs, kinds, chars = set(), set(), set()
         for row in rows:
             kinds.add(row[2])
-            text = unicodedata.normalize("NFKC", " | ".join([row[0],row[1],row[3]])).lower()
+            values=[v for fields in (row[8] if len(row)>8 else []) for v in fields[1:-1]]
+            text = unicodedata.normalize("NFKC", " | ".join([row[0],row[1],row[3],*values])).lower()
             text = re.sub(r"[\s·ㆍ_\-]+","",text)
             chars.update(text)
             pairs.update(a+b for a,b in zip(text,text[1:]))
