@@ -1,0 +1,31 @@
+name: Add archived public drug and pharmacy fee records
+on:
+  push:
+    branches: [hira-early-notices]
+    paths: ['.github/workflows/hira-early-notices.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install openpyxl xlrd lxml pyxlsb
+      - run: python hira-codes/tools/early_preview.py
+      - name: Save verified historical observations
+        run: |
+          git config user.name "HIRA public data build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hira-codes/data
+          git commit -m 'Index verified 1999 pharmacy fee and 2001 to 2002 drug observations'
+          python - <<'PY'
+          import pathlib,subprocess,json
+          d=pathlib.Path('hira-codes/data')
+          doc=dict(tree=subprocess.check_output(['git','rev-parse','HEAD:hira-codes'],text=True).strip(),groups={k:{v:json.loads((d/(k+'.json')).read_bytes())[v] for v in ('codes','events','kinds')} for k in ('drug','fee','material')},coverage=json.loads((d/'coverage.json').read_bytes()))
+          pathlib.Path('hira-publication.json').write_text(json.dumps(doc,ensure_ascii=False),encoding='utf8')
+          PY
+          git add hira-publication.json
+          git commit -m 'Record historical notice validation'
+          git push origin HEAD:hira-early-notices
