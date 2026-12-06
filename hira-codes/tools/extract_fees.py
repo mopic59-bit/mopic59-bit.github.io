@@ -173,7 +173,7 @@ def parse_sheet(rows,sname,sourcedate,source_id,outputs):
     d_end=pick('삭제일자','삭제일','종료일자','적용종료일')
     cl=pick('분류번호'); ch=pick('장구분'); sec=pick('절구분'); sub=pick('세분류')
     basis=pick('산정명칭','산정명'); note=pick('비고'); ref=pick('관련근거'); op=pick('수술여부')
-    prices=[(n,i) for n,i in header.items() if '단가' in n or n=='요양·정신병원']
+    prices=[(n,i) for n,i in header.items() if '단가' in n or n=='요양·정신병원' or (n=='금액' and '약국' in sname)]
     score=pick('상대가치점수')
     copay=[(n,i) for n,i in header.items() if '본인부담' in n or '중복인정' in n]
     et=sheet_type(sname)

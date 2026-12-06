@@ -150,7 +150,7 @@ def stage(src,dest):
         shutil.copyfile(src,dest)
 
 
-def pins(snapshot,cache,originals):
+def pins(snapshot,cache,originals,direct=None):
     files={f["sha"].lower():safe_name(f["file"]) for f in snapshot["files"]}
     matches={}
     for sha in files:
@@ -160,20 +160,53 @@ def pins(snapshot,cache,originals):
     trace=[]
     if len(matches)<len(files):
         url=official(snapshot["url"])
-        for name,ext,link in attachments(fetch(url,limit=5_000_000)):
+        tried=set()
+        remarks=[]
+        def check(name,ext,link):
+            if link in tried:
+                return
+            tried.add(link)
             if ext in {"pdf","hwp","hwpx","doc","docx","ppt","jpg","png"}:
-                continue
-            data=fetch(link,url)
+                return
+            try:
+                data=fetch(link,url)
+            except Exception as exc:
+                remarks.append(f"{link}: {exc}")
+                return
             sha=hashlib.sha256(data).hexdigest()
             trace.append([name,link,sha])
             if sha not in files:
-                continue
+                remarks.append(f"{link}: {len(data)} bytes, sha256={sha}, magic={data[:8].hex()}")
+                return
             _,obj=cache.insert(data)
             matches[sha]=obj
-            if len(matches)==len(files):
-                break
+        for sha in files:
+            if sha in matches:
+                continue
+            link=(direct or {}).get(sha)
+            if link:
+                check("첨부 원본 URL","",link)
+        if len(matches)<len(files) and int(snapshot["id"])>=1703:
+            # Recent monthly posts in this board conventionally number the public
+            # workbook 1; a number is only accepted when its content matches the pin.
+            for ordinal in range(1,4):
+                args=(ordinal,snapshot["id"],1,59)
+                check("최근 게시물 첨부 후보","",BASE+"/bbs/bbsCDownLoad.do?"+urlencode(dict(zip(PARAMS,args))))
+                if len(matches)==len(files):
+                    break
+        if len(matches)<len(files):
+            try:
+                page=fetch(url,limit=5_000_000)
+                items=attachments(page)
+                remarks.append(f"detail HTTP body {len(page)} bytes, {len(items)} parsed attachments")
+                for name,ext,link in items:
+                    check(name,ext,link)
+                    if len(matches)==len(files):
+                        break
+            except Exception as exc:
+                remarks.append(f"detail: {exc}")
     if set(matches)!=set(files):
-        raise ValueError("게시물 첨부에서 기대 SHA-256 미확인: "+",".join(sorted(set(files)-set(matches))))
+        raise ValueError("게시물 첨부에서 기대 SHA-256 미확인: "+",".join(sorted(set(files)-set(matches)))+"; "+"; ".join(remarks[:5]))
     for sha,obj in matches.items():
         stage(obj,originals/files[sha])
     return dict(id=snapshot["id"],date=snapshot["date"],url=snapshot["url"],hashes=list(files),fetched=trace)
@@ -291,7 +324,9 @@ def parallel(items,workers,operation,gaps,stage_name):
             try:
                 results[str(item["id"])]=future.result()
             except Exception as exc:
-                gaps.append(dict(stage=stage_name,id=str(item["id"]),url=item.get("url"),reason=str(exc)[:360]))
+                gaps.append(dict(stage=stage_name,id=str(item["id"]),url=item.get("url"),reason=str(exc)[:1200]))
+                if stage_name=="master":
+                    print(f"master {item['id']}: {str(exc)[:900]}",flush=True)
             if i%25==0 or i==len(items):
                 print(f"{stage_name}: {i}/{len(items)}",flush=True)
     return results
@@ -319,7 +354,9 @@ def run(a):
             tmp=Path(tmp)
             masters=tmp/"masters"
             masters.mkdir()
-            verified=parallel(requested,a.workers,lambda s:pins(s,cache,masters),gaps,"master")
+            linkfile=TOOLS/"drug-official-links.json"
+            direct=json.loads(linkfile.read_bytes()) if linkfile.is_file() else {}
+            verified=parallel(requested,a.workers,lambda s:pins(s,cache,masters,direct),gaps,"master")
             accepted=[s for s in requested if str(s["id"]) in verified]
             status["verifiedMasters"]=len(accepted)
             status["missingMasters"]=len(requested)-len(accepted)

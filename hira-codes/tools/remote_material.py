@@ -9,11 +9,13 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_compl
 from datetime import datetime, timezone
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
 import tempfile
 import time
+import zipfile
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -23,7 +25,7 @@ import index_attachments as index
 
 HOST='www.hira.or.kr'
 SUFFIX=re.compile(r'\.(xlsx|xlsm|xlsb|xls|zip|csv)(?:\.|$)',re.I)
-MAGIC=(b'PK\x03\x04',b'\xd0\xcf\x11\xe0',b'\x09\x00',b'\x09\x02',b'\x09\x04',b'\x09\x08')
+BIFF=(b'\x09\x00',b'\x09\x02',b'\x09\x04',b'\x09\x08')
 QUICK_IDS=('47123','53233')
 STATES={'확인','첨부 미표시'}
 
@@ -61,14 +63,38 @@ def candidates(items):
         if url in seen:continue
         seen.add(url)
         exts=SUFFIX.findall(name)
-        ext=exts[-1].lower() if exts else str(icon).lower()
-        if ext in index.KINDS:yield name,ext,url
+        ext=exts[-1].lower() if exts else str(icon or '').lower()
+        if ext in index.KINDS or ext in ('','etc','exe','unknown','file'):
+            yield name,ext or 'etc',url
 
 def bounded_name(name,ext):
     # Keep a short, readable Korean filename while respecting Linux byte component limits.
     s=re.sub(r'[\x00-\x1f<>:"/\\|?*]','_',name).strip(' .')
     if s.lower().endswith('.'+ext):s=s[:-(len(ext)+1)]
     return s.encode('utf8')[:156].decode('utf8','ignore').strip(' .')+'.'+ext
+
+def identify(path,first,declared):
+    if first.startswith(BIFF):return 'xls'
+    if first.startswith(b'\xd0\xcf\x11\xe0'):
+        from xlrd.compdoc import CompDoc
+        compound=CompDoc(path.read_bytes(),logfile=io.StringIO())
+        streams={entry.name for entry in compound.dirlist if entry.etype==2}
+        if 'Workbook' in streams or 'Book' in streams:return 'xls'
+        if 'FileHeader' in streams and (compound.get_named_stream('FileHeader') or b'').startswith(b'HWP Document File'):
+            return 'hwp'
+        return 'unknown-ole'
+    if first.startswith((b'PK',b'MZ')) and zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as archive:
+            names=set(archive.namelist())
+            if 'xl/workbook.xml' in names:return 'xlsx'
+            if 'xl/workbook.bin' in names:return 'xlsb'
+            if 'word/document.xml' in names:return 'docx'
+            if 'Contents/content.hpf' in names:return 'hwpx'
+            return 'zip'
+    if first.startswith(b'%PDF-'):return 'pdf'
+    if first.startswith(b'MZ'):return 'non-archive-exe'
+    if declared=='csv':return 'csv'
+    return 'unknown'
 
 def fetch(task):
     base,n,order,name,ext,url=task
@@ -91,13 +117,21 @@ def fetch(task):
             with build_opener(SameOrigin()).open(req,timeout=60) as response,path.open('wb') as dest:
                 if not is_hira(response.geturl()):raise ValueError('공식 호스트 확인 필요')
                 first=response.read(512)
-                if not first or (not first.startswith(MAGIC) and ext!='csv'):
-                    raise ValueError('엑셀·ZIP 파일 형식 확인 필요')
+                if not first:raise ValueError('빈 응답')
                 if first.lstrip().lower().startswith((b'<!doctype html',b'<html')):raise ValueError('첨부 대신 HTML 반환')
                 dest.write(first);digest.update(first);size=len(first)
                 for chunk in iter(lambda:response.read(1024*1024),b''):
                     dest.write(chunk);digest.update(chunk);size+=len(chunk)
-            record.update(state='다운로드 완료',bytes=size,sha256=digest.hexdigest(),filename=path.name)
+            detected=identify(path,first,ext)
+            record.update(detectedFormat=detected,bytes=size,sha256=digest.hexdigest())
+            if detected not in index.KINDS:
+                path.unlink()
+                state='형식 확인 필요' if detected in ('unknown','unknown-ole') else '표 외 첨부'
+                return {**record,'state':state},None
+            if detected!=ext:
+                corrected=path.with_suffix('.'+detected)
+                path.rename(corrected);path=corrected
+            record.update(state='다운로드 완료',filename=path.name)
             return record,path
         except Exception as exc:
             path.unlink(missing_ok=True)
@@ -134,7 +168,7 @@ def run(args):
                 row,path=f.result();file_rows.append(row)
                 if path is not None:
                     n=futures[f]
-                    if row['extension'] in ('xlsb','csv'):
+                    if row['detectedFormat'] in ('xlsb','csv'):
                         row['parse']='변환 필요';flags['unsupported']+=1
                     else:
                         # Every parser job receives the register metadata and official URL directly.
@@ -151,22 +185,27 @@ def run(args):
         materials.aggregate(args,cache,len(jobs),downloaded)
         cover=json.loads((out/'material-coverage.json').read_text('utf8'))
         missing=sum(1 for r in notice_rows if r['state'] not in STATES)
-        got=counts['다운로드 완료'];skipped=len(jobs)-got
+        got=counts['다운로드 완료'];other=counts['표 외 첨부'];skipped=len(jobs)-got-other
         notes=[('공식 과거·최근 원문 2건으로 구축한 빠른 조회판입니다.' if args.quick else
                  f'등록된 치료재료 심평원 게시물 {len(notices):,}건을 대상으로 첨부를 확인했습니다.'),
-               f'표·ZIP 첨부 {len(jobs):,}개 중 {got:,}개를 받았고, {cover["with_rows"]:,}개에서 코드·품명 행을 확인했습니다.']
+               f'첨부 후보 {len(jobs):,}개에서 표·ZIP {got:,}개를 받았고, {cover["with_rows"]:,}개에서 코드·품명 행을 확인했습니다.']
+        if other:notes.append(f'파일 본문에서 확인한 한글·PDF 등 표 외 첨부 {other:,}개를 구분했습니다.')
         if missing or skipped or flags['unsupported']:
             notes.append(f'게시물 확인 필요 {missing:,}건, 내려받기 미완료 {skipped:,}개, 형식 변환 필요 {flags["unsupported"]:,}개입니다.')
         if cover['quarantined_rows']:notes.append(f'날짜·금액 확인이 필요한 원본 행 {cover["quarantined_rows"]:,}건을 이력에서 제외했습니다.')
         ledger={'notices':sorted(notice_rows,key=lambda x:x['id']),'files':sorted(file_rows,key=lambda x:(x['id'],x['url']))}
         atomic_json(out/'remote-ledger.json.gz',ledger,True)
         status=dict(mode='quick' if args.quick else 'full',checkedAt=datetime.now(timezone.utc).isoformat(),
-                    notices=len(notices),noticeFailures=missing,attachments=len(jobs),downloaded=got,parseable=cover['with_rows'],
+                    notices=len(notices),noticeFailures=missing,attachments=len(jobs),downloaded=got,nonTabular=other,parseable=cover['with_rows'],
                     sourceNotices=len(usable),codes=cover['records'],events=cover['events'],notes=notes)
         atomic_json(out/'remote-status.json',status)
         print(json.dumps(status,ensure_ascii=False),flush=True)
+        if args.quick:
+            for row in ledger['files']:
+                print(json.dumps({k:row[k] for k in ('id','name','extension','detectedFormat','state','recognizedRows','error','parseErrors') if k in row},ensure_ascii=False),flush=True)
         if not cover['records'] or args.quick and usable!=set(QUICK_IDS):
-            raise RuntimeError('공식 원문을 충분히 불러오지 못했습니다. remote-ledger.json.gz 참조')
+            gaps=sorted(set(QUICK_IDS)-usable) if args.quick else []
+            raise RuntimeError(f'공식 원문에서 코드 행 확인 실패. 해당 공고 {gaps}. remote-ledger.json.gz 참조')
         if args.quick:
             with gzip.open(out/'material.jsonl.gz','rt',encoding='utf8') as data:
                 sample=next((json.loads(line) for line in data if '"code":"A0013001"' in line),None)

@@ -110,7 +110,7 @@ def xls_sheets(data):
 
 def members(data,name,depth=0):
     if depth>3:return
-    if data.startswith(b'PK'):
+    if data.startswith(b'PK') or (data.startswith(b'MZ') and zipfile.is_zipfile(io.BytesIO(data))):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             if 'xl/workbook.xml' in z.namelist():
                 yield name,xlsx_sheets(data)
@@ -120,7 +120,7 @@ def members(data,name,depth=0):
                     if not f.flag_bits&0x800:
                         try:n=n.encode('cp437').decode('cp949')
                         except UnicodeError:pass
-                    if n.lower().endswith(('.xlsx','.xls','.zip')) and not Path(n).name.startswith('~$'):
+                    if n.lower().endswith(('.xlsx','.xls','.xlsm','.zip','.exe')) and not Path(n).name.startswith('~$'):
                         yield from members(z.read(f),name+' › '+n,depth+1)
     elif data.startswith((b'\xd0\xcf\x11\xe0',b'\x09\x00',b'\x09\x02',b'\x09\x04',b'\x09\x08')):
         yield name,xls_sheets(data)

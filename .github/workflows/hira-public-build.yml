@@ -41,6 +41,18 @@ jobs:
           fi
       - name: Download official sources and verify the search index
         run: python hira-codes/tools/remote_release.py "${{ matrix.group }}" "$MODE" --work "$RUNNER_TEMP/hira" --links "$RUNNER_TEMP/links.bin"
+      - name: Report unsuccessful downloads or unrecognized workbooks
+        if: failure()
+        shell: python
+        run: |
+          import gzip,json,os,pathlib
+          path=pathlib.Path(os.environ["RUNNER_TEMP"])/"hira"
+          for name in ("drug-gaps.json","remote-fee-audit.json","remote-ledger.json.gz","remote-status.json"):
+              file=path/name
+              if not file.is_file(): continue
+              raw=file.read_bytes()
+              if name.endswith(".gz"): raw=gzip.decompress(raw)
+              print(name,raw.decode("utf8")[:9500])
       - uses: actions/upload-artifact@v4
         with:
           name: public-index-${{ matrix.group }}

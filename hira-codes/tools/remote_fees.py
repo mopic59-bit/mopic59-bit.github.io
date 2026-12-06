@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import struct
 from tempfile import TemporaryDirectory
 import time
 import zipfile
@@ -28,6 +29,7 @@ from index_attachments import extract as extract_links
 
 HOST='www.hira.or.kr'
 QUICK=('53217','53242')
+CROSS_LISTED={('약제','47126')}  # verified pharmacy service fee workbook, not a drug price list
 TABLES={'xls','xlsx','xlsm','xlsb','zip'}
 GENERIC={'','etc','file','attach','bin'}
 PROBES=('C8031','X5061')
@@ -86,7 +88,7 @@ def effective(notice):
 
 def attachment_list(notice,links):
     official_url(notice['url'])
-    cached=links.get('행위/'+str(notice['id']),[])
+    cached=links.get(notice['category']+'/'+str(notice['id']),[])
     if len(cached)==2 and cached[0]=='확인' and cached[1]:return cached[1]
     if len(cached)==2 and cached[0]=='첨부 미표시':return []
     items,valid=extract_links(get(notice['url']))
@@ -109,9 +111,30 @@ def init_db(conn):
 
 
 def add_workbook(conn,notice,name,url,path,sha,size,cache):
-    directory,info=fees.parse_file((path,0,effective(notice),notice['url'],cache,name))
+    parse_name=name
+    if sniff(path)=='xlsb':
+        # Stream BIFF12 cells. Some official .etc attachments are binary workbooks.
+        try:
+            import pyxlsb
+            from openpyxl import Workbook
+        except ImportError as exc:raise RuntimeError('XLSB 판독에는 pyxlsb 및 openpyxl 필요') from exc
+        converted=path.with_name('converted.xlsx')
+        normal=Workbook(write_only=True)
+        with pyxlsb.open_workbook(str(path)) as original:
+            for tab in original.sheets:
+                with original.get_sheet(tab) as sheet:
+                    ws=normal.create_sheet(tab)
+                    for row in sheet.rows(sparse=True):
+                        vals=[None]*52
+                        for cell in row:
+                            if 0<=cell.c<52:vals[cell.c]=cell.v
+                        ws.append(vals)
+        normal.save(converted);path=converted
+        parse_name=name+'.xlsx'
+    directory,info=fees.parse_file((path,0,effective(notice),notice['url'],cache,parse_name))
     mapped={}
     for sid,(label,sheet,article) in info['sources'].items():
+        if label==parse_name:label=name
         conn.execute('INSERT OR IGNORE INTO sources(name,sheet,url) VALUES(?,?,?)',(label,sheet,article))
         mapped[int(sid)]=conn.execute('SELECT id FROM sources WHERE name=? AND sheet=? AND url=?',(label,sheet,article)).fetchone()[0]
     def records():
@@ -146,7 +169,18 @@ def sniff(path):
             if 'xl/workbook.xml' in z.namelist():return 'xlsx'
             if 'xl/workbook.bin' in z.namelist():return 'xlsb'
             return 'zip'
-    if sig.startswith((b'\xd0\xcf\x11\xe0',b'\x09\x00',b'\x09\x02',b'\x09\x04',b'\x09\x08')):return 'xls'
+    if sig.startswith(b'\xd0\xcf\x11\xe0'):
+        with path.open('rb') as f:
+            header=f.read(512)
+            if len(header)==512:
+                shift=struct.unpack_from('<H',header,30)[0]
+                first=struct.unpack_from('<I',header,48)[0]
+                if shift in (9,12) and (first+1)*(1<<shift)<path.stat().st_size:
+                    f.seek((first+1)*(1<<shift));directory=f.read(1<<shift)
+                    if any(s.encode('utf-16le') in directory for s in ('FileHeader','DocInfo','BodyText')):return 'hwp'
+                    if 'WordDocument'.encode('utf-16le') in directory:return 'doc'
+        return 'xls'
+    if sig.startswith((b'\x09\x00',b'\x09\x02',b'\x09\x04',b'\x09\x08')):return 'xls'
     if sig.startswith(b'7z\xbc\xaf\x27\x1c'):return '7z'
     if sig.startswith(b'Rar!'):return 'rar'
     if sig.startswith(b'%PDF'):return 'pdf'
@@ -154,12 +188,14 @@ def sniff(path):
 
 
 def process(conn,notice,links,work):
-    result=dict(id=str(notice['id']),posted=notice['posted'],effective=effective(notice),files=[],excluded=[],errors=[])
+    result=dict(id=str(notice['id']),registerCategory=notice['category'],posted=notice['posted'],effective=effective(notice),files=[],excluded=[],errors=[])
     try:items=attachment_list(notice,links)
     except Exception as exc:
         result['errors'].append(str(exc));return result
     for name,icon,url in items:
         ext=Path(name).suffix.lower().lstrip('.')
+        if ext in ('pdf','hwp','hwpx','doc','docx'):
+            result['excluded'].append([name,ext]);continue
         if ext not in TABLES:ext=icon.lower().lstrip('.')
         if ext not in TABLES|GENERIC:
             result['excluded'].append([name,icon]);continue
@@ -175,7 +211,7 @@ def process(conn,notice,links,work):
                 kind=sniff(path)
                 if kind not in TABLES:
                     result['excluded'].append([name,'파일 서명 '+(kind or '형식 미확인'),url,sha,size])
-                    if kind!='pdf':result['errors'].append([name,'표 판독 형식 미확인: '+(kind or 'unknown')])
+                    if kind not in ('pdf','hwp','doc'):result['errors'].append([name,'표 판독 형식 미확인: '+(kind or 'unknown')])
                     continue
                 if Path(name).suffix.lower().lstrip('.') not in TABLES:
                     base=name[:-4] if name.lower().endswith('.etc') else name
@@ -220,7 +256,8 @@ def main():
     if args.offset<0 or (args.limit is not None and args.limit<1):ap.error('Invalid --offset/--limit')
     if args.quick and (args.offset or args.limit):ap.error('Quick mode uses two pinned official releases')
     register=read_bin(args.register)
-    notices=sorted((n for n in register if n['category']=='행위'),key=lambda n:(n['posted'],int(n['id'])))
+    notices=sorted((n for n in register if n['category']=='행위' or (n['category'],str(n['id'])) in CROSS_LISTED),
+                   key=lambda n:(n['posted'],int(n['id'])))
     if len(notices)!=len({str(n['id']) for n in notices}):raise ValueError('공고 번호 중복')
     if args.quick:
         selected=[n for n in notices if n['id'] in QUICK]
@@ -228,7 +265,8 @@ def main():
     else:selected=notices[args.offset:args.offset+args.limit if args.limit is not None else None]
     links=read_bin(args.links) if args.links else {}
     out=args.out;out.mkdir(parents=True,exist_ok=True)
-    with closing(sqlite3.connect(out/'fee-work.sqlite')) as conn:
+    state=out/('fee-quick.sqlite' if args.quick else 'fee-full.sqlite')
+    with closing(sqlite3.connect(state)) as conn:
         init_db(conn)
         for i,n in enumerate(selected,1):
             report=process(conn,n,links,out)
@@ -245,6 +283,8 @@ def main():
         issue_count=sum(len(f['issues']) for r in records for f in r['files'])
         mode='2026년 11·12월 공식 자료' if args.quick else '공식 자료실 과거 수집분'
         notes=[f"행위·검사 {mode}. 공고 {len(records):,}건을 조회해 첨부파일 {len(attached):,}개에서 코드 {status['codes']:,}개와 이력 {status['events']:,}건을 색인했습니다."]
+        if any(r['id']=='47126' for r,f in attached):
+            notes.append("약제 자료실의 공고 47126호에는 약국 서비스 수가가 수록되어 행위 검색에 포함했습니다.")
         if dates:notes.append(f"색인된 원본 게시일은 {min(dates)}~{max(dates)}이며, 행에 기록된 적용일 또는 자료에 명시된 기준일은 {status['minDate']}~{status['maxDate']}입니다.")
         if current and not delta:notes.append("2026년 12월 1일 공고에서 신설·변경·삭제가 명시된 코드 행은 아직 확인되지 않았습니다.")
         if error_count or issue_count:notes.append(f'행위 첨부 조회·판독 오류 {error_count:,}건, 시트·행 확인 사항 {issue_count:,}건이 있습니다.')
