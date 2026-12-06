@@ -1,0 +1,89 @@
+name: Build HIRA public code history
+on:
+  push:
+    branches: [hira-build-quick, hira-build-full]
+    paths:
+      - 'hira-codes/tools/**'
+      - '.github/workflows/hira-public-build.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Source range
+        type: choice
+        required: true
+        options: [full, quick]
+permissions:
+  contents: read
+concurrency:
+  group: hira-import-${{ github.ref }}-${{ inputs.mode }}
+  cancel-in-progress: false
+env:
+  MODE: ${{ inputs.mode || (github.ref_name == 'hira-build-quick' && 'quick' || 'full') }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [drug, fee, material]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl xlrd lxml
+      - name: Locate verified HIRA attachment links
+        run: |
+          if git fetch --depth=1 origin hira-source-backfill; then
+            git show FETCH_HEAD:hira-codes/data/official-attachments.bin > "$RUNNER_TEMP/links.tmp" && mv "$RUNNER_TEMP/links.tmp" "$RUNNER_TEMP/links.bin" || true
+          fi
+      - name: Download official sources and verify the search index
+        run: python hira-codes/tools/remote_release.py "${{ matrix.group }}" "$MODE" --work "$RUNNER_TEMP/hira" --links "$RUNNER_TEMP/links.bin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-index-${{ matrix.group }}
+          path: |
+            hira-codes/data/${{ matrix.group }}.json
+            hira-codes/data/${{ matrix.group }}-coverage.json
+            hira-codes/data/${{ matrix.group }}/
+            hira-codes/data/audit/${{ matrix.group }}/
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: public-index-*
+          path: hira-codes/data
+          merge-multiple: true
+      - name: Include the official attachment register if ready
+        run: |
+          if git fetch --depth=1 origin hira-source-backfill; then
+            if git cat-file -e FETCH_HEAD:hira-codes/data/official-attachments.json; then
+              git checkout FETCH_HEAD -- hira-codes/data/official-attachments.bin hira-codes/data/official-attachments.json
+            fi
+          fi
+      - name: Verify all category data and record a reusable publication
+        run: |
+          python3 hira-codes/tools/remote_release.py finish "$MODE"
+          git config user.name "HIRA public data build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hira-codes/
+          git commit -m "Build verified HIRA ${MODE} source data (run ${GITHUB_RUN_ID})"
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          tree=subprocess.check_output(['git','rev-parse','HEAD:hira-codes'],text=True).strip()
+          root=pathlib.Path('hira-codes/data')
+          groups={k:{v:json.loads((root/(k+'.json')).read_bytes())[v] for v in ('codes','events','kinds')} for k in ('drug','fee','material')}
+          pathlib.Path('hira-publication.json').write_text(json.dumps(dict(tree=tree,groups=groups,coverage=json.loads((root/'coverage.json').read_bytes())),ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+          git add hira-publication.json
+          git commit -m "Record verified public data tree and coverage"
+          git push origin HEAD:"refs/heads/hira-index-${MODE}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
