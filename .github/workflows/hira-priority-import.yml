@@ -16,18 +16,12 @@ jobs:
           name: hira-official-source-workbooks
           run-id: 47638205137
           github-token: ${{ github.token }}
-      - name: Identify official file formats and worksheet names
+      - run: python3 -m pip install olefile xlrd openpyxl
+      - run: python3 tools/read_early_sources.py
+      - name: Record public official historical schemas
         run: |
-          python3 - <<'PY'
-          import pathlib,zipfile,json
-          for f in pathlib.Path("inputs").glob("*"):
-              with f.open("rb") as s: print(f.name,s.read(28).hex())
-              if zipfile.is_zipfile(f):
-                  with zipfile.ZipFile(f) as z: print(z.namelist()[:15])
-          print(pathlib.Path('results/dec/fee-delta-audit.json').read_text()[:1500])
-          PY
           git config user.name 'HIRA public source verification'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add results/priority-ledger.json results/early-headers.json results/dec/fee-delta-audit.json
-          git commit -m 'Record schemas and verified hashes of official historical attachments'
+          git add results/historical-schemas.json
+          git commit -m 'Record official 2002 drug file fields and effective-date clauses'
           git push origin HEAD:hira-priority-import
