@@ -49,7 +49,7 @@ function datasetHTML(a,t,rows) {
   const matched=rows.length===t.count ? '' : ' · 일치 '+number(rows.length)+'개';
   const note=t.listCount ? ` · 엑셀 목록 ${number(t.listCount)}개, 세부 행·제공 기준 ${number(t.count)}개` : '';
   const fileLabel=t.sheet ? t.sheet+' 시트' : '데이터셋변수(항목)정보 시트';
-  return `<section class="dataset" id="ds-${t.code}" aria-labelledby="title-${t.code}"><div role="table" aria-labelledby="title-${t.code}" aria-colcount="3"><div class="tablehead"><div class="tableinfo"><div><div class="tabletitle"><h3 id="title-${t.code}">${safe(t.name)}</h3><span class="tablecode">${safe(t.code)}</span></div><div class="tablemeta">${safe(a.name)} · ${safe(t.years)} · 변수 ${number(t.count)}개${matched}${note}</div></div><a class="sourceLink" href="https://hcdl.mohw.go.kr/notice/detail/1012/1" target="_blank" rel="noopener noreferrer" title="${safe(a.name+' · '+fileLabel)}">공식 공지 · 카탈로그</a></div><div class="gridhead" role="row"><span role="columnheader">변수 (컬럼명)</span><span role="columnheader">변수명 (컬럼 한글명)</span><span role="columnheader">변수값 설명 · 예시</span></div></div>${chunks.join('')}</div></section>`;
+  return `<section class="dataset" id="ds-${t.code}" aria-labelledby="title-${t.code}"><div role="table" aria-labelledby="title-${t.code}" aria-colcount="3"><div class="tablehead"><div class="tableinfo"><div><div class="tabletitle"><h3 id="title-${t.code}">${safe(t.name)}</h3><span class="tablecode">${safe(t.code)}</span></div><div class="tablemeta">${safe(a.name)} · ${safe(t.years)} · 변수 ${number(t.count)}개${matched}${note}</div></div><a class="sourceLink" href="sources/data-catalog.zip" download="데이터_카탈로그_2026-12.zip" title="${safe(a.name+' · '+fileLabel)}">카탈로그 ZIP</a></div><div class="gridhead" role="row"><span role="columnheader">변수 (컬럼명)</span><span role="columnheader">변수명 (컬럼 한글명)</span><span role="columnheader">변수값 설명 · 예시</span></div></div>${chunks.join('')}</div></section>`;
 }
 const agencyNotes = {
   CDM:'부산대·전남대·경북대 통합 제공 기준입니다. 통합 카탈로그에 기재된 부산대·양산부산대·전남대·화순전남대·경북대·칠곡경북대병원의 공통 구조를 표시합니다.',
@@ -109,8 +109,8 @@ function showGuide(key) {
   if (!doc) return;
   el('guideTitle').textContent=doc.title;
   el('guideSummary').replaceChildren(...doc.summary.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
-  el('guideDownload').href="https://hcdl.mohw.go.kr/notice/detail/1012/1";
-  const link=el('guideDownload');link.removeAttribute('download');link.target='_blank';link.rel='noopener noreferrer';link.title=doc.filename;
+  el('guideDownload').href=resourcePath('sources/'+key+'.pdf');
+  el('guideDownload').download=doc.filename;
   el('guidePage').replaceChildren(...doc.pages.map((title,i)=>new Option((i+1)+'쪽 · '+title,i)));
   el('guidePages').replaceChildren(...doc.pages.map((title,i)=>{
     const fig=document.createElement('figure'),cap=document.createElement('figcaption'),img=document.createElement('img');

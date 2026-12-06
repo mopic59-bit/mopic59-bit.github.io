@@ -9,7 +9,7 @@
       : new Response(file);
     window.CATALOG = await data.json();
     const app = document.createElement('script');
-    app.src = 'app.js';
+    app.src = 'app.js?v=2';
     document.head.append(app);
   } catch (error) {
     const listing = document.getElementById('listing');
