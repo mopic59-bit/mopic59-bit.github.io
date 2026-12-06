@@ -21,7 +21,13 @@
 
 GitHub의 **Actions → Build HIRA public code history → Run workflow**에서 `full`을 선택하면 등록된 심평원 게시물의 공식 첨부파일을 다시 내려받습니다. 원문 판독과 코드·날짜·출처 연결 검증을 마친 뒤 전체판의 코드 수와 이력 수를 직전 공개판과 비교합니다. 통과한 자료를 GitHub Pages에 반영합니다. 새 고시가 발표되면 먼저 게시물 목록과 해당 약제 판본의 확인 정보를 갱신합니다.
 
-원본 첨부파일을 보관하려면 아래 명령으로 약제·행위·치료재료·포괄수가(DRG) 폴더에 이어 받습니다. 공식 게시물의 표·압축파일과 고시 문서를 함께 수집합니다. 원본 주소, 파일 해시와 실패 사유는 지정한 폴더의 `hira-source-downloads.csv`에 기록됩니다. `--category 약제` 또는 `--from-year 2000 --until-year 2005`로 범위를 선택할 수 있습니다.
+이미 보유한 네 분류의 원본과 게시물 목록을 대조할 때는 아래 명령을 사용합니다. 이 과정은 로컬 파일만 읽습니다. 결과의 `matchedFiles`는 공식 게시물과 연결한 파일 수이며 코드 추출 건수는 각 분류의 판독 기록에서 확인합니다.
+
+```text
+python tools/source_catalog.py --root "자료 폴더" --manifest "게시물 목록.xlsx" --out "대조 결과 폴더"
+```
+
+원본 첨부파일을 보관하려면 아래 명령으로 약제·행위·치료재료·포괄수가(DRG) 폴더에 이어 받습니다. 공식 게시물의 표·압축파일과 고시 문서를 함께 수집합니다. 검증 해시가 있는 약제 첨부는 보유한 파일과 SHA-256이 일치하면 다시 받지 않습니다. 원본 주소, 파일 해시와 실패 사유는 지정한 폴더의 `hira-source-downloads.csv`에 기록됩니다. `--category 약제` 또는 `--from-year 2000 --until-year 2005`로 범위를 선택할 수 있습니다.
 
 ```powershell
 python tools/download_originals.py "F:\Dropbox\200_심평원빅데이터신청"

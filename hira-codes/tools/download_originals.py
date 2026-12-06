@@ -96,11 +96,25 @@ def download(row,item,folder):
         tmp.unlink(missing_ok=True)
 
 
+def verified_local_original(row, folder, expected_hash):
+    if not expected_hash:
+        return None
+    for name in row.get("localFiles", ()):
+        if name != Path(name).name:
+            continue
+        candidate = folder / name
+        if candidate.is_file() and signature(candidate) == expected_hash:
+            return candidate
+    return None
+
+
 def run(args):
     root=args.root.resolve()
     root.mkdir(parents=True,exist_ok=True)
     coverage=json.loads((DATA/"coverage.json").read_bytes())
     rows=json.loads(gzip.decompress((DATA/coverage["board"]).read_bytes()))
+    pins_file=Path(__file__).with_name("drug-attachment-checksums.json")
+    verified_hashes=json.loads(pins_file.read_bytes()) if pins_file.is_file() else {}
     links_path=DATA/coverage.get("attachmentFile","official-attachments.bin")
     links=json.loads(gzip.decompress(links_path.read_bytes())) if links_path.is_file() else {}
     with closing(sqlite3.connect(root/"hira-source-downloads.sqlite",timeout=60)) as conn:
@@ -124,6 +138,14 @@ def run(args):
                 if old:
                     file=root/old[0]
                     if file.is_file() and file.stat().st_size==old[1] and (not args.verify or signature(file)==old[2]):continue
+                pinned=verified_hashes.get(url)
+                existing=verified_local_original(row,folder,pinned)
+                if existing is not None:
+                    conn.execute("INSERT OR REPLACE INTO downloads VALUES (?,?,?,?,?,?,?,?)",
+                                 (url,row["id"],row["category"],label,existing.relative_to(root).as_posix(),
+                                  existing.stat().st_size,pinned,"완료"))
+                    conn.commit()
+                    continue
                 name=""; size=0; sha=""
                 for attempt in range(3):
                     try:
