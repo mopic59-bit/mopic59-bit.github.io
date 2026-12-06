@@ -1,0 +1,22 @@
+name: Verify HIRA Pages delivery
+on:
+  push:
+    branches: [hira-pages-check]
+    paths: ['.github/workflows/hira-pages-check.yml']
+permissions:
+  pages: write
+  actions: read
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Pages publishing source and request the current branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type,source,status,html_url}'
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows" --jq '.workflows[] | [.name,.path,.state] | @tsv'
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [ "$mode" = legacy ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
+          curl -L -s -o /dev/null -w '%{http_code} live HTML\n' https://mopic59-bit.github.io/hira-codes/
