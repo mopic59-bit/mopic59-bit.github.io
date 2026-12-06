@@ -1,0 +1,59 @@
+name: Publish verified historical HIRA records
+on:
+  workflow_run:
+    workflows: ["Build HIRA public code history"]
+    types: [completed]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: hira-pages-data
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.head_branch == 'hira-build-full' || github.event.workflow_run.head_branch == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Publish independently verified HIRA category data
+        env:
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+          SOURCE_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target="hira-index-full-${SOURCE_RUN}-${SOURCE_ATTEMPT}"
+          if ! git ls-remote --exit-code origin "refs/heads/${target}" >/dev/null; then exit 0; fi
+          git fetch --no-tags --depth=1 origin "refs/heads/${target}"
+          ref=$(git rev-parse FETCH_HEAD)
+          git config user.name "HIRA public data build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git show "$ref:hira-publication.json" > "$RUNNER_TEMP/hira-release.json"
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin "$DEFAULT_BRANCH"
+            git checkout --detach FETCH_HEAD
+            python3 - <<'PY'
+          import json,os,pathlib
+          src=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'hira-release.json').read_bytes())
+          if src['coverage']['edition'] != 'full':raise ValueError("Historical source range required")
+          root=pathlib.Path('hira-codes/data')
+          for k in ('drug','fee','material'):
+              old=json.loads((root/(k+'.json')).read_bytes())
+              new=src['groups'][k]
+              if new['codes'] < old['codes'] or new['events'] < old['events']:raise ValueError("Unexpected coverage decrease: "+k)
+          PY
+            git restore --source="$ref" --staged --worktree -- hira-codes/data
+            python3 hira-codes/tools/verify.py
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish verified historical HIRA indices from public sources (run $SOURCE_RUN)"
+            if git push origin "HEAD:$DEFAULT_BRANCH"; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+          done
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          if [ "$mode" = legacy ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null; fi
