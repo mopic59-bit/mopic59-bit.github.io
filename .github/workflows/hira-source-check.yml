@@ -1,0 +1,28 @@
+name: HIRA source availability
+on:
+  push:
+    branches: [hira-source-backfill]
+    paths: ['.github/workflows/hira-source-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check archive notices and attachment endpoint
+        shell: python
+        run: |
+          import re, urllib.request
+          pages = {
+            "December fee schedule": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53242",
+            "Historical drug master": "https://www.hira.or.kr/bbsDummyKR.do?pgmid=HIRAA030014050000&brdScnBltNo=4&brdBltNo=1475"
+          }
+          for name, url in pages.items():
+              req=urllib.request.Request(url,headers={"User-Agent":"HIRA public archive source check/1.0","Accept-Language":"ko"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  body=resp.read(2000000)
+                  print(name,resp.status,len(body),"bytes")
+              if not re.search(rb'(bbsCDownLoad|downFile|fileDown|down_file|fn_download|file_download|downloadFile)',body,re.I):
+                  raise RuntimeError(name+" attachment control unavailable")
