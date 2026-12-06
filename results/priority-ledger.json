@@ -1,0 +1,101 @@
+[
+  {
+    "id": "53242",
+    "label": "26.12.1. 4P수정_★수가반영내역(26.12.1.시행)_전체판.etc",
+    "ext": "etc",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=1&apndBrdBltNo=53242&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53242&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "53242-1.etc",
+    "bytes": 48398436,
+    "sha256": "2bbb46e0a7ba5d5ac4cd200bbc0d034e394d6a11ee18bf65a3b6d56262989914"
+  },
+  {
+    "id": "53242",
+    "label": "26.12.1. 4P수정_(외부용)수가반영내역(26.12.1.시행).etc",
+    "ext": "etc",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=2&apndBrdBltNo=53242&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53242&isPopupYn=Y",
+    "ordinal": 2,
+    "file": "53242-2.etc",
+    "bytes": 8423137,
+    "sha256": "cbd07da181c5e083543ba7ad009fbe1d4150add2c4d304703ddd7fb81c89f2f2"
+  },
+  {
+    "id": "47126",
+    "label": "약국수가화일.xls",
+    "ext": "xls",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=50132&apndBrdBltNo=47126&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=47126&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "47126-1.xls",
+    "bytes": 15872,
+    "sha256": "df505003273f028783a47e35da0a6ab273b123ca559320abd6f0bc2affc6460b"
+  },
+  {
+    "id": "47233",
+    "label": "medi0326.exe.etc",
+    "ext": "etc",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=49966&apndBrdBltNo=47233&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=47233&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "47233-1.etc",
+    "bytes": 2542560,
+    "sha256": "7fd79b750ed877dc3c552d2069ba4a62a093bc10faa5dcb5ed730d0ba58cb609"
+  },
+  {
+    "id": "47235",
+    "label": "별표1-7내역(1).etc",
+    "ext": "etc",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=49965&apndBrdBltNo=47235&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=47235&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "47235-1.etc",
+    "bytes": 507392,
+    "sha256": "ac09127d9f7c88d3f21b91957b012b445bc7c28dd3391fa68cb12931d9730ed2"
+  },
+  {
+    "id": "47247",
+    "label": "200205010고시자료(별표1-별표11).xls",
+    "ext": "xls",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=49953&apndBrdBltNo=47247&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=47247&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "47247-1.xls",
+    "bytes": 1944064,
+    "sha256": "f4b69a0d8563f17d109abd179847a44b247d0ab56ae42bfadace56fcb21e8acc"
+  },
+  {
+    "id": "47242",
+    "label": "medi0403.exe.etc",
+    "ext": "etc",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=49958&apndBrdBltNo=47242&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=47242&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "47242-1.etc",
+    "bytes": 2580874,
+    "sha256": "5f199eaeec6d3b23aa2470ec678981b5d7957d752c1eec016e9cd35fb877e5b4"
+  },
+  {
+    "id": "48036",
+    "label": "청구S/W지원용약가파일(2006.7).etc",
+    "ext": "etc",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=48448&apndBrdBltNo=48036&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48036&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "48036-1.etc",
+    "bytes": 5334949,
+    "sha256": "6db6d86850503822c91a4ba65f43b7073db178a5e0ce9d39c46a4775fd8b8dd3"
+  },
+  {
+    "id": "48372",
+    "label": "청구SW지원용약가파일(20071101).etc",
+    "ext": "etc",
+    "url": "https://www.hira.or.kr/bbs/bbsCDownLoad.do?apndNo=47897&apndBrdBltNo=48372&apndBrdTyNo=19&apndBltNo=482",
+    "notice": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=48372&isPopupYn=Y",
+    "ordinal": 1,
+    "file": "48372-1.etc",
+    "bytes": 5584024,
+    "sha256": "073a03e9fa57d40a226f9f6978d1d80c8ccf8bd43aff064c42ea5e6e90a84e88"
+  }
+]
