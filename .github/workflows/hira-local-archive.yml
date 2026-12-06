@@ -7,7 +7,7 @@ permissions:
   contents: write
 concurrency:
   group: hira-local-archive
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   publish-candidate:
     runs-on: ubuntu-latest
