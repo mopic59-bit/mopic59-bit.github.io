@@ -107,8 +107,10 @@ async function openHistory(r){
       const amount=v=>(["약제","치료재료"].includes(r[2]) && /^\d+(\.\d+)?$/.test(String(v)))?Number(v).toLocaleString("ko-KR")+"원":String(v??"");
       if(e[3]!=="" && e[3]!=null){
         const price=amount(e[3]);
-        const changed=prev && prev[3]!=="" && prev[3]!=null && String(prev[3])!==String(e[3]);
-        article.append(node("p",(r[2]==="약제"?"공개 상한금액 ":"")+(changed?amount(prev[3])+" → ":"")+price,changed?"compare":""));
+        const closed=x=>x&&(/삭제|급여중지|급여정지|목록 제외/.test(x[1])||/급여구분\s+(?:삭제|중지|급여정지)/.test(x[4]||""));
+        const changed=prev && !closed(e) && !closed(prev) && prev[3]!=="" && prev[3]!=null && String(prev[3])!==String(e[3]);
+        const prefix=closed(e)?"원문 기재 금액 ":(r[2]==="약제"?"공개 상한금액 ":"");
+        article.append(node("p",prefix+(changed?amount(prev[3])+" → ":"")+price,changed?"compare":""));
       }
       if(prev && e[2]!==prev[2]) article.append(node("p","직전 명칭　"+prev[2],"compare"));
       if(e[4])article.append(node("p",String(e[4])));
