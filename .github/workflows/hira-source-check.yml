@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Read official attachment controls
-        run: python3 hira-codes/tools/index_attachments.py hira-codes/data/notices-2944a1793a90.bin parts --workers 1 --slice ${{ matrix.part }} --parts 4
+        run: python3 hira-codes/tools/index_attachments.py hira-codes/data/notices-21095e9daecc.bin parts --reuse hira-codes/data/official-attachments.bin --drug-pins hira-codes/tools/drug-official-links.json --drug-audit hira-codes/data/audit/drug/drug-master-verification.json.gz --workers 1 --slice ${{ matrix.part }} --parts 4
       - uses: actions/upload-artifact@v4
         with:
           name: hira-links-${{ matrix.part }}
@@ -40,7 +40,19 @@ jobs:
           path: parts
       - name: Validate and save catalog
         run: |
-          python3 hira-codes/tools/merge_attachments.py parts hira-codes/data/notices-2944a1793a90.bin hira-codes/data
+          python3 hira-codes/tools/merge_attachments.py parts hira-codes/data/notices-21095e9daecc.bin hira-codes/data
+          python3 - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          from urllib.parse import urlsplit, parse_qs
+          links = json.loads(gzip.decompress(Path("hira-codes/data/official-attachments.bin").read_bytes()))
+          assert any(k.startswith("포괄수가(DRG)/") and v[1] for k, v in links.items())
+          for k, (_, files) in links.items():
+              for _, _, url in files:
+                  u = urlsplit(url)
+                  assert (u.scheme,u.netloc,u.path)==("https","www.hira.or.kr","/bbs/bbsCDownLoad.do")
+                  assert parse_qs(u.query)["apndBrdBltNo"] == [k.split("/")[-1]]
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add hira-codes/data/official-attachments.bin hira-codes/data/official-attachments.json
