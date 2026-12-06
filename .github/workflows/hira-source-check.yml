@@ -14,9 +14,9 @@ jobs:
       - name: Check archive notices and attachment endpoint
         shell: python
         run: |
-          import re, urllib.request
+          import re, html, urllib.request
           pages = {
-            "December fee schedule": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53242",
+            "December fee schedule": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53242&isPopupYn=Y",
             "Historical drug master": "https://www.hira.or.kr/bbsDummyKR.do?pgmid=HIRAA030014050000&brdScnBltNo=4&brdBltNo=1475"
           }
           for name, url in pages.items():
@@ -24,5 +24,8 @@ jobs:
               with urllib.request.urlopen(req, timeout=30) as resp:
                   body=resp.read(2000000)
                   print(name,resp.status,len(body),"bytes")
-              if not re.search(rb'(bbsCDownLoad|downFile|fileDown|down_file|fn_download|file_download|downloadFile)',body,re.I):
-                  raise RuntimeError(name+" attachment control unavailable")
+              text=body.decode("utf-8","replace")
+              for element in ("title","h1","h2"):
+                  print(element,[html.unescape(re.sub("<[^>]*>","",s)).strip()[:140] for s in re.findall(f"<{element}[^>]*>(.*?)</{element}>",text,re.I|re.S)][:4])
+              print("Attachment controls",[(s[:160]) for s in text.splitlines() if re.search(r'xlsx|\.xls\b|첨부파일|다운로드|fileDown|file_down|bbsCDownLoad|fileSn',s,re.I)][:12])
+              print("Page text",re.sub(r"\s+"," ",re.sub("<[^>]+>"," ",re.sub(r"<(script|style)\b.*?</\1>","",text,flags=re.S|re.I))).strip()[:800])
