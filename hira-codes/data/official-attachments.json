@@ -1,12 +1,12 @@
 {
-  "checked": 4393,
+  "checked": 4928,
   "statuses": {
-    "확인": 4113,
-    "HTTP 400": 234,
-    "첨부 미표시": 46
+    "확인": 4627,
+    "원본 검증": 234,
+    "첨부 미표시": 67
   },
-  "attachments": 7742,
-  "tabular": 483,
-  "sha": "3628730c78120a98083843cb872be831c5d41bea",
-  "bytes": 131849
+  "attachments": 8982,
+  "tabular": 762,
+  "sha": "ff0834277c2c054beca8ae1438696b48a3a710e6",
+  "bytes": 156240
 }

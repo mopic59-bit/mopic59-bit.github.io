@@ -21,6 +21,17 @@ LI=re.compile(r"<li\b[^>]*>(?:(?!<li\b).)*?</li>",re.S|re.I)
 TAGS=re.compile(r"<[^>]+>")
 
 
+def display_filename(name):
+    if name and not name.isascii():
+        try:
+            corrected = name.encode("latin1").decode("utf8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return name
+        if re.search(r"[가-힣]", corrected):
+            return corrected
+    return name
+
+
 def extract(body):
     items=[]
     content=body.decode("utf-8","replace")
@@ -68,7 +79,7 @@ def indexed_notice(row, prior, pins):
                 with urlopen(req, timeout=40) as response:
                     if urlsplit(response.geturl()).netloc != HOST:
                         raise ValueError("Unexpected attachment host")
-                    name = response.headers.get_filename()
+                    name = display_filename(response.headers.get_filename())
                     sha = hashlib.sha256()
                     for block in iter(lambda: response.read(256 * 1024), b""):
                         sha.update(block)

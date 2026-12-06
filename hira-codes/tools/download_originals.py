@@ -14,7 +14,7 @@ import time
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from index_attachments import inspect
+from index_attachments import display_filename, inspect
 
 FOLDERS = {"약제":"약품급여목록표","행위":"행위 코드","치료재료":"재료 코드","포괄수가(DRG)":"포괄수가(DRG)"}
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -62,7 +62,7 @@ def download(row,item,folder):
             official(response.geturl())
             if response.headers.get_content_type()=="text/html":
                 raise ValueError("HTML 안내 페이지 응답")
-            disposition=response.headers.get_filename()
+            disposition=display_filename(response.headers.get_filename())
             for block in iter(lambda:response.read(1024*1024),b""):
                 out.write(block)
                 digest.update(block)

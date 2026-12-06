@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlsplit
+from index_attachments import display_filename
 
 
 def object_sha(data):
@@ -37,6 +38,8 @@ def attach(data):
         raise ValueError("Official attachment register verification failed")
     by_key = {}
     for key, (_, files) in links.items():
+        for item in files:
+            item[0] = display_filename(item[0])
         by_key[key] = {f[2] for f in files}
         if len(by_key[key]) != len(files) or any(attachment_ids(url)[0] != notices[key]["id"] for url in by_key[key]):
             raise ValueError("Duplicate attachment or notice mismatch: " + key)
