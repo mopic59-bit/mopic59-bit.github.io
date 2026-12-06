@@ -76,7 +76,7 @@ jobs:
             git checkout --detach FETCH_HEAD
             git restore --source="$source" --staged --worktree -- hira-codes/data/official-attachments.bin hira-codes/data/official-attachments.json
             python3 hira-codes/tools/attach_register.py
-            git add hira-codes/data/coverage.json
+            git add hira-codes/data/coverage.json hira-codes/data/official-attachments.bin hira-codes/data/official-attachments.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Publish verified official attachment links in the HIRA search"
             if git push origin "HEAD:$DEFAULT_BRANCH"; then break; fi
@@ -130,7 +130,7 @@ jobs:
             fi
             if [ -f hira-codes/data/official-attachments.json ]; then
               python3 hira-codes/tools/attach_register.py
-              git add hira-codes/data/coverage.json
+              git add hira-codes/data/coverage.json hira-codes/data/official-attachments.bin hira-codes/data/official-attachments.json
             fi
             python3 hira-codes/tools/verify.py
             if git diff --cached --quiet; then exit 0; fi

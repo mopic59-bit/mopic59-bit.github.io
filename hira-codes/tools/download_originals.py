@@ -1,4 +1,4 @@
-"""Download original HIRA attachments to the three archive folders and resume by URL."""
+"""Download original HIRA attachments to the category archive folders and resume by URL."""
 import argparse
 from contextlib import closing
 import csv
@@ -16,7 +16,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from index_attachments import inspect
 
-FOLDERS = {"약제":"약품급여목록표","행위":"행위 코드","치료재료":"재료 코드"}
+FOLDERS = {"약제":"약품급여목록표","행위":"행위 코드","치료재료":"재료 코드","포괄수가(DRG)":"포괄수가(DRG)"}
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 
@@ -151,7 +151,7 @@ def run(args):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("root",type=Path,help="세 수가 원본 폴더의 상위 경로")
+    p.add_argument("root",type=Path,help="수가 원본 폴더들의 상위 경로")
     p.add_argument("--category",choices=FOLDERS)
     p.add_argument("--from-year",type=int)
     p.add_argument("--until-year",type=int)

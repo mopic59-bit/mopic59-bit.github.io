@@ -161,24 +161,31 @@ async function showBoard(){
   try{
     const [rows,attachmentIndex]=await Promise.all([binary(coverage.board),allAttachments()]);
     const sel=node("select"),year=node("select"),st=node("select"),inp=node("input"),summary=node("p"),list=node("div"),more=button("더 보기",()=>render(limit+40));
-    inp.type="search";inp.placeholder="게시물 제목·고시번호";inp.setAttribute("aria-label","게시물 검색");sel.setAttribute("aria-label","게시물 분류");st.setAttribute("aria-label","원본 확보 상태");
+    inp.type="search";inp.placeholder="게시물 제목, 고시번호, 첨부파일명";inp.setAttribute("aria-label","게시물 검색");sel.setAttribute("aria-label","게시물 분류");st.setAttribute("aria-label","첨부 및 원본 상태");
     ["전체 분류","약제","행위","치료재료","포괄수가(DRG)"].forEach((t,i)=>sel.add(new Option(t,i?t:"")));
     year.setAttribute("aria-label","게시 연도");year.add(new Option("게시 연도 전체",""));
     [...new Set(rows.map(r=>r.posted.slice(0,4)).filter(Boolean))].sort().reverse().forEach(y=>year.add(new Option(y+"년",y)));
-    ["기수집 원본 전체","기수집 파일 있음","기수집 파일 없음"].forEach((t,i)=>st.add(new Option(t,String(i))));
+    ["첨부 및 원본 전체","기수집 파일 있음","기수집 파일 없음","공식 첨부 링크 있음","기수집 파일 없음 · 공식 첨부 있음","공식 첨부 링크 미수록"].forEach((t,i)=>st.add(new Option(t,String(i))));
+    const entry=r=>attachmentIndex[r.category+"/"+r.id];
+    const files=r=>entry(r)?.[1]||[];
+    const status=r=>files(r).length?"공식 첨부 링크 있음":entry(r)?.[0]==="첨부 미표시"?"원문에 첨부 미표시":"공식 첨부 확인 필요";
+    const accepts=(row,filter)=>{
+      const local=!!row.localFiles.length,linked=!!files(row).length;
+      return [true,local,!local,linked,!local&&linked,!linked][Number(filter)];
+    };
     let limit=40,visible=[];
     const download=button("현재 게시물 목록 CSV",()=>{
       const csv=v=>{let s=String(v??"");if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
-      const heads=["분류","게시물 ID","제목","게시일","제목상 시행일","근거","연결된 파일","공식 원문","공식 첨부 링크"];
-      const tables=[heads,...visible.map(v=>[v.category,v.id,v.title,v.posted,v.effective,v.ground,v.localFiles.join(" | "),v.url,(attachmentIndex[v.category+"/"+v.id]?.[1]||[]).map(f=>f[2]).join(" | ")])];
+      const heads=["분류","게시물 ID","제목","게시일","제목상 시행일","근거","연결된 파일","공식 원문","공식 첨부 링크","첨부 확인 상태","공식 첨부 수"];
+      const tables=[heads,...visible.map(v=>[v.category,v.id,v.title,v.posted,v.effective,v.ground,v.localFiles.join(" | "),v.url,files(v).map(f=>f[2]).join(" | "),status(v),files(v).length])];
       const data=new Blob(["\uFEFF",tables.map(line=>line.map(csv).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
       const url=URL.createObjectURL(data),a=node("a");a.href=url;a.download="HIRA_notice_register.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     });
     function render(n){limit=n;const t=inp.value.toLowerCase().trim(),v=sel.value,filter=st.value;
-      const hits=rows.filter(r=>(!v||r.category===v)&&(!year.value||r.posted.startsWith(year.value))&&(!t||[r.title,r.ground,r.id,...(r.localFiles||[])].join(" ").toLowerCase().includes(t))&&
-        (filter==="0"||(filter==="1")===!!r.localFiles.length));
+      const hits=rows.filter(r=>(!v||r.category===v)&&(!year.value||r.posted.startsWith(year.value))&&(!t||[r.title,r.ground,r.id,...(r.localFiles||[]),...files(r).map(f=>f[0])].join(" ").toLowerCase().includes(t))&&
+        accepts(r,filter));
       visible=hits;download.disabled=!hits.length;
-      summary.textContent=fmt(hits.length)+"개 게시물 · 기수집 파일은 원본 폴더에서 대조한 파일입니다. 공식 첨부는 심평원에서 직접 받을 수 있습니다.";
+      summary.textContent=fmt(hits.length)+"개 게시물 · 공식 첨부 링크 "+fmt(hits.reduce((n,r)=>n+files(r).length,0))+"개";
       list.replaceChildren();hits.slice(0,n).forEach(r=>{const div=node("div",undefined,"boardrow");const url=official(r.url);div.append(url?link(r.title,url):node("span",r.title));
         div.append(node("small",r.category+" · 게시 "+r.posted+(r.effective?" · 제목상 시행 "+r.effective:"")+" · "+(r.localFiles.length?"기수집 원본 "+r.localFiles.length+"개":"기수집 원본 없음")));
         const set=attachmentIndex[r.category+"/"+r.id];
@@ -186,7 +193,7 @@ async function showBoard(){
           const det=node("details");det.append(node("summary","공식 첨부 "+set[1].length+"개"));
           for(const [name,,href] of set[1]){const url=official(href);if(url){const line=node("div");line.append(link(name,url));det.append(line);}}
           div.append(det);
-        }
+        }else div.append(node("small",status(r)));
         list.append(div);});more.hidden=n>=hits.length;}
     sel.onchange=year.onchange=st.onchange=inp.oninput=()=>render(40);root.replaceChildren(sel,year,st,inp,download,summary,list,more);render(40);
   }catch(e){boardLoaded=false;root.textContent=e.message;}
