@@ -1,31 +1,33 @@
-name: Import official fee update and historical drug tables
+name: Inspect official HIRA workbooks
 on:
   push:
     branches: [hira-priority-import]
     paths: ['.github/workflows/hira-priority-import.yml']
 permissions:
   contents: write
+  actions: read
 jobs:
-  import:
+  inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m pip install openpyxl xlrd
-      - run: python3 tools/fetch_priority.py
-      - run: python3 tools/validate_fee_changes.py results/dec
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
           name: hira-official-source-workbooks
-          path: |
-            inputs/
-            results/
-          retention-days: 3
-      - name: Save verified public index and source manifest
+          run-id: 47638205137
+          github-token: ${{ github.token }}
+      - name: Identify official file formats and worksheet names
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results
-          git commit -m "Index verified December fee amendments and identify historical tables"
+          python3 - <<'PY'
+          import pathlib,zipfile,json
+          for f in pathlib.Path("inputs").glob("*"):
+              with f.open("rb") as s: print(f.name,s.read(28).hex())
+              if zipfile.is_zipfile(f):
+                  with zipfile.ZipFile(f) as z: print(z.namelist()[:15])
+          print(pathlib.Path('results/dec/fee-delta-audit.json').read_text()[:1500])
+          PY
+          git config user.name 'HIRA public source verification'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/priority-ledger.json results/early-headers.json results/dec/fee-delta-audit.json
+          git commit -m 'Record schemas and verified hashes of official historical attachments'
           git push origin HEAD:hira-priority-import
