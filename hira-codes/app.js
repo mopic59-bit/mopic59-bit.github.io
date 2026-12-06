@@ -56,6 +56,26 @@ function renderResults(m) {
   if(autoOpen){const hit=m.rows.find(r=>r[0]===autoOpen);autoOpen="";if(hit)openHistory(hit);}
 }
 const sourcesCache={};
+let attachmentPromise;
+function allAttachments(){
+  if(!attachmentPromise)attachmentPromise=(async()=>{
+    const out=coverage.attachmentFile?await binary(coverage.attachmentFile).catch(()=>({})):{}; 
+    try{
+      const response=await fetch("data/audit/drug/drug-master-verification.json.gz");
+      if(response.ok){
+        const verified=await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).json();
+        for(const entry of verified){
+          const key="약제/"+entry.id,choices=(entry.fetched||[]).filter(v=>entry.hashes.includes(v[2])&&official(v[1]));
+          if(!choices.length)continue;
+          const group=out[key]||(out[key]=["원본 검증",[]]);
+          for(const [name,url] of choices)if(!group[1].some(v=>v[2]===url))group[1].push([name||"약제급여목록 원본","",url]);
+        }
+      }
+    }catch{/* The primary HIRA source link remains available for every verified record. */}
+    return out;
+  })();
+  return attachmentPromise;
+}
 async function openHistory(r){
   const token=++openToken;current=r;$("itemCode").textContent=r[2]+"　"+r[0];$("itemName").textContent=r[1];
   $("hstatus").textContent="이력 불러오는 중";$("timeline").replaceChildren();$("share").textContent="이력 링크 복사";
@@ -72,6 +92,8 @@ async function openHistory(r){
     events.sort((a,b)=>a[0].localeCompare(b[0]));
     $("hstatus").textContent=fmt(events.length)+"건 · 최신순";
     const q=takeQuery(),within=e=>(!q.start||e[0]>=q.start)&&(!q.end||e[0]<=q.end)&&matchesLabel(q.label,e[1]);
+    const attachments=await allAttachments();
+    if(token!==openToken)return;
     const frag=document.createDocumentFragment();
     const namesByDate=new Map();
     for(const e of events){if(!namesByDate.has(e[0]))namesByDate.set(e[0],new Set());namesByDate.get(e[0]).add(e[2]);}
@@ -93,7 +115,11 @@ async function openHistory(r){
       if(prev && prev[4] && e[4] && prev[4]!==e[4]){
         const d=node("details");d.append(node("summary","직전 기록과 상세 비교"),node("p","직전　"+prev[4]),node("p","이번　"+e[4]));article.append(d);
       }
-      if(s){const div=node("div",undefined,"source");const title=[s[0],s[1]].filter(Boolean).join(" · ");const u=official(s[2]);div.append(u?link(title,u):node("span",title));article.append(div);}
+      if(s){const div=node("div",undefined,"source");const title=[s[0],s[1]].filter(Boolean).join(" · ");const u=official(s[2]);div.append(u?link(title,u):node("span",title));
+        if(u){const id=new URL(u).searchParams.get("brdBltNo"),category=r[2]==="검사"?"행위":r[2],files=(attachments[category+"/"+id]||attachments["약제/"+id])?.[1];
+          if(files?.length){const box=node("details");box.append(node("summary","이 게시물의 공식 첨부 "+files.length+"개"));
+            box.ontoggle=()=>{if(!box.open||box.children.length>1)return;for(const [n,,address] of files){const href=official(address);if(href){const line=node("div");line.append(link(n,href));box.append(line);}}};div.append(box);}
+        }article.append(div);}
       frag.append(article);
     }
     $("timeline").replaceChildren(frag);
@@ -109,7 +135,7 @@ async function showBoard(){
   if(boardLoaded||!$("board").open)return;boardLoaded=true;
   const root=$("boardData");root.textContent="게시물 목록을 불러오는 중입니다.";
   try{
-    const [rows,attachmentIndex]=await Promise.all([binary(coverage.board),coverage.attachmentFile?binary(coverage.attachmentFile).catch(()=>({})):{}]);
+    const [rows,attachmentIndex]=await Promise.all([binary(coverage.board),allAttachments()]);
     const sel=node("select"),year=node("select"),st=node("select"),inp=node("input"),summary=node("p"),list=node("div"),more=button("더 보기",()=>render(limit+40));
     inp.type="search";inp.placeholder="게시물 제목·고시번호";inp.setAttribute("aria-label","게시물 검색");sel.setAttribute("aria-label","게시물 분류");st.setAttribute("aria-label","원본 확보 상태");
     ["전체 분류","약제","행위","치료재료"].forEach((t,i)=>sel.add(new Option(t,i?t:"")));
