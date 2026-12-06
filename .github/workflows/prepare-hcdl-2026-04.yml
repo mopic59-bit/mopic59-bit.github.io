@@ -1,0 +1,27 @@
+name: Prepare HCDL catalog from official round-four notice
+on:
+  push:
+    branches: [hcdl-catalog-preparation-2026-04]
+    paths: ['.github/workflows/prepare-hcdl-2026-04.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install chromium
+      - name: Download and verify the five official attachments
+        run: python hcdl-build/get_sources.py
+      - name: Save the verified source attachments on the preparation branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- health-data-catalog/sources/
+          git commit -m 'Add the five verified official HCDL source files'
+          git push origin HEAD:refs/heads/hcdl-catalog-preparation-2026-04
