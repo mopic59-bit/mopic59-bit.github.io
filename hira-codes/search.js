@@ -1,5 +1,5 @@
 "use strict";
-importScripts("events.js","fields.js");
+importScripts("events.js?v=drug-history-1","fields.js");
 const folder = "data/";
 const cache = new Map();
 let meta, chunks, revision = 0, matches = [], activeQuery;
@@ -108,7 +108,13 @@ async function showPage(page,id) {
   if (revision!==id) return;
   const rows=ids.map(n=>{
     const p=Math.floor(n/8192),r=data.get(p)[n%8192],g=chunks[p].group;
-    return [r[0],r[1],r[2],g.key,r[4],r[5],...observe(r,g,activeQuery),r[7]||[],chooseFieldRow(r,activeQuery),r[8]||[]];
+    const result = [r[0],r[1],r[2],g.key,r[4],r[5],...observe(r,g,activeQuery),r[7]||[],chooseFieldRow(r,activeQuery),r[8]||[]];
+    if (g.key === "drug") {
+      const records = [];
+      for (let i=0; i<r[6].length; i+=2) records.push([g.dates[r[6][i]],g.labels[r[6][i+1]]]);
+      result.push(drugRecordDates(records, koreaDay()));
+    }
+    return result;
   });
   postMessage({type:"results",id,total:matches.length,page,rows});
 }

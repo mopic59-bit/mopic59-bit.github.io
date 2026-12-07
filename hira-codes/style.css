@@ -19,3 +19,64 @@
   .coverage-table td { font-size: .88rem; white-space: normal; }
   .coverage-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .76rem; }
 }
+
+/* Drug product search and chronological changes */
+.drug-list-head,.drug-hit { grid-template-columns: 112px minmax(0,1fr) 112px 118px; }
+.drug-hit { padding: .82rem .7rem; }
+.drug-hit-product { min-width: 0; overflow-wrap: anywhere; }
+.drug-hit-product strong { display: block; line-height: 1.45; }
+.drug-hit-product small,.drug-hit-date small { display: block; color: var(--muted); font-size: .8rem; }
+.drug-hit-date { color: var(--navy); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.drug-hit-date small { display: none; }
+.drug-hit-product .drug-match { color: #076767; }
+.drug-dialog { width: min(860px,95vw); padding: 1.35rem 1.65rem; }
+.drug-dialog #itemName { font-size: clamp(1.12rem,2.3vw,1.5rem); letter-spacing: -.04em; line-height: 1.45; margin: .55rem 0 .7rem; }
+.drug-dialog .hbar { border-bottom: 1px solid var(--line); }
+.drug-milestones { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 1rem 0 1.5rem; padding: 1rem 1.15rem; background:#f0f6f5; border:1px solid #c9dfdb; border-radius: 8px; }
+.drug-milestones div + div { border-left: 1px solid #c5d9d5; padding-left: 1.2rem; }
+.drug-milestones dt { font-size: .83rem; font-weight: 650; color: #365a5d; }
+.drug-milestones dd { margin: .1rem 0; font-weight: 750; color: #104e50; font-size: clamp(1.05rem,2.7vw,1.45rem); font-variant-numeric: tabular-nums; }
+.drug-milestones small,.drug-count,.drug-record-note { color: var(--muted); font-size: .8rem; }
+.drug-timeline-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.45rem; }
+.drug-timeline-head h3 { margin:0; font-size:1.13rem; }
+.drug-history-controls { display:flex; flex-wrap:wrap; gap:.4rem; }
+.drug-history-controls select { margin:0; font-size:.83rem; }
+.drug-count { display:block; margin:.25rem 0 .35rem; }
+.drug-year { margin:1.05rem 0 .5rem; font-size:1.1rem; border-bottom:1px solid var(--line); padding-bottom:.3rem; }
+.drug-day { border-left:2px solid #98bdb8; margin:.65rem .15rem .95rem; padding:0 0 0 .9rem; position:relative; }
+.drug-day::before { content:""; width:8px; height:8px; background:var(--accent); border-radius:50%; position:absolute; left:-5px; top:.47rem; }
+.drug-day-head,.drug-citations { display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
+.drug-day-head time { font-size:.95rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.drug-tag { border-radius:4px; padding:.06rem .4rem; font-size:.75rem; font-weight:650; }
+.drug-tag.start { background:#deefeb;color:#0b5a51; }
+.drug-tag.change { background:#e8edf9;color:#364e84; }
+.drug-tag.end { background:#f7eae4;color:#89422a; }
+.drug-tag.neutral { background:#edf1f4;color:#405565; }
+.drug-diff { width:100%; border-collapse:collapse; table-layout:fixed; margin:.45rem 0 .26rem; text-align:left; line-height:1.48; }
+.drug-diff th,.drug-diff td { text-align:left; vertical-align:top; padding:.33rem .5rem; overflow-wrap:anywhere; }
+.drug-diff thead th { font-size:.75rem; color:var(--muted); font-weight:550; border-bottom:1px solid var(--line); }
+.drug-diff th:first-child { width:24%; }
+.drug-diff tbody th { font-size:.85rem; font-weight:650; }
+.drug-diff td { font-size:.93rem; font-variant-numeric:tabular-nums; }
+.drug-diff td:nth-child(2) { color:#526577; }
+.drug-diff td:last-child { color:#075b56; font-weight:700; background:#f0f7f5; }
+.drug-citations { margin-top:.25rem; font-size:.76rem; }
+.drug-initial-price,.drug-record-note,.drug-empty { margin:.3rem 0; font-size:.87rem; }
+.drug-originals { margin-top:1.2rem; border-top:1px solid var(--line); padding-top:.7rem; }
+.drug-originals > summary { font-size:.87rem; font-weight:650; color:#345961; }
+@media(max-width:760px) {
+  .drug-list-head { display:none; }
+  .drug-hit { grid-template-columns:repeat(2,minmax(0,1fr)); padding:.8rem .25rem; gap:.35rem .65rem; }
+  .drug-hit-product { grid-column:1 / -1; grid-row:1; }
+  .drug-hit .mono { grid-column:1 / -1; grid-row:2; font-size:.8rem; }
+  .drug-hit-date { grid-row:3; }
+  .drug-hit-date small { display:block; font-size:.73rem; }
+  .drug-dialog { padding:1rem; }
+  .drug-milestones { padding:.7rem; gap:.45rem; }
+  .drug-milestones div + div { padding-left:.65rem; }
+  .drug-milestones small { font-size:.72rem; }
+  .drug-day { padding-left:.55rem; }
+  .drug-diff td,.drug-diff th { padding:.3rem .2rem; }
+}
+
+.drug-milestones small,.drug-diff tbody th { word-break: keep-all; overflow-wrap: anywhere; }

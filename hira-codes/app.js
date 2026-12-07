@@ -51,12 +51,28 @@ function run(resetLink=true){
 function renderResults(m) {
   pageNum=m.page;$("status").textContent=fmt(m.total)+"개 코드";
   if(!m.total){hint("해당 조건에 맞는 코드가 없습니다. 명칭 일부 또는 다른 기간으로 검색해 보세요.");return;}
-  const header=node("div",undefined,"listHead");["분류","코드","대표 명칭","해당 이력","확인 날짜"].forEach(t=>header.append(node("span",t)));
+  const query=takeQuery(), drugList=query.kind==="약제", filtered=!!(query.start||query.end||query.label);
+  const header=node("div",undefined,drugList?"listHead drug-list-head":"listHead");
+  (drugList?["약제 · 제품코드","제품명 · 성분","목록 첫 확인","최근 변경 표기일"]:["분류","코드","대표 명칭","해당 이력","확인 날짜"]).forEach(t=>header.append(node("span",t)));
   $("items").replaceChildren(header);
   m.rows.forEach(r=>{
     const b=button("",()=>openHistory(r),"hit");
-    [[r[2],"tag"],[r[0],"mono"],[r[1],"name"],[r[7],"badge"],[r[6],"date"]].forEach(([v,c])=>b.append(node("span",v,c)));
-    if(r[9]){
+    if(drugList && r[11]){
+      b.classList.add("drug-hit");
+      const id=node("span",r[0],"mono"),product=node("span",undefined,"drug-hit-product");
+      product.append(node("strong",r[1]));
+      const v=r[9];
+      if(v){const subtitle=[v[2],v[3],v[1]].filter(Boolean).join(" · ");if(subtitle)product.append(node("small",subtitle));}
+      function dateCell(label,value){
+        const cell=node("span",undefined,"drug-hit-date");
+        cell.append(node("small",label),node("span",value));return cell;
+      }
+      b.append(id,product,dateCell("목록 첫 확인",r[11].first||"확인 필요"),dateCell("최근 변경 표기일",r[11].latest||"상세 확인"));
+      if(filtered)product.append(node("small","검색 조건 일치　"+r[6]+" · "+r[7],"drug-match"));
+    }else{
+      [[r[2],"tag"],[r[0],"mono"],[r[1],"name"],[r[7],"badge"],[r[6],"date"]].forEach(([v,c])=>b.append(node("span",v,c)));
+    }
+    if(!drugList && r[9]){
       const details=fieldsView(r[2],r[0],r[9]);
       const edition=node("div");edition.append(node("dt","항목 판본일"),node("dd",r[9][0]));
       details.append(edition);b.append(details);b.classList.add("with-fields");
@@ -94,7 +110,9 @@ function allAttachments(){
 async function openHistory(r){
   const token=++openToken;current=r;$("itemCode").textContent=r[2]+"　"+r[0];$("itemName").textContent=r[1];
   $("hstatus").textContent="이력 불러오는 중";$("timeline").replaceChildren();$("share").textContent="이력 링크 복사";
+  $("history").classList.toggle("drug-dialog",r[2]==="약제");
   if(!$("history").open)$("history").showModal();
+  $("history").scrollTop=0;
   const g=meta[r[3]];
   try {
     const [bundle,sources,...patches]=await Promise.all([binary(g.histories[r[4]]),sourcesCache[g.key]??binary(g.sources),...(r[8]||[]).map(([file])=>binary(g.overlays[file]))]);
@@ -107,6 +125,11 @@ async function openHistory(r){
     events.sort((a,b)=>a[0].localeCompare(b[0]));
     $("hstatus").textContent=fmt(events.length)+"건 · 최신순";
     const q=takeQuery(),within=e=>(!q.start||e[0]>=q.start)&&(!q.end||e[0]<=q.end)&&matchesLabel(q.label,e[1]);
+    const isDrug=g.key==="drug";
+    if(isDrug){
+      $("timeline").replaceChildren(renderDrugHistory(events,r,sources,q));
+      $("hstatus").textContent="약제 이력 · 원자료 기록 "+fmt(events.length)+"건";
+    }
     const attachments=await allAttachments();
     if(token!==openToken)return;
     const frag=document.createDocumentFragment();
@@ -146,7 +169,10 @@ async function openHistory(r){
         }article.append(div);}
       frag.append(article);
     }
-    $("timeline").replaceChildren(frag);
+    if(isDrug){
+      const raw=node("details",undefined,"drug-originals");
+      raw.append(node("summary","원자료 기록·제품 정보·첨부파일 보기"),frag);$("timeline").append(raw);
+    }else $("timeline").replaceChildren(frag);
   }catch(e){if(token===openToken)$("hstatus").textContent=e.message;}
 }
 async function copyLink(){
@@ -291,7 +317,7 @@ async function init(){
     $("event").append(details);
     const ul=node("ul");coverage.notes.forEach(t=>ul.append(node("li",t)));$("notes").replaceChildren(ul);
     if(coverage.edition==="quick"){const progress=node("p");progress.append("현재 우선 공개판입니다. ",link("전체 기간 자료 수집 진행 상황","https://github.com/mopic59-bit/mopic59-bit.github.io/actions/workflows/hira-public-build.yml"));$("notes").prepend(progress);}
-    worker=new Worker("search.js");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
+    worker=new Worker("search.js?v=drug-history-1");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
       if(m.type==="progress")$("status").textContent="검색 중 "+Math.round(m.completed/m.total*100)+"%";
       if(m.type==="results")renderResults(m);
       if(m.type==="csv"){const url=URL.createObjectURL(m.blob),a=node("a");a.href=url;a.download="HIRA_code_search.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);const b=$("exportResults");if(b){b.disabled=false;b.textContent="검색 결과 CSV";}}
