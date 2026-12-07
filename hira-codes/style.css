@@ -88,3 +88,9 @@
 .history-sample span,.history-sample small { color:var(--muted); }
 .history-more { margin:.15rem 0 .4rem; font-size:.8rem; }
 .drug-diff tr[hidden] { display:none; }
+
+@media (max-width: 540px) {
+  .mast { flex-wrap: wrap; justify-content: flex-start; gap: .2rem 1rem; padding-block: .5rem; }
+  .mast nav { flex-basis: 100%; }
+  .mast nav a { white-space: nowrap; }
+}
