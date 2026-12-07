@@ -24,3 +24,27 @@ function drugRecordDates(records, today) {
 function koreaDay() {
   return new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
 }
+
+function scheduleLabel(label) {
+  if (/예정/.test(label)) return "planned";
+  if (/종료 목록 수록|중지·삭제 목록 수록|동일자 원문 수록/.test(label)) return "reference";
+  if (/삭제|종료|중지|정지|제외/.test(label)) return "end";
+  if (/최초등재일|신설|신규/.test(label)) return "start";
+  if (/변경|정정/.test(label)) return "change";
+  return "observed";
+}
+
+// The compact search index carries labels and dates, not the underlying field values.
+function scheduleDates(records,today) {
+  let first="",latest="";
+  for(const [day,label] of records){
+    const type=scheduleLabel(label);
+    if(day>today||type==="planned")continue;
+    if(type!=="end"&&type!=="reference"&&(!first||day<first))first=day;
+  }
+  for(const [day,label] of records){
+    const type=scheduleLabel(label);
+    if(day<=today && day>latest && (type==="change"||type==="end"||(type==="start" && day!==first)))latest=day;
+  }
+  return {first,latest};
+}

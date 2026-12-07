@@ -116,8 +116,11 @@ function drugDayGroups(events, variants, today) {
   return {dates,days};
 }
 
-function renderDrugHistory(events, record, sources, query) {
-  const {dates,days} = drugDayGroups(events,record[10]||[],koreaDay());
+function renderCodeHistory(events,record,sources,query) {
+  const kind=record[2], drug=kind==="약제", material=kind==="치료재료";
+  const {dates,days}=drug ? drugDayGroups(events,record[10]||[],koreaDay())
+    : buildScheduleHistory(events,record[10]||[],kind,sources,koreaDay());
+  const monetary=d=>drug?d.field===DRUG_PRICE:d.amount;
   const changes = days.filter(day=>day.changed);
   const latest = changes.at(-1);
   const root = node("section",undefined,"drug-story");
@@ -127,10 +130,12 @@ function renderDrugHistory(events, record, sources, query) {
     cell.append(node("dt",label),node("dd",value),node("small",description));
     metrics.append(cell);
   }
-  metric(dates.formal ? "등재일" : "목록 첫 확인",dates.first||"확인 필요",
-    dates.formal ? "고시 또는 목록에 명시된 날짜" : dates.first ? "수록 자료에서 처음 확인한 날짜" : "등재 시작일을 특정할 자료 없음");
-  metric("최근 변경일",latest?.date||"확인된 변경 없음",
-    latest ? (latest.diffs.map(d=>d.field).filter((v,i,a)=>a.indexOf(v)===i).join(" · ") || latest.events.map(e=>e[1]).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")) : "수록된 이력 기준");
+  metric(dates.title || (dates.formal ? "등재일" : "목록 첫 확인"),dates.first||"확인 필요",
+    dates.first ? (dates.hint || (dates.formal ? "고시 또는 목록에 명시된 날짜" : "수록 자료에서 처음 확인한 날짜")) : "시작일을 특정할 자료 없음");
+  const fields=latest?[...new Set(latest.diffs.map(d=>d.field))]:[];
+  const summary=!drug && fields.length>2 ? fields.slice(0,2).join(" · ")+" 외 "+fmt(fields.length-2)+"개 항목" : fields.join(" · ");
+  metric(drug?"최근 변경일":"최근 변경 확인일",latest?.date||"확인된 변경 없음",
+    latest ? (latest.editionOnly?"판본 대조 · ":"") + (summary || latest.events.map(e=>e[1]).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")) : "수록된 이력 기준");
   root.append(metrics);
   const top=node("div",undefined,"drug-timeline-head");
   const title=node("h3","날짜별 이력");
@@ -139,7 +144,7 @@ function renderDrugHistory(events, record, sources, query) {
   year.setAttribute("aria-label","이력 연도"); mode.setAttribute("aria-label","이력 표시 범위");
   year.add(new Option("전체 연도",""));
   for (const y of [...new Set(days.map(day=>day.date.slice(0,4)))].reverse()) year.add(new Option(y+"년",y));
-  for (const [value,label] of [["main","주요 이력"],["price","상한금액 변경"],["field","그 밖의 항목 변경"],["life","등재·제외·예정"],["all","전체 기록"]]) mode.add(new Option(label,value));
+  for (const [value,label] of [["main","주요 이력"],["price",drug||material?"상한금액 변경":"금액·점수 변경"],["field","그 밖의 항목 변경"],["life",drug?"등재·제외·예정":"신설·종료·예정"],["all","전체 기록"]]) mode.add(new Option(label,value));
   if (query.start || query.end || query.label) mode.value="all";
   controls.append(year,mode);top.append(title,controls);
   const list=node("div",undefined,"drug-timeline");
@@ -149,8 +154,8 @@ function renderDrugHistory(events, record, sources, query) {
   function render() {
     const visible=days.filter(day=>(!year.value||day.date.startsWith(year.value)) &&
       (mode.value==="all" || (mode.value==="main" && day.important) ||
-      (mode.value==="price" && day.diffs.some(d=>d.field===DRUG_PRICE)) ||
-      (mode.value==="field" && day.diffs.some(d=>d.field!==DRUG_PRICE)) ||
+      (mode.value==="price" && day.diffs.some(monetary)) ||
+      (mode.value==="field" && day.diffs.some(d=>!monetary(d))) ||
       (mode.value==="life" && day.lifecycle))).reverse();
     list.replaceChildren();
     status.textContent="전체 변경일 "+fmt(changes.length)+"개 · "+fmt(visible.length)+"개 날짜 표시";
@@ -169,19 +174,48 @@ function renderDrugHistory(events, record, sources, query) {
       if ((query.start||query.end||query.label) && day.events.some(e=>(!query.start||e[0]>=query.start)&&(!query.end||e[0]<=query.end)&&matchesLabel(query.label,e[1])))
         heading.append(node("span","검색 조건 일치","drug-tag neutral"));
       item.append(heading);
+      if(day.notes?.length)item.append(node("p",day.notes.join(" · "),"drug-record-note"));
       if (day.diffs.length) {
         const table=node("table",undefined,"drug-diff");
         table.setAttribute("aria-label",day.date+" 변경 전후");
         const head=table.createTHead().insertRow();
         for(const name of ["변경 항목","변경 전","변경 후"]) {const th=node("th",name);th.scope="col";head.append(th);}
         const body=table.createTBody();
-        for(const {field,from,to} of day.diffs) {
-          const row=body.insertRow(),header=node("th",field);header.scope="row";
-          row.append(header);row.insertCell().textContent=from;row.insertCell().textContent=to;
+        function appendDiff(d) {
+          const row=body.insertRow(),header=node("th",d.field);header.scope="row";
+          if(d.scope)header.append(node("small",d.scope,"diff-scope"));
+          row.append(header);row.insertCell().textContent=d.from;row.insertCell().textContent=d.to;
+          return row;
         }
+        const diffs=mode.value==="price" ? day.diffs.filter(monetary) :
+          mode.value==="field" ? day.diffs.filter(d=>!monetary(d)) : day.diffs;
+        const limit=drug ? diffs.length : 4;
+        const overflow=diffs.map(appendDiff).slice(limit);
         item.append(table);
+        if(overflow.length){
+          const setOpen=open=>{
+            for(const row of overflow)row.hidden=!open;
+            more.textContent=open?"항목 접기":"변경 항목 "+fmt(overflow.length)+"개 더 보기";
+            more.setAttribute("aria-expanded",String(open));
+          };
+          const more=button("",()=>setOpen(more.getAttribute("aria-expanded")!=="true"),"textbtn history-more");
+          setOpen(false);item.append(more);
+        }
       } else if ((day.first||day.lifecycle) && day.price) {
         item.append(node("p","공개 상한금액 "+day.price,"drug-initial-price"));
+      } else if (!drug) {
+        const labels=[...new Set(day.events.map(e=>e[1]))];
+        if(labels.length)item.append(node("p",labels.join(" · "),"drug-record-note"));
+        const values=(day.samples||[]).filter(x=>x.field!=="한글명"&&x.field!=="명칭"&&x.field!=="품명");
+        const sample=values.length?values:(day.samples||[]).slice(0,1);
+        if(sample.length && (day.important || mode.value==="all")){
+          const brief=node("div",undefined,"history-sample");
+          for(const x of sample.slice(0,3)){
+            const line=node("p");line.append(node("span",x.field+"　"),node("strong",x.value));
+            if(x.scope)line.append(node("small"," · "+x.scope));brief.append(line);
+          }
+          item.append(brief);
+        }
       } else if (day.changed || !day.important) {
         const labels=[...new Set(day.events.map(e=>e[1]==="최초 관측"&&!day.first?"목록 수록 확인":e[1]))];
         item.append(node("p",labels.join(" · ")||"판본별 항목 확인","drug-record-note"));

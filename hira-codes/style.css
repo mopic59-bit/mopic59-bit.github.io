@@ -80,3 +80,11 @@
 }
 
 .drug-milestones small,.drug-diff tbody th { word-break: keep-all; overflow-wrap: anywhere; }
+
+.result-kind,.diff-scope { display:block; font-family:inherit; color:var(--muted); font-size:.74rem; font-weight:400; line-height:1.4; }
+.diff-scope { margin-top:.16rem; }
+.history-sample { margin:.35rem 0; font-size:.82rem; }
+.history-sample p { margin:0; overflow-wrap:anywhere; }
+.history-sample span,.history-sample small { color:var(--muted); }
+.history-more { margin:.15rem 0 .4rem; font-size:.8rem; }
+.drug-diff tr[hidden] { display:none; }
