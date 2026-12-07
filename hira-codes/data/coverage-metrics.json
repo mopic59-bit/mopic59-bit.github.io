@@ -1,0 +1,75 @@
+{
+  "board": "notices-21095e9daecc.bin",
+  "groups": {
+    "drug": {
+      "sourceVersion": "2dd273ea06a7d3ba5aca063b1db10be2b9da249b7c8f69e59c4f83f81103bf06",
+      "updatedAt": "2026-12-07T01:00:41+09:00",
+      "codes": 96533,
+      "events": 481083,
+      "posts": 1566,
+      "latest": {
+        "posted": "2026-11-27",
+        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53237&isPopupYn=Y"
+      },
+      "reviewed": 257
+    },
+    "fee": {
+      "sourceVersion": "497b1d8311c88557b60e25c1220d2edadbb9ba646252973a1426817d0ed55454",
+      "updatedAt": "2026-12-07T01:00:41+09:00",
+      "codes": 832704,
+      "events": 6787268,
+      "posts": 1374,
+      "latest": {
+        "posted": "2026-12-04",
+        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53252&isPopupYn=Y"
+      },
+      "reviewed": 649,
+      "kinds": {
+        "행위": {
+          "codes": 732487,
+          "events": 6092202,
+          "posts": 367,
+          "files": 414,
+          "latest": {
+            "posted": "2026-12-04",
+            "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53252&isPopupYn=Y"
+          }
+        },
+        "검사": {
+          "codes": 100217,
+          "events": 695066,
+          "posts": 185,
+          "files": 204,
+          "latest": {
+            "posted": "2026-12-04",
+            "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53252&isPopupYn=Y"
+          }
+        }
+      }
+    },
+    "material": {
+      "sourceVersion": "24c57e0d9d8288d61107387501732857af9f7d4b1c7168f6750cea9579496d51",
+      "updatedAt": "2026-12-07T01:00:41+09:00",
+      "codes": 51344,
+      "events": 728387,
+      "posts": 1453,
+      "latest": {
+        "posted": "2026-12-01",
+        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53245&isPopupYn=Y"
+      },
+      "reviewed": 1252
+    },
+    "drg": {
+      "sourceVersion": "6708a4ae15022cf867b83dc56a381086a73d3e328299d1a87ced156b4116088e",
+      "updatedAt": "2026-12-07T01:00:41+09:00",
+      "codes": 203095,
+      "events": 1601718,
+      "posts": 535,
+      "latest": {
+        "posted": "2026-12-02",
+        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53249&isPopupYn=Y"
+      },
+      "reviewed": 330
+    }
+  }
+}
