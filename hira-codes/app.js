@@ -198,6 +198,76 @@ async function showBoard(){
     sel.onchange=year.onchange=st.onchange=inp.oninput=()=>render(40);root.replaceChildren(sel,year,st,inp,download,summary,list,more);render(40);
   }catch(e){boardLoaded=false;root.textContent=e.message;}
 }
+const updateClock = new Intl.DateTimeFormat("sv-SE", {
+  timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+});
+const metricColumns = ["자료 분류","마지막 업데이트","최근 게시일","게시물 수","검토 파일 수"];
+
+function postedLink(notice) {
+  if (!notice) return node("span","확인 필요");
+  const url = official(notice.url);
+  return url ? link(notice.posted, url) : node("span", notice.posted);
+}
+
+async function showCoverageMetrics(groups) {
+  const root = $("metrics"), table = node("table", undefined, "coverage-table");
+  const caption = node("caption","분류별 급여코드 자료 수록 현황","sr");
+  const head = table.createTHead().insertRow();
+  for (const label of metricColumns) {
+    const th = node("th", label);
+    th.scope = "col";
+    head.append(th);
+  }
+  table.prepend(caption);
+  const body = table.createTBody();
+  let report;
+  try { report = await json("coverage-metrics.json"); } catch { /* Search can still use the published indexes. */ }
+  for (const meta of groups) {
+    const record = report?.board === coverage.board ? report.groups?.[meta.key] : null;
+    const stats = record?.codes === meta.codes && record.events === meta.events ? record : null;
+    const split = meta.key === "fee";
+    for (const kind of split ? ["행위","검사"] : [labels[meta.key]]) {
+      const row = body.insertRow(), th = node("th",kind);
+      th.scope = "row";
+      const specific = split ? stats?.kinds?.[kind] : null;
+      const codes = split ? meta.kinds[kind] : meta.codes;
+      const events = split ? specific?.events : meta.events;
+      let totals = fmt(codes || 0) + "개 코드";
+      if (Number.isInteger(events)) totals += " · " + fmt(events) + "건 이력";
+      th.append(node("small",totals));
+      row.append(th);
+      const cells = metricColumns.slice(1).map(label => {
+        const cell = row.insertCell();
+        cell.dataset.label = label;
+        return cell;
+      });
+      if (!stats) {
+        for (const cell of cells) cell.textContent = "집계 대기";
+        continue;
+      }
+      const stamp = node("time",updateClock.format(new Date(stats.updatedAt)));
+      stamp.dateTime = stats.updatedAt;
+      cells[0].append(stamp);
+      cells[1].append(postedLink(stats.latest));
+      cells[2].append(fmt(stats.posts) + "건");
+      cells[3].append(fmt(stats.reviewed) + "개");
+      if (specific) {
+        const sub = node("small","코드 출처 ");
+        sub.append(postedLink(specific.latest));
+        cells[1].append(sub);
+        cells[2].append(node("small","코드 출처 " + fmt(specific.posts) + "건"));
+        cells[3].append(node("small","코드 출처 " + fmt(specific.files) + "개"));
+      } else if (meta.key === "drug") {
+        cells[3].append(node("small","원본 해시 대조 확인분"));
+      }
+    }
+  }
+  const guide = node("p","업데이트 시각은 한국시간이며, 최근 게시일은 수록된 심평원 게시물의 등록일입니다. 날짜를 누르면 원문이 열립니다.","metric-guide");
+  const shared = node("p","행위와 검사는 수가 자료실을 공유합니다. 두 행의 게시일·게시물·검토 파일 첫 줄은 공통 집계입니다. ‘코드 출처’는 각 분류의 코드와 연결된 게시물 및 게시물 대장과 대조된 원본 파일만 셉니다.","metric-guide");
+  root.replaceChildren(table,guide);
+  if (groups.some(group => group.key === "fee")) root.append(shared);
+}
+
 async function init(){
   const p=new URLSearchParams(location.search);
   for(const t of types){const label=node("label"),radio=node("input");radio.type="radio";radio.name="kind";radio.value=t==="전체"?"":t;radio.checked=radio.value===(types.includes(p.get("kind"))?p.get("kind"):"");label.append(radio,document.createTextNode(t));$("types").append(label);}
@@ -213,8 +283,8 @@ async function init(){
     if(!window.Worker || !window.DecompressionStream)throw new Error("최신 Chrome, Edge, Safari 또는 Firefox에서 열어 주세요.");
     coverage=await json("coverage.json");const groups=await Promise.all(coverage.groups.map(k=>json(k+".json")));
     meta=Object.fromEntries(groups.map(g=>[g.key,g]));$("asof").textContent=coverage.asof+" 자료 점검";
-    const kinds=new Set();for(const g of groups){g.labels.forEach(v=>kinds.add(v));const m=node("div",undefined,"metric");
-      m.append(node("strong",labels[g.key]),node("small",fmt(g.codes)+"개 코드 · "+fmt(g.events)+"건 이력"));$("metrics").append(m);}
+    const kinds=new Set(groups.flatMap(g=>g.labels));
+    showCoverageMetrics(groups).catch(()=>{$("metrics").textContent="수록 현황을 표시할 수 없습니다.";});
     [["추가 · 재등재","@add"],["변경 · 정정","@change"],["제외 · 삭제 · 중지","@remove"],["원문에 명시된 예정","@planned"]].forEach(([label,id])=>$("event").add(new Option(label,id)));
     const details=node("optgroup");details.label="원자료 이력 구분";
     [...kinds].sort((a,b)=>a.localeCompare(b,"ko")).forEach(l=>details.append(new Option(l,l)));
