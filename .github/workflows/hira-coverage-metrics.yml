@@ -1,0 +1,48 @@
+name: Refresh HIRA coverage metrics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, hira-coverage-preview]
+    paths:
+      - 'hira-codes/data/**'
+      - '!hira-codes/data/coverage-metrics.json'
+      - 'hira-codes/tools/coverage_metrics.mjs'
+      - 'hira-codes/tools/drug-attachment-checksums.json'
+      - '.github/workflows/hira-coverage-metrics.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: hira-coverage-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: hira-codes
+      - name: Calculate and publish verified coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "HIRA coverage"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH"
+            git checkout --detach FETCH_HEAD
+            node hira-codes/tools/coverage_metrics.mjs
+            git add hira-codes/data/coverage-metrics.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh published HIRA coverage by category"
+            if git push origin "HEAD:$BRANCH"; then
+              if [ "$BRANCH" = "main" ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null; fi
+              exit 0
+            fi
+          done
+          exit 1
