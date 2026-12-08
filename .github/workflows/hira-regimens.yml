@@ -1,0 +1,67 @@
+name: HIRA 허가초과 항암요법 확인
+on:
+  schedule:
+    - cron: '7 0 1,15 * *'   # 매월 1일·15일 09:07 (한국시간)
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hira-regimens.yml'
+      - '.github/scripts/regimens_*.py'
+  workflow_dispatch:
+    inputs:
+      apply_ambiguous:
+        description: 동일 코드 복수 행 변경이 있어도 공식 원본대로 반영 (확인 후에만 true)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: hira-regimens
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: 공식 첨부 확인과 비교
+        id: run
+        env:
+          SUMMARY: ${{ runner.temp }}/summary.md
+          FORCE_APPLY_AMBIGUOUS: ${{ inputs.apply_ambiguous && 'true' || 'false' }}
+        run: python .github/scripts/regimens_update.py
+      - name: 결과 저장
+        run: |
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clinical-tools/regimens/data.json clinical-tools/regimens/state.json clinical-tools/regimens/originals.json
+          git diff --cached --quiet && exit 0
+          if [ "${{ steps.run.outputs.changed }}" = "true" ]; then
+            msg="허가초과 항암요법: ${{ steps.run.outputs.token }} 원본 반영"
+          else
+            msg="허가초과 항암요법: 정기 확인 기록 $(date -u +%F)"
+          fi
+          git commit -q -m "$msg"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done
+          exit 1
+      - name: 변경·보류·실패 알림 이슈
+        if: steps.run.outputs.changed == 'true' || steps.run.outputs.held == 'true' || steps.run.outputs.failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.run.outputs.title }}
+        run: |
+          python - "$TITLE" "$RUNNER_TEMP/summary.md" > "$RUNNER_TEMP/issue.json" <<'PY'
+          import json, sys
+          body = open(sys.argv[2], encoding="utf-8").read()
+          print(json.dumps({"title": sys.argv[1], "body": body[:60000]}, ensure_ascii=False))
+          PY
+          gh api "repos/${{ github.repository }}/issues" --input "$RUNNER_TEMP/issue.json" --jq .html_url
