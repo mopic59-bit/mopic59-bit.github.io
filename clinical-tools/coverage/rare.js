@@ -45,8 +45,9 @@ export async function setupRare(data,showTab){
   const selections=e.tables.map(t=>selectRows(t,f)),count=selections.reduce((s,x)=>s+x.hits.length,0),all=selections.reduce((s,x)=>s+x.grid.length-x.headerRows,0);
   $('rare-count').textContent=`${count.toLocaleString()}개 원문 행 / ${all.toLocaleString()}개 행 · 질환 수와 다를 수 있음`;
   $('rare-tables').innerHTML=e.tables.map((t,i)=>tableMarkup(t,f,i+1)).join('')||'<div class="empty">일치하는 원문 행이 없습니다. 검색어를 줄여 보세요. 검색되지 않는다는 이유로 비대상이라고 판단할 수 없습니다.</div>';
-  const p=new URLSearchParams(location.search);p.set('rareVersion',e.versionId);for(const k of fields){if(f[k])p.set('rare-'+k,f[k]);else p.delete('rare-'+k)}history.replaceState(null,'',location.pathname+'?'+p);
+  if(!$('rare-view').hidden)writeUrl(e,f);
  }
+ function writeUrl(e,f){const p=new URLSearchParams(location.search);p.set('rareVersion',e.versionId);for(const k of fields){if(f[k])p.set('rare-'+k,f[k]);else p.delete('rare-'+k)}history.replaceState(null,'',location.pathname+'?'+p)}
  $('rare-version').onchange=render;for(const k of fields)$('rare-'+k).oninput=render;$('rare-reset').onclick=()=>{for(const k of fields)$('rare-'+k).value='';render()};render();
- return {hasVersion:id=>editions.some(e=>e.versionId===id),open(id){$('rare-version').value=id;for(const k of fields)$('rare-'+k).value='';render();showTab('rare');$('rare-view').scrollIntoView?.({block:'start'})}};
+ return {syncUrl(){const e=editions.find(x=>x.versionId===$('rare-version').value);if(e)writeUrl(e,Object.fromEntries(fields.map(k=>[k,$('rare-'+k).value])))},hasVersion:id=>editions.some(e=>e.versionId===id),open(id){$('rare-version').value=id;for(const k of fields)$('rare-'+k).value='';render();showTab('rare');$('rare-view').scrollIntoView?.({block:'start'})}};
 }
