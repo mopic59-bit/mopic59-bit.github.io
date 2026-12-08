@@ -124,7 +124,8 @@ def report(args):
     if added:
         lines += [f"## 새 게시물 {len(added)}건", ""]
         for n in added:
-            lines.append(f"- [{n['category']}] [{n['title']}]({n['url']}) · 게시 {n['posted']}"
+            title = n["title"].replace("[", "\\[").replace("]", "\\]")
+            lines.append(f"- {n['category']} · [{title}]({n['url']}) · 게시 {n['posted']}"
                          + (f" · 시행 {n['effective']}" if n["effective"] else ""))
         lines.append("")
     for key, g in groups.items():

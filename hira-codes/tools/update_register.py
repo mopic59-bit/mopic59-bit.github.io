@@ -41,7 +41,7 @@ def korea_today():
 
 
 def text(value):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value))).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value)).replace("\ufeff", "")).strip()
 
 
 def request(url, data=None, referer=None, method=None):
@@ -145,6 +145,9 @@ def drug_attachment(post):
 
 def drug_notices(known, today):
     have = sorted(int(n["id"]) for n in known if n.get("board") == "약제급여목록표")
+    if not drug_attachment(have[-1]):
+        # The address pattern is checked on the newest known list so that a change is noticed.
+        print(f"::warning::약제급여목록표 게시물 {have[-1]}의 첨부를 열 수 없습니다. 첨부 주소 형식을 확인하세요.", flush=True)
     found, post, misses = [], have[-1] + 1, 0
     while misses < 3:
         hit = drug_attachment(post)
@@ -189,9 +192,15 @@ def main():
     known = {r["id"] for r in rows}
     today = korea_today()
     added, skipped = [], []
+    # Only posts newer than the newest one in the register count as new. Older posts that the
+    # register leaves out (심사지침, 의료급여 and similar) were reviewed when it was built.
+    newest = max(int(r["id"]) for r in rows if r.get("board") != "약제급여목록표")
     for page in range(1, args.pages + 1):
-        fresh = 0
+        fresh, reached = 0, False
         for row in room_page(page):
+            if int(row["id"]) <= newest:
+                reached = True
+                continue
             if row["id"] in known:
                 continue
             fresh += 1
@@ -202,7 +211,7 @@ def main():
             else:
                 skipped.append(dict(id=row["id"], title=row["title"], posted=row["posted"], gubun=row["gubun"]))
         print(f"자료실 {page}쪽: 새 게시물 {fresh}건", flush=True)
-        if not fresh:
+        if reached:
             break
     drugs = [n for n in drug_notices(rows, today) if n["id"] not in known]
     print(f"약제급여목록표 새 게시물 {len(drugs)}건", flush=True)
