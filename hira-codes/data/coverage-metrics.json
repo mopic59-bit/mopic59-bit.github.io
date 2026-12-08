@@ -14,10 +14,10 @@
       "reviewed": 257
     },
     "fee": {
-      "sourceVersion": "497b1d8311c88557b60e25c1220d2edadbb9ba646252973a1426817d0ed55454",
-      "updatedAt": "2026-12-07T01:00:41+09:00",
-      "codes": 832704,
-      "events": 6787268,
+      "sourceVersion": "d5c9a75985a02120f2062808fe4e286518e07d407d00b8f1230788aaf9450d81",
+      "updatedAt": "2026-12-08T08:52:59.861Z",
+      "codes": 1279632,
+      "events": 7709685,
       "posts": 1374,
       "latest": {
         "posted": "2026-12-04",
@@ -26,9 +26,9 @@
       "reviewed": 649,
       "kinds": {
         "행위": {
-          "codes": 732487,
-          "events": 6092202,
-          "posts": 367,
+          "codes": 1179415,
+          "events": 7013132,
+          "posts": 368,
           "files": 414,
           "latest": {
             "posted": "2026-12-04",
@@ -37,8 +37,8 @@
         },
         "검사": {
           "codes": 100217,
-          "events": 695066,
-          "posts": 185,
+          "events": 696553,
+          "posts": 186,
           "files": 204,
           "latest": {
             "posted": "2026-12-04",
@@ -48,10 +48,10 @@
       }
     },
     "material": {
-      "sourceVersion": "24c57e0d9d8288d61107387501732857af9f7d4b1c7168f6750cea9579496d51",
-      "updatedAt": "2026-12-07T01:00:41+09:00",
+      "sourceVersion": "8eab58718b821721a02e279605b4fd333cd6417346aa10edebc832c9b0542cb9",
+      "updatedAt": "2026-12-08T08:53:11.066Z",
       "codes": 51344,
-      "events": 728387,
+      "events": 735835,
       "posts": 1453,
       "latest": {
         "posted": "2026-12-01",
