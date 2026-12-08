@@ -1,8 +1,8 @@
 "use strict";
-importScripts("events.js?v=code-history-3","fields.js","xlsx.js?v=1");
+importScripts("events.js?v=map-1","fields.js","xlsx.js?v=1");
 const folder = "data/";
 const cache = new Map();
-let meta, chunks, revision = 0, matches = [], activeQuery, exactCount = 0;
+let meta, chunks, revision = 0, matches = [], activeQuery, exactCount = 0, periodCount = 0;
 const routing = new Map();
 function normalize(value) {
   return String(value || "").normalize("NFKC").toLocaleLowerCase().replace(/[\s·ㆍ_-]+/g, "");
@@ -40,6 +40,7 @@ function observe(row, group, q) {
   }
   const events = row[6];
   if (q.asof && codeStatus(recordsOf(row, group), q.asof).state !== "listed") return null;
+  if (q.ponly && (q.pfrom || q.pto) && !listedDuring(listedSpans(recordsOf(row, group)), q.pfrom, q.pto)) return null;
   for (let i = events.length - 2; i >= 0; i -= 2) {
     const day = group.dates[events[i]], label = group.labels[events[i+1]];
     if ((!q.start || day >= q.start) && (!q.end || day <= q.end) && matchesLabel(q.label,label)) return [day,label];
@@ -62,7 +63,8 @@ function isExact(row, q) {
 const BASE = 2 ** 25;
 async function search(q,id) {
   const ranks = [];
-  let exactTotal = 0;
+  let exactTotal = 0, periodTotal = 0;
+  const period = !!(q.pfrom || q.pto);
   q.terms = q.text.trim().split(/\s+/).map(normalize).filter(Boolean);
   let completed = 0;
   const groups=Object.values(meta).filter(g=>!q.kind || g.kinds[q.kind]);
@@ -104,6 +106,7 @@ async function search(q,id) {
         if (!event) return;
         const exact = isExact(row, q) ? 1 : 0;
         exactTotal += exact;
+        if (period && listedDuring(listedSpans(recordsOf(row, group)), q.pfrom, q.pto)) periodTotal++;
         const rank=(exact * 100000000 + Number(event[0].replaceAll("-",""))) * BASE + (BASE-1-(part*8192+k));
         ranks.push(rank);
       });
@@ -113,7 +116,7 @@ async function search(q,id) {
   }
   ranks.sort((a,b)=>b-a);
   if (revision !== id) return;
-  matches=ranks;activeQuery=q;exactCount=exactTotal;
+  matches=ranks;activeQuery=q;exactCount=exactTotal;periodCount=period?periodTotal:null;
   await showPage(1,id);
 }
 async function showPage(page,id) {
@@ -128,9 +131,10 @@ async function showPage(page,id) {
     const datesFor = g.key === "drug" ? drugRecordDates : scheduleDates;
     result.push(datesFor(records, koreaDay()));
     result.push({exact: isExact(r, activeQuery), status: codeStatus(records, koreaDay())});
+    result.push(records);
     return result;
   });
-  postMessage({type:"results",id,total:matches.length,exact:exactCount,page,rows});
+  postMessage({type:"results",id,total:matches.length,exact:exactCount,period:periodCount,page,rows});
 }
 async function exportMatches(id, format) {
   const slots=new Map();

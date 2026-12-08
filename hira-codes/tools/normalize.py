@@ -181,6 +181,19 @@ def merge(key, rec, extra, stats):
     return rec
 
 
+def drug_current(sources):
+    """The newest public drug list: its sheet title carries the date and the number of products."""
+    best = None
+    for name, sheet, url in sources:
+        m = re.match(r"(\d{4})년(\d{2})월(\d{2})일_\(([\d,]+)\)_공개", str(sheet or ""))
+        post = re.search(r"brdBltNo=(\d+)", url or "")
+        if m and post:
+            day = f"{m[1]}-{m[2]}-{m[3]}"
+            if not best or day > best["effective"]:
+                best = dict(effective=day, post=post[1], count=int(m[4].replace(",", "")))
+    return best
+
+
 # ----- 포괄수가(DRG) -----
 def drg_link(events):
     kinds = defaultdict(lambda: {"on": [], "off": []})
@@ -271,6 +284,10 @@ def run(key):
         new_meta["linkCodes"] = len(links)
     if cur:
         new_meta["current"] = dict(effective=cur["effective"], post=cur["post"], count=cur["count"], checked=cur["checked"])
+    if key == "drug":
+        new_meta.pop("current", None)
+        if (latest := drug_current(sources)):
+            new_meta["current"] = latest
     (DATA / (key + ".json")).write_text(json.dumps(new_meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     routes.build(DATA, key)
     for stale in old - referenced(key):
