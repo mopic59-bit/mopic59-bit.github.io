@@ -428,6 +428,41 @@ async function showCoverageMetrics(groups) {
   if (groups.some(group => group.key === "fee")) root.append(shared);
 }
 
+const updateGroups={fee:"행위 · 검사",material:"치료재료",drug:"약제"};
+async function showUpdates(){
+  const list=await json("updates/index.json").catch(()=>null);
+  if(!Array.isArray(list)||!list.length)return;
+  const latest=await json(list[0].file);
+  $("updDate").textContent=latest.date+" 점검 · 매주 월요일 자동 확인";
+  const body=$("updBody"),groups=Object.entries(latest.groups||{}).filter(([,g])=>Object.keys(g.counts||{}).length);
+  const parts=[];
+  if(!latest.posts.length&&!groups.length)parts.push(node("p","이번 점검에서는 새 게시물과 코드 변경이 없었습니다.","upd-none"));
+  if(latest.posts.length){
+    const box=node("div","","upd-posts");box.append(node("h3","새 게시물 "+fmt(latest.posts.length)+"건"));
+    const ul=node("ul");
+    for(const n of latest.posts){const li=node("li");li.append(node("span",n.category,"tag")," ",link(n.title,n.url),node("small"," 게시 "+n.posted+(n.effective?" · 시행 "+n.effective:"")));ul.append(li);}
+    box.append(ul);parts.push(box);
+  }
+  for(const [key,g] of groups){
+    const box=node("div","","upd-group"),total=Object.values(g.counts).reduce((a,b)=>a+b,0);
+    box.append(node("h3",(updateGroups[key]||key)+" 코드 "+fmt(total)+"건"));
+    const chips=node("p","","upd-chips");for(const [k,v] of Object.entries(g.counts))chips.append(node("span",k+" "+fmt(v),"badge"));box.append(chips);
+    for(const [k,rows] of Object.entries(g.samples||{})){
+      const d=node("details"),sum=node("summary",k+" ("+fmt(g.counts[k])+"건"+(g.counts[k]>rows.length?", 앞의 "+rows.length+"건 표시":"")+")");d.append(sum);
+      const ul=node("ul","","upd-codes");
+      for(const [code,name,label,amount,day] of rows){const li=node("li"),a=node("a",code,"mono");a.href="?q="+encodeURIComponent(code)+"&code="+encodeURIComponent(code);li.append(a," "+name+(amount?" · "+amount:"")+" · "+label+" "+day);ul.append(li);}
+      d.append(ul);box.append(d);
+    }
+    parts.push(box);
+  }
+  if(list.length>1){
+    const d=node("details","","upd-past");d.append(node("summary","지난 점검 기록"));
+    const ul=node("ul");for(const i of list.slice(1,13)){const total=Object.values(i.changes||{}).reduce((a,b)=>a+b,0);ul.append(node("li",i.date+" · 새 게시물 "+fmt(i.posts)+"건 · 코드 변경 "+fmt(total)+"건"));}
+    d.append(ul);parts.push(d);
+  }
+  body.replaceChildren(...parts);$("updates").hidden=false;
+}
+
 async function init(){
   const p=new URLSearchParams(location.search);
   for(const t of types){const label=node("label"),radio=node("input");radio.type="radio";radio.name="kind";radio.value=t==="전체"?"":t;radio.checked=radio.value===(types.includes(p.get("kind"))?p.get("kind"):"");label.append(radio,document.createTextNode(t));$("types").append(label);}
@@ -444,6 +479,7 @@ async function init(){
     coverage=await json("coverage.json");const groups=await Promise.all(coverage.groups.map(k=>json(k+".json")));
     meta=Object.fromEntries(groups.map(g=>[g.key,g]));$("asof").textContent=coverage.asof+" 자료 점검";
     const kinds=new Set(groups.flatMap(g=>g.labels));
+    showUpdates().catch(()=>{});
     showCoverageMetrics(groups).catch(()=>{$("metrics").textContent="수록 현황을 표시할 수 없습니다.";});
     [["추가 · 재등재","@add"],["변경 · 정정","@change"],["제외 · 삭제 · 중지","@remove"],["원문에 명시된 예정","@planned"]].forEach(([label,id])=>$("event").add(new Option(label,id)));
     const details=node("optgroup");details.label="원자료 이력 구분";

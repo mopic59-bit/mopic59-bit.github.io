@@ -1,7 +1,7 @@
 """Add newly posted 행위 수가파일 notices to the published history without a full rebuild.
 
 python tools/add_fee_posts.py --work /tmp/add 53251
-python tools/add_fee_posts.py --work /tmp/add --new      # every 행위 notice not yet in the data
+python tools/add_fee_posts.py --work /tmp/add --new      # 행위 notices newer than the newest one in the data
 
 Downloads the official attachments, reads the 신설·변경·삭제·정정 sheets (전체판 sheets are
 left to current_lists.py) and writes data/pending/fee-<post>.json.gz. normalize.py fee merges
@@ -87,7 +87,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     notices = {str(n["id"]): n for n in register() if n["category"] == "행위"}
     known = known_posts()
-    wanted = args.posts or ([p for p in sorted(notices) if p not in known and notices[p].get("attachmentHint") in ("xls", "zip")] if args.new else [])
+    # --new: only posts newer than the newest post already reflected (older gaps were checked before).
+    latest = max((int(p) for p in known if p.isdigit()), default=0)
+    wanted = args.posts or ([p for p in sorted(notices, key=int) if int(p) > latest and notices[p].get("attachmentHint") in ("xls", "zip")]
+                            if args.new else [])
     if not wanted:
         print("추가할 행위 게시물이 없습니다.")
     for post in wanted:
