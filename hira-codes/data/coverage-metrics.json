@@ -1,12 +1,12 @@
 {
-  "board": "notices-21095e9daecc.bin",
+  "board": "notices-f409e1a09ef9.bin",
   "groups": {
     "drug": {
-      "sourceVersion": "f99f98ca4cc6f421b8827b422ce9ac7f0072f4b93b50970b88a9f521867beb4c",
-      "updatedAt": "2026-12-08T08:05:35.844Z",
+      "sourceVersion": "fe3b4514a1b82197baaf743baea90a58ad117c1a83cb8f3da169d4c368d79938",
+      "updatedAt": "2026-12-08T10:44:00.093Z",
       "codes": 96533,
       "events": 445153,
-      "posts": 1566,
+      "posts": 1576,
       "latest": {
         "posted": "2026-11-27",
         "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53237&isPopupYn=Y"
@@ -14,14 +14,14 @@
       "reviewed": 257
     },
     "fee": {
-      "sourceVersion": "3192bd9faa2c7ae821a7fe167c565a1b2ef7576e91d49e777a94e5656963354f",
-      "updatedAt": "2026-12-08T09:01:48.319Z",
+      "sourceVersion": "dc39e104361a54a9cf1530cc55168b0755356ef6dae7162625dccc9d26455622",
+      "updatedAt": "2026-12-08T10:44:00.127Z",
       "codes": 1279632,
       "events": 7709685,
-      "posts": 1374,
+      "posts": 1375,
       "latest": {
-        "posted": "2026-12-04",
-        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53252&isPopupYn=Y"
+        "posted": "2026-12-08",
+        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53253&isPopupYn=Y"
       },
       "reviewed": 649,
       "kinds": {

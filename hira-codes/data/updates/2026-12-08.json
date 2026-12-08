@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-08",
+ "posts": [
+  {
+   "category": "행위",
+   "id": "53253",
+   "title": "[행위] 고시 제2026-253호 「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
+   "posted": "2026-12-08",
+   "effective": "",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53253&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53220",
+   "title": "[약제] ﻿고시 제2026-229호「한약제제 급여목록 및 상한금액표」 개정고시 안내",
+   "posted": "2026-11-03",
+   "effective": "",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53220&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53148",
+   "title": "[약제] 23.07.01~26.07.01_적용약가파일_사전제공 관련 안내사항",
+   "posted": "2026-06-18",
+   "effective": "2023-07-01",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53148&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53143",
+   "title": "[약제] ﻿고시 제2026-124호「한약제제 급여목록 및 상한금액표」 개정고시 안내",
+   "posted": "2026-06-01",
+   "effective": "",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53143&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53136",
+   "title": "[약제] 23.06.01~26.06.01_적용약가파일_사전제공 관련 안내사항",
+   "posted": "2026-05-21",
+   "effective": "2023-06-01",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53136&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53129",
+   "title": "[약제] ﻿고시 제2026-106호, 「한약제제 급여목록 및 상한금액표」 개정고시 안내",
+   "posted": "2026-04-30",
+   "effective": "",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53129&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53119",
+   "title": "[약제] 23.05.01~26.05.01_적용약가파일_사전제공 관련 안내사항",
+   "posted": "2026-04-16",
+   "effective": "2023-05-01",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53119&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53103",
+   "title": "[약제] 23.04.01~26.04.01_적용약가파일_사전제공 관련 안내사항",
+   "posted": "2026-03-19",
+   "effective": "2023-04-01",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53103&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53087",
+   "title": "[약제] 23.03.01~26.03.01_적용약가파일_사전제공 관련 안내사항",
+   "posted": "2026-02-19",
+   "effective": "2023-03-01",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53087&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "53071",
+   "title": "[약제] 23.02.01~26.02.01.적용약가파일_사전제공 관련 안내사항",
+   "posted": "2026-01-22",
+   "effective": "2023-02-01",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53071&isPopupYn=Y"
+  },
+  {
+   "category": "약제",
+   "id": "52982",
+   "title": "[약제] 집행정지 해제 (고시 제2020-183호)「요양급여의 적용기준 및 방법에 관한 세부사항」안내 (9/24수정)",
+   "posted": "2025-09-19",
+   "effective": "",
+   "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=52982&isPopupYn=Y"
+  }
+ ],
+ "groups": {},
+ "current": {
+  "fee": {
+   "effective": "2026-12-01",
+   "post": "53242",
+   "count": 419960,
+   "checked": "2026-12-08"
+  },
+  "material": {
+   "effective": "2026-12-01",
+   "post": "53233",
+   "count": 50124,
+   "checked": "2026-12-08"
+  }
+ }
+}
