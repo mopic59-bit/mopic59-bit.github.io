@@ -1,14 +1,6 @@
 name: Refresh HIRA coverage metrics
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'hira-codes/data/**'
-      - '!hira-codes/data/coverage-metrics.json'
-      - 'hira-codes/tools/coverage_metrics.mjs'
-      - 'hira-codes/tools/drug-attachment-checksums.json'
-      - '.github/workflows/hira-coverage-metrics.yml'
 permissions:
   contents: write
   pages: write

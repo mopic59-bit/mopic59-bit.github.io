@@ -1,12 +1,6 @@
 name: Weekly HIRA code update
 on:
-  schedule:
-    - cron: '0 0 * * 1'   # 매주 월요일 09:00 (한국시간)
   workflow_dispatch:
-  push:
-    branches: [hira-weekly]
-    paths:
-      - '.github/workflows/hira-weekly.yml'
 permissions:
   contents: write
   issues: write
