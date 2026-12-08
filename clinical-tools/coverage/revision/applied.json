@@ -1,309 +1,309 @@
 {
-  "id": "2100000283320",
-  "notice": "2026-162",
-  "issuedDate": "2026-07-30",
-  "effectiveDate": "2026-07-31",
-  "sourceUrl": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283320",
+  "id": "2100000288848",
+  "notice": "2026-243",
+  "issuedDate": "2026-11-30",
+  "effectiveDate": "2026-12-01",
+  "sourceUrl": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000288848",
   "files": [
     {
       "key": "0001-00-200201-hanFlSeq",
       "annex": "[별표 1] 가정간호 산정특례 대상 (제2조 관련)",
-      "bylSeq": "3277701",
-      "flSeq": "167660407",
+      "bylSeq": "3372023",
+      "flSeq": "172322563",
       "format": "hwp",
-      "sha256": "4b916940c65042d41cf7e47c6355387cfaf70c5a18e884f3ceea12df6aef04f3",
-      "bytes": 11162,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660407"
+      "sha256": "74d9788d926d7b6fea3df2ad7bb475699ae460ec3ffca7691569efc2e581b948",
+      "bytes": 11089,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322563"
     },
     {
       "key": "0001-00-200201-pdfFlSeq",
       "annex": "[별표 1] 가정간호 산정특례 대상 (제2조 관련)",
-      "bylSeq": "3277701",
-      "flSeq": "167660411",
+      "bylSeq": "3372023",
+      "flSeq": "172322567",
       "format": "pdf",
-      "sha256": "44316a0ecffb13bd1277fe668b4ea874dd2d8b7c33f11a256202b10cae425e03",
-      "bytes": 63458,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660411"
-    },
-    {
-      "key": "0001-00-200203-hanFlSeq",
-      "annex": "[별지 1] 건강보험 (암) 산정특례 등록 신청서",
-      "bylSeq": "3277715",
-      "flSeq": "167660523",
-      "format": "hwp",
-      "sha256": "7b7787400f4259adf0cea03523bdaacf9bef9b7ad7c5ed42f7ab81b9b44dbb1b",
-      "bytes": 21830,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660523"
-    },
-    {
-      "key": "0001-00-200203-pdfFlSeq",
-      "annex": "[별지 1] 건강보험 (암) 산정특례 등록 신청서",
-      "bylSeq": "3277715",
-      "flSeq": "167660529",
-      "format": "pdf",
-      "sha256": "98817a39aeab2195e6acf2c10dbd7f1805ad965565555c81fd5da7e6609cf2a1",
-      "bytes": 104982,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660529"
-    },
-    {
-      "key": "0001-00-200207-hanFlSeq",
-      "annex": "[별첨 1] 본인부담금 산정특례 뇌혈관질환의 상병명 및 수술명",
-      "bylSeq": "3277725",
-      "flSeq": "167660563",
-      "format": "hwp",
-      "sha256": "b816760a61ef3f118328c91322b30cedacdec719f00b9e4b8f2bccc9f3ef4fe8",
-      "bytes": 10720,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660563"
-    },
-    {
-      "key": "0001-00-200207-pdfFlSeq",
-      "annex": "[별첨 1] 본인부담금 산정특례 뇌혈관질환의 상병명 및 수술명",
-      "bylSeq": "3277725",
-      "flSeq": "167660567",
-      "format": "pdf",
-      "sha256": "e425077840acc4d3b6d42a24356b0cb82c4f920e264e5e4d3813345783ddf028",
-      "bytes": 57594,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660567"
-    },
-    {
-      "key": "0001-02-200203-hanFlSeq",
-      "annex": "[별지 1의 2] 건강보험 (중증화상) 산정특례 등록 신청서",
-      "bylSeq": "3277717",
-      "flSeq": "167660531",
-      "format": "hwp",
-      "sha256": "76aafc1771fd2f60993a7c40d907670de4896f92c862e142fbd35b51424602c6",
-      "bytes": 21330,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660531"
-    },
-    {
-      "key": "0001-02-200203-pdfFlSeq",
-      "annex": "[별지 1의 2] 건강보험 (중증화상) 산정특례 등록 신청서",
-      "bylSeq": "3277717",
-      "flSeq": "167660537",
-      "format": "pdf",
-      "sha256": "d67553a9b1bbd5f54a06427bc03886eebfd2c1cfb1805207d0e19d2f5a3cde54",
-      "bytes": 95296,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660537"
+      "sha256": "62d7c3f997afb85fd9b51ef57f3bce8acb406e1eea88bce0bbf74a54ea259e17",
+      "bytes": 63376,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322567"
     },
     {
       "key": "0002-00-200201-hanFlSeq",
       "annex": "[별표 2] 가정형 호스피스 산정특례 대상(제2조의2 관련)",
-      "bylSeq": "3277703",
-      "flSeq": "167660413",
+      "bylSeq": "3372025",
+      "flSeq": "172322569",
       "format": "hwp",
-      "sha256": "f009f87cba1d44ed6d6d79d2f453675696e7fb29a126c0ab9366623451c80adb",
-      "bytes": 10580,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660413"
+      "sha256": "9728c900bda3f4badb529a3eb878da734682d9c710da1a69d1bf4b499f3792ad",
+      "bytes": 10669,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322569"
     },
     {
       "key": "0002-00-200201-pdfFlSeq",
       "annex": "[별표 2] 가정형 호스피스 산정특례 대상(제2조의2 관련)",
-      "bylSeq": "3277703",
-      "flSeq": "167660417",
+      "bylSeq": "3372025",
+      "flSeq": "172322573",
       "format": "pdf",
-      "sha256": "b59a1b953d57c591e983197bbffb2eaac6a672cf13fba045872cbbe517b18c3c",
+      "sha256": "dffc19690d18e642ada781de2f5dff332d4f050802c73238b46f462d69ac0a83",
       "bytes": 54940,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660417"
-    },
-    {
-      "key": "0002-00-200203-hanFlSeq",
-      "annex": "[별지 2] 건강보험 (희귀, 중증난치, 중증치매) 산정특례 등록 신청서",
-      "bylSeq": "3277719",
-      "flSeq": "167660539",
-      "format": "hwp",
-      "sha256": "e60bce8f8d0b5d044914d60c5de8dde765f8fd04d228244fd866c787c7da6dc1",
-      "bytes": 22431,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660539"
-    },
-    {
-      "key": "0002-00-200203-pdfFlSeq",
-      "annex": "[별지 2] 건강보험 (희귀, 중증난치, 중증치매) 산정특례 등록 신청서",
-      "bylSeq": "3277719",
-      "flSeq": "167660545",
-      "format": "pdf",
-      "sha256": "0e7d333e6824bd2564885e883d4742c640207508902c12aee0c817c2b39ded6e",
-      "bytes": 106893,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660545"
-    },
-    {
-      "key": "0002-00-200207-hanFlSeq",
-      "annex": "[별첨 2] 본인부담금산정특례 심장질환의 상병명, 수술명 및 약제성분명",
-      "bylSeq": "3277727",
-      "flSeq": "167660569",
-      "format": "hwp",
-      "sha256": "2bdd1c944eb6cae5a24e9d20bec61c916c90d23acf18b9f2d663f3dc1cf46b7a",
-      "bytes": 13392,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660569"
-    },
-    {
-      "key": "0002-00-200207-pdfFlSeq",
-      "annex": "[별첨 2] 본인부담금산정특례 심장질환의 상병명, 수술명 및 약제성분명",
-      "bylSeq": "3277727",
-      "flSeq": "167660577",
-      "format": "pdf",
-      "sha256": "981f2c78367955071e5cfa51575a753dded007de1ca8e87ca10db478966a4937",
-      "bytes": 79053,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660577"
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322573"
     },
     {
       "key": "0003-00-200201-hanFlSeq",
       "annex": "[별표 3] 중증질환자 산정특례 대상 (제4조 관련)",
-      "bylSeq": "3277705",
-      "flSeq": "167660419",
+      "bylSeq": "3372027",
+      "flSeq": "172322575",
       "format": "hwp",
-      "sha256": "c5630916dc12f13358f3887049cb7236c9c15dbef5dedb16a59408f106eecf4b",
-      "bytes": 13275,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660419"
+      "sha256": "5f068de56324d4cea4a5b52b93118c43dbc072db7dbd715bd64343f03ef278ec",
+      "bytes": 13355,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322575"
     },
     {
       "key": "0003-00-200201-pdfFlSeq",
       "annex": "[별표 3] 중증질환자 산정특례 대상 (제4조 관련)",
-      "bylSeq": "3277705",
-      "flSeq": "167660423",
+      "bylSeq": "3372027",
+      "flSeq": "172322579",
       "format": "pdf",
-      "sha256": "473fde2d3d360969507877541f2b77d16f786e847965ad72e59247cf184e7c9c",
-      "bytes": 77884,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660423"
-    },
-    {
-      "key": "0003-00-200203-hanFlSeq",
-      "annex": "[별지 3] 건강보험 (결핵) 산정특례 등록 신청서",
-      "bylSeq": "3277721",
-      "flSeq": "167660547",
-      "format": "hwp",
-      "sha256": "daad73c26bd98c852e35ceffc37248c816f49c5b054146db0acfadc7e00d05ec",
-      "bytes": 21481,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660547"
-    },
-    {
-      "key": "0003-00-200203-pdfFlSeq",
-      "annex": "[별지 3] 건강보험 (결핵) 산정특례 등록 신청서",
-      "bylSeq": "3277721",
-      "flSeq": "167660553",
-      "format": "pdf",
-      "sha256": "cf59fc0cd5bfe14fa0e2103a8f9e16e1ea7e7c453a99c35d709e657b05ceaf79",
-      "bytes": 104446,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660553"
-    },
-    {
-      "key": "0003-00-200207-hanFlSeq",
-      "annex": "[별첨 3] 본인부담금 산정특례 중증화상의 상병명 및 수술명",
-      "bylSeq": "3277729",
-      "flSeq": "167660579",
-      "format": "hwp",
-      "sha256": "c5c1727f971e9d08109aa00d83418cf1fa8edcddd6cb5cd9e0019d2a9753af07",
-      "bytes": 12688,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660579"
-    },
-    {
-      "key": "0003-00-200207-pdfFlSeq",
-      "annex": "[별첨 3] 본인부담금 산정특례 중증화상의 상병명 및 수술명",
-      "bylSeq": "3277729",
-      "flSeq": "167660585",
-      "format": "pdf",
-      "sha256": "2cfcf155a37840f21a705aedffdae056631c92768836242da4246e8081e2d5a2",
-      "bytes": 50144,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660585"
-    },
-    {
-      "key": "0003-02-200203-hanFlSeq",
-      "annex": "[별지 3의 2] 건강보험 (잠복결핵감염) 산정특례 등록 신청서",
-      "bylSeq": "3277723",
-      "flSeq": "167660555",
-      "format": "hwp",
-      "sha256": "0714e463ad62aea9fb0d268c66c07bf79ac87b54db727ed1501308d6c32ab0e4",
-      "bytes": 19223,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660555"
-    },
-    {
-      "key": "0003-02-200203-pdfFlSeq",
-      "annex": "[별지 3의 2] 건강보험 (잠복결핵감염) 산정특례 등록 신청서",
-      "bylSeq": "3277723",
-      "flSeq": "167660561",
-      "format": "pdf",
-      "sha256": "d544f9bb3ac5c1cc4751a72725e1a8c517a22be73707a21b455a3da68589cb0c",
-      "bytes": 92217,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660561"
+      "sha256": "ec4df624e6d24cc9fcb37fb7895dee34a4add16d114017e082f7bfd571343ff9",
+      "bytes": 77883,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322579"
     },
     {
       "key": "0004-00-200201-hanFlSeq",
       "annex": "[별표 4] 희귀질환자 산정특례 대상 (제5조 관련)",
-      "bylSeq": "3277707",
-      "flSeq": "167660425",
+      "bylSeq": "3372029",
+      "flSeq": "172322581",
       "format": "hwp",
-      "sha256": "2f43dcfcb9f4dd80445fe09e09806213a31573ae1af33a25fcd06e5ca7b01537",
-      "bytes": 63416,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660425"
+      "sha256": "821f2c304dafff6e109ef3fe6eae8dd4b1de9b1450fc4273b108510346876d1c",
+      "bytes": 63843,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322581"
     },
     {
       "key": "0004-00-200201-pdfFlSeq",
       "annex": "[별표 4] 희귀질환자 산정특례 대상 (제5조 관련)",
-      "bylSeq": "3277707",
-      "flSeq": "167660475",
+      "bylSeq": "3372029",
+      "flSeq": "172322631",
       "format": "pdf",
-      "sha256": "c4ebbb28d8d1a61862b74cb3715ef6e6c880860cd72d46f2e41a864c2866ec82",
-      "bytes": 5423522,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660475"
+      "sha256": "19cea8f59e0086ec3b8191f869fa2c6e6c8e05ecbdeea324f41b75c00a1dbdfb",
+      "bytes": 5423546,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322631"
     },
     {
       "key": "0004-02-200201-hanFlSeq",
-      "annex": "[별표 4의 2] 중증난치질환자 산정특례 대상(제5조 관련)",
-      "bylSeq": "3277709",
-      "flSeq": "167660477",
+      "annex": "[별표 4의2] 중증난치질환자 산정특례 대상(제5조 관련)",
+      "bylSeq": "3372031",
+      "flSeq": "172322633",
       "format": "hwp",
-      "sha256": "b0236493aa063e1987be5c9059841df298e2bb22f8412b09f8aa5677218ea6b1",
-      "bytes": 29114,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660477"
+      "sha256": "d0b93c5a3773637d53e7c7d022e6241620481f60c07851fc04ffe9acd742508c",
+      "bytes": 29012,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322633"
     },
     {
       "key": "0004-02-200201-pdfFlSeq",
-      "annex": "[별표 4의 2] 중증난치질환자 산정특례 대상(제5조 관련)",
-      "bylSeq": "3277709",
-      "flSeq": "167660495",
+      "annex": "[별표 4의2] 중증난치질환자 산정특례 대상(제5조 관련)",
+      "bylSeq": "3372031",
+      "flSeq": "172322651",
       "format": "pdf",
-      "sha256": "64d83bcd62ad9a899a84e52a5d42c595a2f3b44d0121d83a4ddb3fecd775ad0b",
-      "bytes": 1721936,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660495"
+      "sha256": "346a65cd1d98edde10ecaf7e141683367bb76368ad095ee61ad06a1eaa4dc1b2",
+      "bytes": 1722048,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322651"
     },
     {
       "key": "0005-00-200201-hanFlSeq",
       "annex": "[별표 5] 시행령 별표2 제3호 가목 3)에 따른 결핵질환의 적용 범위",
-      "bylSeq": "3277711",
-      "flSeq": "167660497",
+      "bylSeq": "3372033",
+      "flSeq": "172322653",
       "format": "hwp",
-      "sha256": "95d0d225954e516dfa630b2f44adc6c195c259f1cb4109aec657e52267738a1b",
-      "bytes": 12362,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660497"
+      "sha256": "b70a0bcf1361bf0f16c9cc1ab2357e0365550b3bef231edc7d1e67002ec440ce",
+      "bytes": 12426,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322653"
     },
     {
       "key": "0005-00-200201-pdfFlSeq",
       "annex": "[별표 5] 시행령 별표2 제3호 가목 3)에 따른 결핵질환의 적용 범위",
-      "bylSeq": "3277711",
-      "flSeq": "167660501",
+      "bylSeq": "3372033",
+      "flSeq": "172322657",
       "format": "pdf",
-      "sha256": "09b91d7e7078799a7b9caca63054bedc7bcdd18992b8f0778d29ec2234097793",
-      "bytes": 58376,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660501"
+      "sha256": "5bc0f24522bda3edfba41e27a5d2cdd9fa6e2890beb59bad5c27a6426f906b94",
+      "bytes": 58375,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322657"
     },
     {
       "key": "0006-00-200201-hanFlSeq",
       "annex": "[별표 6] 약국 요양급여비용총액의 본인부담률 산정특례 대상 (제6조 관련)",
-      "bylSeq": "3277713",
-      "flSeq": "167660503",
+      "bylSeq": "3372035",
+      "flSeq": "172322659",
       "format": "hwp",
-      "sha256": "8d36b240e90f92912d1b31ed32861b168edef57bd6b7f14d7dac435f467fd71a",
-      "bytes": 32792,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660503"
+      "sha256": "64bd99c0758e1680b1405b7957c2d45924f4bba49326b80957af31ee5909b513",
+      "bytes": 32746,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322659"
     },
     {
       "key": "0006-00-200201-pdfFlSeq",
       "annex": "[별표 6] 약국 요양급여비용총액의 본인부담률 산정특례 대상 (제6조 관련)",
-      "bylSeq": "3277713",
-      "flSeq": "167660521",
+      "bylSeq": "3372035",
+      "flSeq": "172322677",
       "format": "pdf",
-      "sha256": "1bf005642ea4503402c1406cee52d6bd1914f5dc20dc94a55f17136194372468",
-      "bytes": 876635,
-      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=167660521"
+      "sha256": "6b03aec9fd069d88840deffdb136862f99367f54216a57f82eff9dbc2ee9bfda",
+      "bytes": 876645,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322677"
+    },
+    {
+      "key": "0001-00-200203-hanFlSeq",
+      "annex": "[별지 1] 건강보험 (암) 산정특례 등록 신청서",
+      "bylSeq": "3372037",
+      "flSeq": "172322679",
+      "format": "hwp",
+      "sha256": "9569ff9d611b0b36b273a1ada3301535bc610e001d466f9e6f3724905d7194ec",
+      "bytes": 21827,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322679"
+    },
+    {
+      "key": "0001-00-200203-pdfFlSeq",
+      "annex": "[별지 1] 건강보험 (암) 산정특례 등록 신청서",
+      "bylSeq": "3372037",
+      "flSeq": "172322685",
+      "format": "pdf",
+      "sha256": "86260dffcc5797b63083e0af03398bb75852d1c6ab79bab0629c1e60ef08c5a8",
+      "bytes": 104980,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322685"
+    },
+    {
+      "key": "0001-02-200203-hanFlSeq",
+      "annex": "[별지 1의2] 건강보험 (중증화상) 산정특례 등록 신청서",
+      "bylSeq": "3372039",
+      "flSeq": "172322687",
+      "format": "hwp",
+      "sha256": "ad70691ec719bb4710346b3f0bdec4860a597ba73474528e6d4261f01a48998c",
+      "bytes": 21497,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322687"
+    },
+    {
+      "key": "0001-02-200203-pdfFlSeq",
+      "annex": "[별지 1의2] 건강보험 (중증화상) 산정특례 등록 신청서",
+      "bylSeq": "3372039",
+      "flSeq": "172322693",
+      "format": "pdf",
+      "sha256": "e82a042d584ce84b2000584f04442c3fc762e17e3e07b62f0af3f63eb7b7bfad",
+      "bytes": 95292,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322693"
+    },
+    {
+      "key": "0002-00-200203-hanFlSeq",
+      "annex": "[별지 2] 건강보험 (희귀, 중증난치, 중증치매) 산정특례 등록 신청서",
+      "bylSeq": "3372041",
+      "flSeq": "172322695",
+      "format": "hwp",
+      "sha256": "d92e990186cf9ddae7d4f7719c85f6a5e78a7193d1c5beacc3d2f7ae9c51069a",
+      "bytes": 22378,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322695"
+    },
+    {
+      "key": "0002-00-200203-pdfFlSeq",
+      "annex": "[별지 2] 건강보험 (희귀, 중증난치, 중증치매) 산정특례 등록 신청서",
+      "bylSeq": "3372041",
+      "flSeq": "172322701",
+      "format": "pdf",
+      "sha256": "fcf488eae7733b2c2db9d50af8ba36fb6f699126cd65794d1ff49d83c2a46b8b",
+      "bytes": 106873,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322701"
+    },
+    {
+      "key": "0003-00-200203-hanFlSeq",
+      "annex": "[별지 3] 건강보험 (결핵) 산정특례 등록 신청서",
+      "bylSeq": "3372043",
+      "flSeq": "172322703",
+      "format": "hwp",
+      "sha256": "50d0093dbfb8bf4a1ec7fbc3805939646e4fe0e2142e601745bac317c7a06f22",
+      "bytes": 21516,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322703"
+    },
+    {
+      "key": "0003-00-200203-pdfFlSeq",
+      "annex": "[별지 3] 건강보험 (결핵) 산정특례 등록 신청서",
+      "bylSeq": "3372043",
+      "flSeq": "172322709",
+      "format": "pdf",
+      "sha256": "ed99ba0591649aef636aca2ccedf363545df3264e2f92918642c519534247c34",
+      "bytes": 104444,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322709"
+    },
+    {
+      "key": "0003-02-200203-hanFlSeq",
+      "annex": "[별지 3의2] 건강보험 (잠복결핵감염) 산정특례 등록 신청서",
+      "bylSeq": "3372045",
+      "flSeq": "172322711",
+      "format": "hwp",
+      "sha256": "26d34e510fe012420255415e3746f7258d47c3e71d9a29ae0d7e55c396eb04e2",
+      "bytes": 19361,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322711"
+    },
+    {
+      "key": "0003-02-200203-pdfFlSeq",
+      "annex": "[별지 3의2] 건강보험 (잠복결핵감염) 산정특례 등록 신청서",
+      "bylSeq": "3372045",
+      "flSeq": "172322717",
+      "format": "pdf",
+      "sha256": "0785196b35fef08d226e2fe592c4a05471b1013304898626f7d67a66a5191760",
+      "bytes": 92212,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322717"
+    },
+    {
+      "key": "0001-00-200207-hanFlSeq",
+      "annex": "[별첨 1] 본인부담금 산정특례 뇌혈관질환의 상병명 및 수술명",
+      "bylSeq": "3372047",
+      "flSeq": "172322719",
+      "format": "hwp",
+      "sha256": "fb2b11b1ed17cb9ea2a7360521853023966fbdd9af3e958972e02aa2e5fe4973",
+      "bytes": 10873,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322719"
+    },
+    {
+      "key": "0001-00-200207-pdfFlSeq",
+      "annex": "[별첨 1] 본인부담금 산정특례 뇌혈관질환의 상병명 및 수술명",
+      "bylSeq": "3372047",
+      "flSeq": "172322723",
+      "format": "pdf",
+      "sha256": "c23a8443cd54e4b82304e00a90fe4812b00f5f7974bc376dc3c7cf57bfb0ae13",
+      "bytes": 57601,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322723"
+    },
+    {
+      "key": "0002-00-200207-hanFlSeq",
+      "annex": "[별첨 2] 본인부담금산정특례 심장질환의 상병명, 수술명 및 약제성분명",
+      "bylSeq": "3372049",
+      "flSeq": "172322725",
+      "format": "hwp",
+      "sha256": "ec3650405051f54bea65257520aad2cf0d5367c4d640a5474c1ba43f3fa780f2",
+      "bytes": 13552,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322725"
+    },
+    {
+      "key": "0002-00-200207-pdfFlSeq",
+      "annex": "[별첨 2] 본인부담금산정특례 심장질환의 상병명, 수술명 및 약제성분명",
+      "bylSeq": "3372049",
+      "flSeq": "172322733",
+      "format": "pdf",
+      "sha256": "bdfd88982db7a931ea7e5165eb730d90b9d0c76ba06ee6cd2ff3fc681928a24f",
+      "bytes": 74425,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322733"
+    },
+    {
+      "key": "0003-00-200207-hanFlSeq",
+      "annex": "[별첨 3] 본인부담금 산정특례 중증화상의 상병명 및 수술명",
+      "bylSeq": "3372051",
+      "flSeq": "172322735",
+      "format": "hwp",
+      "sha256": "d3a1c72b65a998f984f3b5c50677661bb75e5d1f75ef1604443a15a20ae993d4",
+      "bytes": 12839,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322735"
+    },
+    {
+      "key": "0003-00-200207-pdfFlSeq",
+      "annex": "[별첨 3] 본인부담금 산정특례 중증화상의 상병명 및 수술명",
+      "bylSeq": "3372051",
+      "flSeq": "172322741",
+      "format": "pdf",
+      "sha256": "1288b52b937a1ce7624cc2a4c47155db41d79b929d18cf3cb207386e82209522",
+      "bytes": 50146,
+      "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=172322741"
     }
   ]
 }

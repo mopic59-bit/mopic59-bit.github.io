@@ -10046,5 +10046,16 @@
         }
       }
     ]
+  },
+  {
+    "checkedAt": "2026-12-08T13:41:15.185979+00:00",
+    "result": "applied",
+    "notifyChange": false,
+    "checkState": "success",
+    "lastSuccessfulCheckAt": "2026-12-08T13:41:15.185979+00:00",
+    "checkedFiles": 30,
+    "checkedAnnexes": 15,
+    "applied": "2026-243",
+    "note": "소유자 승인 후 제2026-243호 반영. 국가법령정보센터 통합 판본 해시 확인."
   }
 ]
