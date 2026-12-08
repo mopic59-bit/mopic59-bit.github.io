@@ -2,10 +2,10 @@
   "board": "notices-21095e9daecc.bin",
   "groups": {
     "drug": {
-      "sourceVersion": "2dd273ea06a7d3ba5aca063b1db10be2b9da249b7c8f69e59c4f83f81103bf06",
-      "updatedAt": "2026-12-07T01:00:41+09:00",
+      "sourceVersion": "f99f98ca4cc6f421b8827b422ce9ac7f0072f4b93b50970b88a9f521867beb4c",
+      "updatedAt": "2026-12-08T08:05:35.844Z",
       "codes": 96533,
-      "events": 481083,
+      "events": 445153,
       "posts": 1566,
       "latest": {
         "posted": "2026-11-27",
@@ -14,10 +14,10 @@
       "reviewed": 257
     },
     "fee": {
-      "sourceVersion": "497b1d8311c88557b60e25c1220d2edadbb9ba646252973a1426817d0ed55454",
-      "updatedAt": "2026-12-07T01:00:41+09:00",
-      "codes": 832704,
-      "events": 6787268,
+      "sourceVersion": "3192bd9faa2c7ae821a7fe167c565a1b2ef7576e91d49e777a94e5656963354f",
+      "updatedAt": "2026-12-08T09:01:48.319Z",
+      "codes": 1279632,
+      "events": 7709685,
       "posts": 1374,
       "latest": {
         "posted": "2026-12-04",
@@ -26,9 +26,9 @@
       "reviewed": 649,
       "kinds": {
         "행위": {
-          "codes": 732487,
-          "events": 6092202,
-          "posts": 367,
+          "codes": 1179415,
+          "events": 7013132,
+          "posts": 368,
           "files": 414,
           "latest": {
             "posted": "2026-12-04",
@@ -37,8 +37,8 @@
         },
         "검사": {
           "codes": 100217,
-          "events": 695066,
-          "posts": 185,
+          "events": 696553,
+          "posts": 186,
           "files": 204,
           "latest": {
             "posted": "2026-12-04",
@@ -48,10 +48,10 @@
       }
     },
     "material": {
-      "sourceVersion": "24c57e0d9d8288d61107387501732857af9f7d4b1c7168f6750cea9579496d51",
-      "updatedAt": "2026-12-07T01:00:41+09:00",
+      "sourceVersion": "282adfcc349ed8d972be13738a9e94845ad7afae072666f74b675f5caf2c45aa",
+      "updatedAt": "2026-12-08T09:01:55.411Z",
       "codes": 51344,
-      "events": 728387,
+      "events": 729603,
       "posts": 1453,
       "latest": {
         "posted": "2026-12-01",
@@ -60,10 +60,10 @@
       "reviewed": 1252
     },
     "drg": {
-      "sourceVersion": "6708a4ae15022cf867b83dc56a381086a73d3e328299d1a87ced156b4116088e",
-      "updatedAt": "2026-12-07T01:00:41+09:00",
-      "codes": 203095,
-      "events": 1601718,
+      "sourceVersion": "c85ac24b8f0a8a9a903922ba6eb30570f74e9c75f228d2e3f3acc8208a4b73bd",
+      "updatedAt": "2026-12-08T08:05:51.432Z",
+      "codes": 5169,
+      "events": 22758,
       "posts": 535,
       "latest": {
         "posted": "2026-12-02",

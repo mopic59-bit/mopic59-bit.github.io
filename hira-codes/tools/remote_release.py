@@ -37,6 +37,9 @@ def group(name, mode, work, register, links):
     if name == "drug" and amendments.is_file():
         call("augment.py", name, amendments, work / "drug-amendment-sources.json", "drug-amendments")
     call("routes.py", name)
+    if name != "drug":
+        call("current_lists.py", "fetch", name, "--work", work / "current")
+    call("normalize.py", name)
     from verify import verify
     verify(data, name)
     status_path = work / ("drug-status.json" if name == "drug" else "remote-status.json")
@@ -88,7 +91,7 @@ if __name__ == "__main__":
     parser.add_argument("--work", type=Path)
     parser.add_argument("--links", type=Path)
     options = parser.parse_args()
-    [register] = (WEB / "data").glob("notices-*.bin")
+    register = WEB / "data" / read(WEB / "data" / "coverage.json")["board"]
     if options.group == "finish":
         finish(register, options.mode)
     elif options.work:
