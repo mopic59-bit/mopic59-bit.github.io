@@ -27,4 +27,11 @@ export function renderStatus(s, target = box) {
  for(const [label,tab] of [['판본·수집 현황','history'],['원문 다운로드','files']]) {const b=node('button',label);b.type='button';b.addEventListener('click',()=>{document.querySelector(`nav [data-tab="${tab}"]`)?.click();document.getElementById(tab+'-view')?.scrollIntoView({block:'start',behavior:'smooth'});});links.append(b);}
  target.append(links);target.dataset.state=unapplied?.inForce?'unapplied':pending?'pending':fail?'failed':'unchanged';
 }
-if (box) revisionStatus.then(s=>renderStatus(s)).catch(()=>{box.textContent='공식 확인 기록을 불러오지 못했습니다. 변경 없음으로 판단하지 마세요. 기존 검색 자료는 유지됩니다.';box.dataset.state='failed';});
+const pill=document.getElementById('rev-pill');
+function shortDate(v){try{return new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',timeZone:'Asia/Seoul'}).format(new Date(v))}catch{return ''}}
+export function renderPill(s){if(!pill)return;const st=box?.dataset.state||'unchanged';const notice=`제${s.applied.notice}호`;
+ const long=st==='unchanged'?`${notice} 반영 · ${shortDate(s.lastSuccessfulCheckAt)} 확인`:st==='unapplied'?`${notice} 기준 · 새 고시 미반영`:st==='pending'?`${notice} 기준 · 개정 검토 중`:`${notice} 기준 · 확인 필요`;const short=st==='unchanged'?`${s.applied.notice.split('-').pop()}호 반영 ✓`:'확인 필요';
+ pill.replaceChildren(Object.assign(document.createElement('span'),{className:'long',textContent:long}),Object.assign(document.createElement('span'),{className:'short',textContent:short}));pill.title=long;
+ pill.dataset.state=st;if(st!=='unchanged'&&box){box.hidden=false;pill.setAttribute('aria-expanded','true')}}
+pill?.addEventListener('click',()=>{if(!box)return;box.hidden=!box.hidden;pill.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)box.scrollIntoView({block:'nearest',behavior:'smooth'})});
+if (box) revisionStatus.then(s=>{renderStatus(s);renderPill(s)}).catch(()=>{box.textContent='공식 확인 기록을 불러오지 못했습니다. 변경 없음으로 판단하지 마세요. 기존 검색 자료는 유지됩니다.';box.dataset.state='failed';box.hidden=false;if(pill){pill.textContent='기준 확인 기록 없음';pill.dataset.state='failed'}});
