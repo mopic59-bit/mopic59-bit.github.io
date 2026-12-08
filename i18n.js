@@ -95,10 +95,10 @@
   },
   "papers.heading": {
     "ko": "최신 문헌",
-    "en": "Latest Literature in Pediatric Hematology &amp; Oncology"
+    "en": "Latest Literature"
   },
   "papers.intro": {
-    "ko": "PubMed에 새로 등재된 소아 혈액·종양·혈전·이식 논문을 매일 골라 핵심 내용과 주제를 정리합니다.<br><a href=\"personal.html#publications\">이재민 교수의 논문 목록 ↗</a>",
+    "ko": "매일 PubMed 신규 등재 중 소아 혈액·종양·혈전·이식 논문을 골라 한·영 요약과 함께 올립니다.<br><a href=\"personal.html#publications\">이재민 교수의 논문 목록 ↗</a>",
     "en": "New pediatric hematology, oncology, thrombosis and transplant papers from PubMed, selected daily with key findings and topics.<br><a href=\"personal.html#publications\">Jae Min Lee's Publications ↗</a>"
   },
   "tags.all": {
@@ -269,6 +269,9 @@
   "sidebar.allPapers": { "ko": "모든 논문", "en": "All papers" },
   "sidebar.recentPapers": { "ko": "최근 추가", "en": "Recently added" },
   "sidebar.paperFilters": { "ko": "주제·연도 필터", "en": "Topic & year filters" },
+  "sidebar.viewDate": { "ko": "날짜별", "en": "By date" },
+  "sidebar.viewTopic": { "ko": "주제별", "en": "By topic" },
+  "sidebar.viewList": { "ko": "목록", "en": "List" },
   "sidebar.newsViews": { "ko": "뉴스 보기", "en": "Browse news" },
   "sidebar.allNews": { "ko": "모든 뉴스", "en": "All news" },
   "sidebar.newsFilters": { "ko": "매체·연도 필터", "en": "Source & year filters" },
