@@ -49,7 +49,7 @@ main.wrap{padding-top:1.3rem}
 .result-section{display:flex;align-items:baseline;gap:.7rem;padding:1rem 0 .4rem}
 .result-section strong{font-size:1.02rem}.result-section span{font-size:.85rem;color:var(--muted)}
 .sec-related{border-top:1px solid var(--grid);margin-top:.6rem}
-.maprow{display:grid;grid-template-columns:118px minmax(200px,270px) minmax(0,1fr) 120px;column-gap:1.1rem;align-items:center;text-align:left}
+.maprow{display:grid;grid-template-columns:150px minmax(200px,270px) minmax(0,1fr) 120px;column-gap:1.1rem;align-items:center;text-align:left}
 .axisrow{height:34px;font-size:.76rem;color:var(--muted);border-bottom:1px solid var(--grid)}
 .axisrow>span:first-child{padding-left:.6rem}
 .axisrow .pricecol{text-align:right;padding-right:.6rem}
@@ -62,6 +62,10 @@ main.wrap{padding-top:1.3rem}
 .mcode b{display:block;font-size:1rem;font-weight:750;letter-spacing:-.01em}
 .mcode small{display:block;font-size:.75rem;color:var(--muted)}
 .mname{min-width:0;line-height:1.35}
+.ming{display:inline-flex;white-space:nowrap;align-items:baseline;gap:.3rem;margin-top:.25rem;padding:.08rem .45rem;border-radius:4px;background:#E7EEF7;color:var(--tick)}
+.mcode .ming small{display:inline;color:var(--tick);font-size:.7rem;font-weight:600}.mcode .ming b{display:inline;font-size:.88rem;font-weight:750;letter-spacing:.01em}
+.biging{display:flex;align-items:baseline;gap:.5rem;margin:.1rem 0 .4rem}.biging:empty{display:none}
+.biging span{font-size:.85rem;font-weight:600;color:var(--tick)}.biging b{font-size:1.5rem;font-weight:800;color:var(--tick);letter-spacing:-.01em}
 .mtop{display:flex;gap:.4rem;align-items:baseline}
 .mtop strong{font-weight:650;font-size:.95rem;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .msub,.mrange,.mplan{display:block;font-size:.78rem;color:var(--muted);margin-top:.12rem}.msub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -84,7 +88,7 @@ main.wrap{padding-top:1.3rem}
 .tick{position:absolute;top:50%;height:22px;margin-top:-11px;width:2px;margin-left:-1px;background:var(--tick)}
 .mprice{text-align:right;padding-right:.6rem}
 .mprice b{display:block;font-weight:750;font-size:.98rem}
-.mprice small{display:block;font-size:.74rem;color:var(--muted)}
+.mprice small{display:block;font-size:.74rem;color:var(--muted);white-space:nowrap}
 #pager{margin-top:1.4rem}
 
 /* 코드 상세 — 오른쪽 서랍 */
