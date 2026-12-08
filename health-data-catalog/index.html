@@ -38,12 +38,15 @@ header.top{border-top:8px solid var(--red);border-bottom:2px solid var(--ink);po
 .brand{display:flex;gap:10px;align-items:baseline;margin-right:auto;text-decoration:none}.brand b{font-size:17px}.brand span{color:var(--mute);font-size:13px}
 nav.tabs{display:flex;gap:0;overflow-x:auto}nav.tabs a{flex:none;padding:10px 14px;min-height:44px;text-decoration:none;font-weight:700;font-size:15px;border-bottom:4px solid transparent}nav.tabs a[aria-current=page]{border-color:var(--red);color:var(--red)}
 @media(max-width:700px){header.top{position:static}.tb{gap:4px 12px;padding-block:6px}.brand span{display:none}nav.tabs{order:3;width:100%}.cartpill{min-height:36px;padding:4px 10px}}
+.applink{flex:none;font-size:14px;padding:6px 12px;min-height:40px;display:flex;align-items:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--red)}.applink:hover{color:#fff;background:var(--ink);border-color:var(--ink)}
+@media(max-width:700px){.applink{min-height:36px;padding:4px 10px;margin-left:auto}header.top .lg{display:none}.brand{margin-right:0}.brand b{font-size:15px}header.top .applink,header.top .cartpill{font-size:13px;padding:4px 8px;min-height:36px}}
 .cartpill{flex:none;font-size:14px;padding:6px 12px;border:2px solid var(--ink);text-decoration:none;font-weight:700;min-height:40px;display:flex;align-items:center;gap:6px}.cartpill .num{font-size:16px}
 </style>
 <header class="top"><div class="tb">
  <a class="brand" href="#guide"><b>보건의료 결합데이터</b><span>2026년 4차 · 카탈로그 26.12.</span></a>
  <nav class="tabs" aria-label="주요 메뉴"><a href="#guide">신청 안내</a><a href="#catalog">기관별 카탈로그</a><a href="#planner">결합 설계 점검</a><a href="#rules">작성 유의사항</a><a href="#files">자료실</a></nav>
- <a class="cartpill" href="#planner" title="담은 변수">담은 변수 <span class="num" id="cartN">0</span></a>
+ <a class="applink" href="https://hcdl.mohw.go.kr/" target="_blank" rel="noopener">신청 사이트<span class="lg">&nbsp;바로가기</span>&nbsp;↗</a>
+ <a class="cartpill" href="#planner" title="담은 변수">담은<span class="lg">&nbsp;변수</span>&nbsp;<span class="num" id="cartN">0</span></a>
 </div></header>
 
 <main>
@@ -74,6 +77,9 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin:4px 0}
 .crit{counter-reset:c;list-style:none;padding:0;margin:0}.crit li{counter-increment:c;display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}.crit li::before{content:counter(c);font-family:Archivo,sans-serif;font-weight:800;font-stretch:112%;color:var(--red);width:1.4em;flex:none}
 .alert{border-left:6px solid var(--red);background:var(--redsoft);padding:14px 16px;margin:0}.alert h3{font-size:16px;margin-bottom:6px}.alert p{margin:4px 0;font-size:15px}
 .note{font-size:13px;color:var(--mute)}
+.golinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}.golink{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 14px;min-height:60px;border:2px solid var(--ink);text-decoration:none}.golink b{font-size:15px}.golink span{font-size:13px;color:var(--mute)}.golink:hover{background:var(--ink);color:var(--bg)}.golink:hover span{color:inherit}
+.golink.main{grid-column:1/-1;background:var(--red);border-color:var(--red);color:#fff}.golink.main b{font-size:17px}.golink.main span{color:#fff;opacity:.9}.golink.main:hover{background:var(--ink);border-color:var(--ink)}
+@media(max-width:420px){.golinks{grid-template-columns:1fr}}
 </style>
 <div class="band"><div class="wrap hero">
  <div>
@@ -84,6 +90,11 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin:4px 0}
    <div><b>접수 시작</b><span class="num" style="font-weight:700">12.14.(월) 09:00</span></div>
    <div><b>접수 마감</b><span class="num" style="font-weight:700;color:var(--red)">1.13.(수) 17:00</span></div>
    <div><b>문의</b><span>data@khis.kr</span></div>
+  </div>
+  <div class="golinks">
+   <a class="golink main" href="https://hcdl.mohw.go.kr/" target="_blank" rel="noopener"><b>2026년 4차 보건의료 결합데이터 활용 신청</b><span>보건의료 빅데이터 통합 플랫폼 바로가기 ↗</span></a>
+   <a class="golink" href="https://hcdl.mohw.go.kr/static/data/dataApplyAgree" target="_blank" rel="noopener"><b>데이터 이용신청</b><span>로그인 후 신청서 작성 ↗</span></a>
+   <a class="golink" href="https://hcdl.mohw.go.kr/notice/detail/1012/1" target="_blank" rel="noopener"><b>26-4차 접수 공지</b><span>원문·첨부파일 ↗</span></a>
   </div>
   <p class="note" style="margin-top:12px">마감 이후 접수는 절대 불가합니다. 동의서까지 완료해야 접수가 인정되므로 마감 10분 전까지 마치는 것을 권장합니다.</p>
  </div>
