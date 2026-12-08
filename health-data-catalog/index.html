@@ -1,41 +1,476 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f3e">
-<title>보건의료 데이터 카탈로그 · 2026년 4차</title>
-<link rel="stylesheet" href="catalog.css"><script defer src="load-catalog.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보건의료 결합데이터 26-4차 안내</title>
+<meta name="claude:search" content="보건의료 빅데이터 통합 플랫폼의 2026년 4차 결합데이터 활용 신청을 정리한 안내 사이트입니다. 신청 일정과 제출서류 체크리스트, 심의 절차를 보고, 11개 제공기관의 데이터 카탈로그 변수를 검색해 담은 뒤 결합 설계 규칙을 점검할 수 있습니다. 흰 바탕에 검정과 신호 빨강을 쓴 시간표 같은 구성입니다. 데이터 사전, 신청 가이드, 변수 검색기 성격의 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 행정 안내문을 정확하고 단단하게 — 기한·규칙·변수는 숫자로 먼저 보인다
+   IDEA: 스위스 철도 시간표. 신청 일정은 발차 시각표, 기관은 노선, 변수는 정차역 목록
+   PICTURE: 첫 화면의 큰 일정표(D-day와 6단계 절차가 걸린 시각표)
+   COLOUR and TYPE: 흰 바탕·검정·신호 빨강·회색 하나 / Archivo 넓은 800 숫자 + Noto Sans KR 본문
+   LAYOUT: 굵은 상단 괘선, 왼쪽에 걸린 큰 숫자열, 엄격한 왼쪽 정렬 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1ee);--mute:light-dark(#62625e,#a3a39d);--line:light-dark(#d9d9d4,#2e2e2b);--soft:light-dark(#f3f3ef,#181816);--red:light-dark(#e4002b,#ff3b55);--redsoft:light-dark(#fde8ec,#3a0d16);--ok:light-dark(#0b6b3a,#5fd49a);--warn:light-dark(#8a5300,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.num{font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.01em}h3{font-size:19px;font-weight:700}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--red)}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace;font-size:.92em}html{scroll-padding-top:72px}
+.btn{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--bg);font-weight:700;cursor:pointer;border-radius:0}.btn:hover{background:var(--ink);color:var(--bg)}.btn.red{border-color:var(--red);background:var(--red);color:#fff}
+.tag{display:inline-block;padding:1px 8px;border:1px solid var(--line);font-size:13px;color:var(--mute);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<a href="#search" class="skip">변수 검색으로 이동</a>
-<header class="mast"><div class="wrap mastinner">
-<div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>보건의료 결합데이터</div>
-<div class="mastmeta"><span class="edition">2026년 4차</span><span class="mastsep"></span><button type="button" id="sourcesBtn"><span aria-hidden="true" class="bookico"></span>자료 기준</button></div>
+
+<style>
+header.top{border-top:8px solid var(--red);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:20;background:var(--bg)}
+.tb{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;gap:10px;align-items:baseline;margin-right:auto;text-decoration:none}.brand b{font-size:17px}.brand span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:0;overflow-x:auto}nav.tabs a{flex:none;padding:10px 14px;min-height:44px;text-decoration:none;font-weight:700;font-size:15px;border-bottom:4px solid transparent}nav.tabs a[aria-current=page]{border-color:var(--red);color:var(--red)}
+@media(max-width:700px){header.top{position:static}.tb{gap:4px 12px;padding-block:6px}.brand span{display:none}nav.tabs{order:3;width:100%}.cartpill{min-height:36px;padding:4px 10px}}
+.cartpill{flex:none;font-size:14px;padding:6px 12px;border:2px solid var(--ink);text-decoration:none;font-weight:700;min-height:40px;display:flex;align-items:center;gap:6px}.cartpill .num{font-size:16px}
+</style>
+<header class="top"><div class="tb">
+ <a class="brand" href="#guide"><b>보건의료 결합데이터</b><span>2026년 4차 · 카탈로그 26.12.</span></a>
+ <nav class="tabs" aria-label="주요 메뉴"><a href="#guide">신청 안내</a><a href="#catalog">기관별 카탈로그</a><a href="#planner">결합 설계 점검</a><a href="#rules">작성 유의사항</a><a href="#files">자료실</a></nav>
+ <a class="cartpill" href="#planner" title="담은 변수">담은 변수 <span class="num" id="cartN">0</span></a>
 </div></header>
+
 <main>
-<section class="intro"><div class="wrap introinner"><div><p class="eyebrow"><span></span> 데이터 사전</p><h1>보건의료 데이터 카탈로그</h1><p class="lede">기관별 테이블과 변수 정의, 코드값 예시를 한 화면에서 확인하세요.</p></div>
-<dl class="stats" aria-label="전체 수록 범위"><div><dt>제공기관 그룹</dt><dd id="sA">11</dd></div><div><dt>데이터셋</dt><dd id="sT">78</dd></div><div><dt>변수 항목</dt><dd id="sR">17,617</dd></div></dl></div></section>
-<section class="wrap downloads" aria-labelledby="downloadsHeading">
-<div class="downloads-head"><h2 id="downloadsHeading">2026년 4차 신청 안내 및 자료</h2><a class="platform-link" href="https://hcdl.mohw.go.kr/" target="_blank" rel="noopener noreferrer">보건의료 빅데이터 통합 플랫폼<span class="sr"> (새 창)</span></a></div>
-<ul class="download-list">
-<li><button type="button" class="guideButton" data-guide="review-process" aria-haspopup="dialog"><b>안내</b><span>세부 심의 절차</span></button></li>
-<li><button type="button" class="guideButton" data-guide="document-guidance" aria-haspopup="dialog"><b>안내</b><span>서류 작성 및 성과물 유의사항</span></button></li>
-<li><button type="button" class="guideButton" data-guide="criteria" aria-haspopup="dialog"><b>안내</b><span>제공 가능 데이터 목록 및 기준(용량)</span></button></li>
-<li><a href="sources/application-forms.zip" download="[양식]26-4_제출서류.zip"><b>ZIP</b><span>제출서류 양식</span></a></li>
-<li><a href="sources/data-catalog.zip" download="[참고]데이터_카탈로그_('26.12.).zip"><b>ZIP</b><span>데이터 카탈로그 전체</span></a></li>
-</ul></section>
-<div class="wrap toolbar"><div class="search-box"><span aria-hidden="true" class="search-icon"></span><label class="sr" for="search">전체 카탈로그 검색</label><input type="search" autocomplete="off" id="search" placeholder="기관명, 테이블명, 변수명 또는 값 설명 검색"><kbd aria-hidden="true">/</kbd></div>
-<div class="select-box"><label class="sr" for="dataset">데이터셋 선택</label><select id="dataset"><option value="">전체 데이터셋</option></select></div></div>
-<div class="wrap columns">
-<aside><div class="sideinner"><h2 id="instLabel">제공기관 <span>데이터셋 수</span></h2><nav aria-labelledby="instLabel" id="agencyNav"></nav><div class="mobileOrg"><label for="agencySelect">제공기관</label><select id="agencySelect"></select></div></div></aside>
-<section class="results" aria-label="데이터셋과 변수"><div class="resultsline"><h2 id="resultTitle">전체 데이터셋</h2><span id="status" role="status" aria-live="polite"></span></div><div id="listing" aria-busy="true"><p>카탈로그를 불러오는 중입니다.</p></div></section>
-</div>
-</main><footer><div class="wrap">보건의료 결합데이터 <span>2026년 12월 카탈로그</span><a href="#search">검색으로 이동</a></div></footer>
-<dialog id="sourceDialog" aria-labelledby="sourcesHeading"><div class="dialogHead"><h2 id="sourcesHeading">자료 기준</h2><button type="button" id="closeDialog" aria-label="닫기">×</button></div><div class="dialogBody">
-<p>2026년 4차 제공 가능 데이터 목록의 테이블별 항목 수와 2026년 12월 기관별 엑셀 카탈로그의 변수 행을 대조했습니다.</p>
-<h3>집계 방법</h3><p>변수는 테이블별로 셉니다. 동일한 컬럼이 다른 연도 또는 테이블에 있으면 각각 1개입니다. 국립대병원은 제공 기준에 따라 부산대·전남대·경북대의 공통 테이블 8개를 한 번 집계했습니다.</p>
-<h3>표를 읽는 방법</h3><p>값 설명은 기관별 카탈로그의 ‘변수값 설명(예시)’ 열을 따릅니다. 원문이 비었거나 대시(–)만 있는 경우에는 ‘원문 미기재’로 표시합니다. 원문이 붙임을 가리키거나 비어 있는 경우, 같은 자료에서 대응이 확인되는 코드표 또는 코드 예시를 함께 표시합니다.</p>
-<p>공단 검진 자료 5종은 연도별 시트에서 실제 컬럼명과 수록 기간을 가져왔습니다. 국민건강영양조사 기본 DB의 2023·2024년 항목 수는 목록 시트와 달라, 제공 기준 PDF와 기관별 변수 시트가 일치하는 616개·785개를 사용했습니다.</p>
-<h3>신청 전 확인</h3><p>제공 기준 PDF는 카탈로그에서 Y로 표시된 변수만 제공 가능하다고 안내합니다. 이 페이지의 수치는 카탈로그에 수록된 변수 수입니다. 개별 변수의 제공 여부와 기간·용량·추출 조건은 원문 기준을 확인하세요.</p>
-<div class="doclinks"><a href="sources/criteria.pdf" target="_blank" rel="noopener">2026년 4차 제공 가능 목록 및 기준 <small>PDF</small></a><a href="sources/data-catalog.zip" download="[참고]데이터_카탈로그_('26.12.).zip">데이터 카탈로그 원본 · 조사 이용지침 포함 <small>ZIP</small></a></div></div></dialog>
-<dialog id="guideReader" aria-labelledby="guideTitle"><header class="readerHead"><div><span class="readerKicker">2026년 4차 신청 안내</span><h2 id="guideTitle"></h2></div><button type="button" id="guideClose" aria-label="안내 닫기">닫기</button></header><div class="readerBody"><ul id="guideSummary"></ul><div class="readerTools"><label>쪽 이동 <select id="guidePage"></select></label><button type="button" id="guideZoom" aria-pressed="false">확대</button><a id="guideDownload" download>원문 PDF 다운로드</a></div><div id="guidePages"></div></div></dialog>
-<noscript>카탈로그를 검색하고 표시하려면 브라우저에서 JavaScript를 허용하세요.</noscript></body></html>
+<!-- ============ GUIDE ============ -->
+<section id="v-guide" class="view">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:17px;color:var(--mute);max-width:36em}
+.dday{margin:22px 0 8px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.dday .num{font-size:clamp(56px,9vw,104px);line-height:.9;color:var(--red)}.dday small{font-size:15px;color:var(--mute)}
+.keyrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:18px}.keyrow div{padding:10px 10px 10px 0;border-right:1px solid var(--line)}.keyrow div:last-child{border:0}.keyrow b{display:block;font-size:13px;color:var(--mute);font-weight:500}.keyrow span{font-weight:700}
+.tt{border-top:6px solid var(--ink)}.tt h2{font-size:15px;font-weight:700;padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.tt ol{list-style:none;margin:0;padding:0}.tt li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);position:relative}
+.tt li .num{font-size:clamp(22px,2.6vw,30px);line-height:1.05}.tt li .num small{display:block;font-size:12px;font-weight:500;color:var(--mute);font-stretch:100%}
+.tt li h3{font-size:17px}.tt li p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.tt li.now{background:var(--redsoft);margin:0 -10px;padding-inline:10px}.tt li.now::before{content:"현재 단계";position:absolute;right:10px;top:12px;font-size:12px;font-weight:700;color:var(--red)}
+.tt li.done .num{color:var(--mute)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.tt li{grid-template-columns:6em minmax(0,1fr);gap:10px}.tt li.now::before{position:static;grid-column:1/-1;order:-1}.keyrow span{font-size:14px}}
+@media(max-width:700px){.sbar{top:0}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,3vw,40px)}
+.blk{border-top:2px solid var(--ink);padding-top:12px}.blk h3{margin-bottom:10px}
+ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin:4px 0}
+.check{list-style:none;padding:0;margin:0}.check li{border-bottom:1px solid var(--line)}.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}.check .meta{display:block;font-size:13px;color:var(--mute)}
+.check .req{color:var(--red);font-weight:700;font-size:12px;margin-left:6px;white-space:nowrap}.check .opt{color:var(--mute);font-size:12px;margin-left:6px;white-space:nowrap}
+.prog{height:8px;background:var(--soft);margin:10px 0}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.crit{counter-reset:c;list-style:none;padding:0;margin:0}.crit li{counter-increment:c;display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}.crit li::before{content:counter(c);font-family:Archivo,sans-serif;font-weight:800;font-stretch:112%;color:var(--red);width:1.4em;flex:none}
+.alert{border-left:6px solid var(--red);background:var(--redsoft);padding:14px 16px;margin:0}.alert h3{font-size:16px;margin-bottom:6px}.alert p{margin:4px 0;font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<div class="band"><div class="wrap hero">
+ <div>
+  <h1>2026년 4차 보건의료 결합데이터 활용 신청</h1>
+  <p class="lead">한국보건의료정보원 공지(2026.12.2. 등록)와 첨부 안내문, 26.12. 데이터 카탈로그를 한 곳에 정리했습니다. 일정과 서류를 확인하고, 기관별 변수를 찾아 담은 뒤 결합 설계를 점검하세요.</p>
+  <div class="dday" aria-live="polite"><span class="num" id="dday">D-</span><small id="ddayTxt">접수 마감까지</small></div>
+  <div class="keyrow">
+   <div><b>접수 시작</b><span class="num" style="font-weight:700">12.14.(월) 09:00</span></div>
+   <div><b>접수 마감</b><span class="num" style="font-weight:700;color:var(--red)">1.13.(수) 17:00</span></div>
+   <div><b>문의</b><span>data@khis.kr</span></div>
+  </div>
+  <p class="note" style="margin-top:12px">마감 이후 접수는 절대 불가합니다. 동의서까지 완료해야 접수가 인정되므로 마감 10분 전까지 마치는 것을 권장합니다.</p>
+ </div>
+ <div class="tt" aria-label="심의 절차 시각표">
+  <h2><span>세부 심의 절차</span><span class="note">데이터 제공까지 최소 6~최대 8개월</span></h2>
+  <ol id="steps"></ol>
+ </div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="wrap cols">
+ <div class="blk">
+  <h3>제출서류 체크리스트</h3>
+  <p class="note" style="margin:0 0 6px">서류는 반드시 <b>26-4차 양식</b>으로 작성해 <b>PDF</b>로 제출합니다. 이전 양식은 심의가 불가할 수 있습니다. 체크 상태는 이 브라우저에만 저장됩니다.</p>
+  <div class="prog" aria-hidden="true"><i id="progBar" style="width:0"></i></div>
+  <ul class="check" id="docs"></ul>
+ </div>
+ <div class="blk">
+  <h3>신청 대상과 방법</h3>
+  <ul class="plain">
+   <li>국내 보건의료분야·의료정보분야 등 연구자</li>
+   <li><b>국립대병원 데이터</b>는 연구책임자가 경북대·칠곡경북대·부산대·양산부산대·전남대·화순전남대병원 소속이거나 협의체 참여기관 소속인 경우에만 신청 가능</li>
+   <li>플랫폼(<a href="https://hcdl.mohw.go.kr">hcdl.mohw.go.kr</a>) 회원가입 → 데이터 이용신청 → 보건의료 빅데이터</li>
+   <li>연구과제 소속 <b>모든 연구자</b>가 회원가입하고, 서류 제출 후 마이페이지에서 개인정보 수집·이용 및 보안각서에 동의해야 접수 완료 (한 명이라도 미제출 시 기각)</li>
+   <li>이번 차수는 제공기간 단축을 위해 통합사전검토를 생략하고 <b>사전 컨설팅</b>으로 진행</li>
+  </ul>
+  <h3 style="margin-top:22px">연구과제 심의·평가 기준</h3>
+  <ol class="crit"><li>연구목적의 공공성</li><li>연구결과의 공개 가능성</li><li>사회적 기여 가능성</li><li>상업적 활용 가능성</li><li>사회적 낙인 및 차별 우려</li></ol>
+ </div>
+ <div class="blk">
+  <h3>이번 차수 확인 사항</h3>
+  <div class="alert"><h3>질병관리청 예방접종 DB — 대상포진 등 연구</h3>
+   <p>대상포진 예방접종은 국가예방접종지원사업(NIP)에 포함되지 않고 의료기관의 접종력 등록도 의무가 아닙니다.</p>
+   <p>질병관리청 자료만으로 접종군과 비접종군(대조군)을 나누면 실제 접종 여부가 정확히 반영되지 않아 분류 오류·선택편향이 생길 수 있고, <b>기각 사유</b>가 될 수 있습니다.</p>
+   <p>접종자만을 대상으로 하는 연구는 목적·대상자 선정 기준·설계를 종합적으로 보고 진행합니다.</p></div>
+  <div class="alert" style="margin-top:14px;border-color:var(--ink);background:var(--bg)"><h3>연구 결과 활용에 관한 확약서</h3>
+   <p>운영기준 개정으로 데이터 활용 전 확약서 제출이 의무화되었습니다(접수 시 플랫폼에서 제출). 미제출 또는 위반 시 연구 결과 활용 제한, 데이터 제공 제한·중단 조치가 있을 수 있습니다.</p></div>
+  <h3 style="margin-top:22px">사전 컨설팅에서 걸러지는 연구</h3>
+  <ul class="plain"><li>국민건강보험공단 + 건강보험심사평가원/통계청 결합 → <b>건보공단 맞춤형DB</b> 신청 권장</li><li>암등록 기반 암환자 대상 연구 → <b>K-CURE</b> 신청 권장</li><li>타 플랫폼에서 가능한 연구는 기각될 수 있음</li></ul>
+ </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+ <h2 style="margin-bottom:6px">제공기관 한눈에 보기</h2>
+ <p class="note" style="margin:0 0 16px">카탈로그 기준 11개 기관 그룹 · 78개 데이터셋 · 17,617개 변수. 기관을 누르면 카탈로그로 이동합니다.</p>
+ <div class="scroll"><table class="otab stack" id="orgTable"><thead><tr><th>제공기관</th><th>제공기간</th><th class="r">데이터셋</th><th class="r">변수</th><th>주요 제공 조건</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+<style>.otab{width:100%;border-collapse:collapse}.otab th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}.otab td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top;font-size:15px}.otab .r{text-align:right}.otab td.r{font-family:Archivo,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}.otab a{font-weight:700}.otab td:nth-child(2){white-space:nowrap}</style>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section id="v-catalog" class="view" hidden>
+<style>
+.cat{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.olist{list-style:none;margin:0;padding:0;border-top:6px solid var(--ink);position:sticky;top:120px;align-self:start}
+.olist button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;min-height:44px;font-size:15px}
+.olist button[aria-pressed=true]{color:var(--red);font-weight:700;box-shadow:inset 4px 0 var(--red);padding-left:12px}.olist .num{font-size:13px;color:var(--mute);font-weight:700}
+@media(max-width:860px){.cat{grid-template-columns:1fr}.olist{position:static;display:flex;overflow-x:auto;border-top:2px solid var(--ink)}.olist li{flex:none}.olist button{border:0;border-right:1px solid var(--line);padding:10px 12px}}
+.ohead{border-top:6px solid var(--ink);padding-top:12px}.ohead h2{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.ohead h2 small{font-size:15px;color:var(--mute);font-weight:500}
+.stats{display:flex;gap:clamp(16px,4vw,48px);flex-wrap:wrap;margin:14px 0}.stats div{min-width:6em}.stats .num{font-size:clamp(28px,3.4vw,40px);line-height:1}.stats b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.conds{margin:0;padding:12px 16px;background:var(--soft);font-size:15px}.conds li{margin:3px 0}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 10px}.tchips button{border:1px solid var(--line);background:var(--bg);padding:6px 10px;cursor:pointer;font-size:14px;min-height:38px}.tchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tchips small{opacity:.7;margin-left:4px}
+.sbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:64px;background:var(--bg);padding:10px 0;z-index:5;border-bottom:2px solid var(--ink)}
+.sbar input[type=search]{flex:1 1 260px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);font-size:16px;background:var(--bg)}
+.sbar label{font-size:14px;display:flex;gap:6px;align-items:center;min-height:44px}
+.vt{width:100%;border-collapse:collapse}.vt th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:8px 8px 8px 0;border-bottom:1px solid var(--ink)}.vt td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+.vt td.c code{font-weight:700;font-size:14px}.vt td.k{font-weight:500}.vt td.d{color:var(--mute);white-space:pre-line}.vt .ty{white-space:nowrap;color:var(--mute);font-size:13px}
+.vt input{width:22px;height:22px;accent-color:var(--red);cursor:pointer}.vt tr.on{background:var(--redsoft)}
+.vt .grp td{background:var(--soft);font-weight:700;font-size:14px;padding:8px}
+.codes{margin-top:6px}.codes summary{cursor:pointer;color:var(--red);font-size:13px;font-weight:700}.codes ul{margin:6px 0 0;padding:8px 10px 8px 24px;background:var(--soft);max-height:220px;overflow:auto;font-size:13px;color:var(--ink)}
+.yr{display:inline-block;margin-top:4px;font-size:12px;color:var(--warn);font-weight:700}
+.more{margin:16px 0;text-align:center}
+.empty{padding:30px 0;color:var(--mute)}
+</style>
+<div class="band"><div class="wrap cat">
+ <ul class="olist" id="olist" aria-label="제공기관"></ul>
+ <div>
+  <div class="ohead" id="ohead"></div>
+  <div class="tchips" id="tchips" role="group" aria-label="데이터셋"></div>
+  <div class="sbar">
+   <input type="search" id="q" placeholder="변수명·한글명·설명 검색 (예: 흡연, BMI, MAIN_SICK)  ·  / 키" aria-label="변수 검색">
+   <label><input type="checkbox" id="allOrg"> 전체 기관에서 검색</label>
+   <button class="btn" id="addAll" type="button">보이는 변수 모두 담기</button>
+  </div>
+  <p class="note" id="cnt" style="margin:8px 0"></p>
+  <div class="scroll"><table class="vt stack" id="vt"><thead><tr><th style="width:36px">담기</th><th>변수</th><th>변수명</th><th>변수값 설명·예시</th><th>형식</th></tr></thead><tbody></tbody></table></div>
+  <div class="more"><button class="btn" id="moreBtn" type="button" hidden>더 보기</button></div>
+  <p class="note" id="loadMsg">카탈로그를 불러오는 중입니다…</p>
+ </div>
+</div></div>
+</section>
+
+<!-- ============ PLANNER ============ -->
+<section id="v-planner" class="view" hidden>
+<style>
+.pl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px)}@media(max-width:860px){.pl{grid-template-columns:1fr}}
+.pick{list-style:none;padding:0;margin:0;border-top:6px solid var(--ink)}.pick li{border-bottom:1px solid var(--line)}.pick label{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:44px;cursor:pointer}.pick input{width:22px;height:22px;accent-color:var(--red)}.pick .sub{padding-left:32px}.pick small{color:var(--mute);margin-left:auto;font-size:13px;white-space:nowrap}
+.meter{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px}.meter .num{font-size:clamp(48px,7vw,80px);line-height:.9}.meter .num.bad{color:var(--red)}
+.bar{display:flex;gap:4px;margin-bottom:16px}.bar i{flex:1;height:12px;background:var(--soft);border:1px solid var(--line)}.bar i.f{background:var(--ink)}.bar i.x{background:var(--red);border-color:var(--red)}
+.msgs{list-style:none;padding:0;margin:0}.msgs li{padding:10px 12px 10px 14px;margin-bottom:8px;border-left:5px solid var(--line);background:var(--soft);font-size:15px}.msgs li b{display:block;font-size:13px}
+.msgs li.err{border-color:var(--red);background:var(--redsoft)}.msgs li.err b{color:var(--red)}.msgs li.wrn{border-color:var(--warn)}.msgs li.wrn b{color:var(--warn)}.msgs li.ok{border-color:var(--ok)}.msgs li.ok b{color:var(--ok)}
+.memo{margin-top:16px}.memo label{display:block;font-weight:700;margin:14px 0 4px}.memo textarea{width:100%;min-height:96px;padding:10px;border:2px solid var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+.memo .hint{font-size:13px;color:var(--mute);margin:0 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);width:max-content;max-width:100%}.seg label{padding:8px 14px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-size:15px}.seg input{accent-color:var(--red)}
+.cartbox{border-top:6px solid var(--ink);margin-top:28px;padding-top:12px}.cartbox table{width:100%;border-collapse:collapse}.cartbox td,.cartbox th{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;font-size:14px;vertical-align:top}.cartbox th{font-size:13px;color:var(--mute);font-weight:500}
+.rm{border:0;background:none;color:var(--red);cursor:pointer;font-weight:700;min-height:32px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}.toast.on{opacity:1}
+</style>
+<div class="band"><div class="wrap">
+ <h2>결합 설계 점검</h2>
+ <p class="note" style="max-width:60em">신청할 기관(질병관리청은 DB 단위)을 고르면 신청 기관 수 제한, 타 플랫폼 권장, 기관별 제공 기준을 바로 점검합니다. 1개 연구과제는 1개 모집단(1개 결합)만 설계할 수 있으며, 결합 모형과 기관별 추출조건은 연구요약서의 필수 기재 사항입니다.</p>
+ <div class="pl" style="margin-top:20px">
+  <div>
+   <ul class="pick" id="pick"></ul>
+   <p class="note">담은 변수가 있는 기관은 자동으로 선택됩니다.</p>
+  </div>
+  <div>
+   <div class="meter"><span class="num" id="uN">0</span><span>/ <b id="uMax">4</b> 신청 단위 <span class="note" id="uTxt"></span></span></div>
+   <div class="bar" id="ubar"></div>
+   <ul class="msgs" id="msgs"></ul>
+   <div class="memo">
+    <h3 style="margin-top:22px">결합 모형</h3>
+    <p class="hint">Full join은 불가합니다. 평균 결합률은 80~90%로, 실제 모집단은 예상보다 줄 수 있습니다.</p>
+    <div class="seg" role="radiogroup" aria-label="결합 모형"><label><input type="radio" name="jm" value="inner"> Inner join</label><label><input type="radio" name="jm" value="left"> 기준 기관 Left join</label><label><input type="radio" name="jm" value=""> 미정</label></div>
+    <div id="memos"></div>
+   </div>
+  </div>
+ </div>
+ <div class="cartbox">
+  <h3>담은 변수 <span class="num" id="cartN2">0</span>개</h3>
+  <p class="note">원본 카탈로그(Excel)의 <b>‘데이터 이용 신청’ 열에 Y</b>를 표시한 변수만 제공됩니다. 아래 목록의 파일·데이터셋·SUB NO를 보고 원본 파일에 Y를 표시해 제출하세요. 국민건강보험공단 검진·암검진 테이블은 ‘(연도별) … 정보’ 시트에서 연도 구간마다 표시합니다. 데이터 추출 후에는 변수를 추가할 수 없습니다.</p>
+  <div class="acts"><button class="btn red" id="cpTsv" type="button">목록 복사 (엑셀 붙여넣기용)</button><button class="btn" id="cpMemo" type="button">추출조건 메모 복사</button><button class="btn" id="dlCsv" type="button">CSV 내려받기</button><button class="btn" id="clr" type="button">모두 비우기</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>기관</th><th>데이터셋</th><th>SUB NO</th><th>변수</th><th>변수명</th><th></th></tr></thead><tbody id="cartBody"></tbody></table></div>
+ </div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+</section>
+
+<!-- ============ RULES ============ -->
+<section id="v-rules" class="view" hidden>
+<style>.rl h3{margin:0 0 8px}.rl .blk{margin-bottom:8px}.rl table{width:100%;border-collapse:collapse;font-size:15px}.rl td,.rl th{border-bottom:1px solid var(--line);padding:8px 8px 8px 0;text-align:left;vertical-align:top}.rl th{font-size:13px;color:var(--mute);font-weight:500}.ex{background:var(--soft);padding:10px 14px;font-size:14px;margin:8px 0}.hl{background:var(--redsoft);font-weight:700}</style>
+<div class="band"><div class="wrap rl">
+ <h2 style="margin-bottom:18px">연구요약서·계획서 작성 유의사항</h2>
+ <div class="cols">
+  <div class="blk"><h3>추출과 재추출</h3><ul class="plain">
+   <li>데이터는 <b>제출한 연구계획서·요약서 기준으로 추출</b>하며, 연구자 사유의 <span class="hl">재추출은 불가</span>합니다.</li>
+   <li>결합방식(모형)과 기관별 추출조건을 명확히 적습니다.</li>
+   <li>변수는 카탈로그(Excel) <b>Y 표시 기준</b>으로 제공되며, 추출 완료 후 변수 추가는 불가합니다.</li>
+   <li>최종 추출은 기관검토에서 조정이 완료된 조건을 기준으로 합니다.</li>
+   <li>접수 마감 이후 데이터 제공연도·카탈로그 수정은 불가합니다.</li></ul></div>
+  <div class="blk"><h3>가명처리</h3><ul class="plain">
+   <li>내부 가명처리 기준에 따라 가명처리·그룹화 후 제공합니다.</li>
+   <li>나이는 기본 <b>5세 단위</b>로 추출합니다. 1세 단위가 필요하면 연구요약서 추출조건에 적고, 연구평가위원회·기관검토 심의로 제공 여부가 정해집니다.</li></ul></div>
+  <div class="blk"><h3>대용량과 랜덤 샘플링</h3><ul class="plain">
+   <li>심평원 예상 대상자가 10년치 기준 <b>150만 명 이상(300GB)</b>이면 150만 명 이내로 랜덤 샘플링될 수 있습니다. 원하지 않으면 추출조건을 수정해야 합니다.</li>
+   <li>예상 대상자 300만 명 이상이면 150만 명 이내 랜덤 샘플링 후 제공될 수 있습니다(기관검토 단계).</li></ul>
+   <div class="ex">수정 예: 심평원 2015.1~2024.12에 주상병 a~z 진단자 → 2015.1~2017.12(기간 축소)에 주상병 a, c, d 진단자(조건 수정)</div></div>
+  <div class="blk"><h3>1과제 1모집단</h3><ul class="plain"><li>한 연구과제는 1개 모집단(1개 결합)만 설계할 수 있습니다. 소주제로 나뉘어 결합이 2개 생기면 각각 별도 과제로 신청하고, 소주제별 IRB를 제출합니다.</li></ul>
+   <div class="ex">① 질병관리청 + 심평원 + 통계청, ② 질병관리청 + 심평원 + 암센터 → 모집단 2개, 별도 과제 2건</div></div>
+  <div class="blk"><h3>데이터 결합</h3><ul class="plain">
+   <li>결합 모형·방식은 필수 기재. <b>Full join 불가</b>.</li><li>평균 결합률 80~90%. 실제 모집단은 예상보다 줄 수 있습니다.</li>
+   <li>대용량이 예상되면 일부 조건이 조정될 수 있습니다.</li><li>국가데이터처 기준 inner join이면 <b>사망자 정보만</b> 제공됩니다.</li><li>대조군을 신청하면 설계를 충분히 고려해 적습니다.</li></ul></div>
+  <div class="blk"><h3>신청 기관 수와 일정</h3><ul class="plain">
+   <li>최대 <b>4개 기관</b>. 질병관리청 데이터를 포함하면 <b>DB 기준 4개</b>까지.</li>
+   <li class="note" style="list-style:none;margin-left:-1.1em">예: 심평원·통계청·건보공단·질병관리청(국건영DB, 예방DB) = 기관 4개지만 DB 5개 → 신청 불가, 기각</li>
+   <li>국립대병원 데이터를 포함하면 최대 <b>5개 기관</b>.</li>
+   <li>데이터 제공까지 최소 6개월~최대 8개월. 기관 사정으로 바뀔 수 있습니다.</li>
+   <li>분석센터 이용 비용이 생길 수 있으며 각 분석센터 운영 기준을 따릅니다.</li></ul></div>
+ </div>
+ <h2 style="margin:40px 0 14px">기각될 수 있는 경우</h2>
+ <div class="cols">
+  <div class="blk"><ul class="plain"><li>신청 서류를 일부만 제출하거나 오제출 — 연구요약서·계획서는 반드시 <b>최신 양식</b>(서류 오른쪽 상단 확인)</li><li>서류 간 책임연구자가 다름</li><li>제공기관의 데이터 제공·제한 기준에 맞지 않음</li><li>개인정보 및 보안각서를 전원 제출하지 않음</li></ul></div>
+  <div class="blk"><ul class="plain"><li>단일 기관으로 연구 목적 달성 가능 (건보공단+심평원/통계청 → 맞춤형DB, 암등록 기반 암환자 → K-CURE)</li><li>연구평가위원회가 제공 부적합으로 판단: 데이터 모수가 적음, 특정 연령 제한·민감성 질환을 포함한 모집단, 결합률이 낮을 것으로 예상</li><li>목적에 맞지 않는 과다한 변수 신청 시 사유 요청 또는 조정</li><li>동일 연구명으로 신청 이력이 있으면 신규 접수 시 기존 과제 활용이 제한될 수 있음</li></ul></div>
+ </div>
+ <h2 style="margin:40px 0 14px">연구성과물 제출 정책 <span class="note" style="font-size:15px;font-weight:500">시행 2025.7.21.</span></h2>
+ <div class="cols">
+  <div class="blk"><ul class="plain"><li><b>제출기한</b>: 분석센터 이용 종료일부터 2년 이내. 보고서는 연구종료일 이내 필수 제출.</li><li><b>제출유형</b>: 논문, 포스터, 학회 발표자료, 보고서 등 — 최소한 보고서 형태로 필수 제출.</li><li>그 밖의 사항은 사업 운영기준 제12조(분석센터 이용)로 관리.</li></ul></div>
+  <div class="blk"><table class="stack"><thead><tr><th>유형</th><th>조치</th></tr></thead><tbody>
+   <tr><td>이용 종료 2년 이후에도 산출물 제출이 지연되거나 준비 중</td><td>진행 경과 정기 확인, 증빙서류 제출 필수(논문 심사 중이면 심사 진행 증빙 등)</td></tr>
+   <tr><td>종료일부터 최대 2년 이내 ① 논문 게재했으나 성과물 미등록 ② 최소 산출물(보고서)도 없음</td><td>이후 신규 과제 접수 시 연구자(책임·공동) <b style="color:var(--red)">최대 2년간 접수 제한</b></td></tr></tbody></table></div>
+ </div>
+ <h2 style="margin:40px 0 14px">분석센터 이용</h2>
+ <div class="cols">
+  <div class="blk"><ul class="plain"><li>폐쇄 분석실 안에서만 분석. 이용기간 최대 2년(최초 6개월 + 연장 6개월, 보관 시 1년). 심평원 분석센터는 최소 1일~최대 3개월 단위 연장.</li><li>이용 시작일은 데이터 사전검토 완료일 다음 날로 배정 (예: 1월 21일 완료 → 1월 22일 시작).</li><li>분석 SW 등 환경은 각 기관 운영기준을 따릅니다.</li></ul></div>
+  <div class="blk"><p style="margin:0;font-size:15px">한국보건의료정보원 안심활용중앙센터, 건강보험심사평가원 분석센터(송파·원주), 국민건강보험공단 분석센터(명동·일산병원), 통계청 SDC 통계데이터센터(대전), 안심활용센터(계명대 동산의료원, 충남대병원, 원주세브란스기독병원, 국립암센터 국가암데이터센터, 부산대병원, 화순전남대병원, 건양대병원, 세브란스병원)</p></div>
+ </div>
+</div></div>
+</section>
+
+<!-- ============ FILES ============ -->
+<section id="v-files" class="view" hidden>
+<style>.fl{list-style:none;padding:0;margin:0;border-top:6px solid var(--ink)}.fl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.fl .tag{justify-self:start;align-self:start}.fl a{font-weight:700}.fl p{margin:2px 0 0;font-size:14px;color:var(--mute)}</style>
+<div class="band"><div class="wrap cols">
+ <div><h2 style="margin-bottom:14px">신청 자료</h2><ul class="fl">
+  <li><span class="tag">공지</span><div><a href="https://hcdl.mohw.go.kr/notice/detail/1012/1">[2026년-4차] 결합 데이터 활용 신청 접수 안내</a><p>보건의료 빅데이터 통합 플랫폼 공지사항 (원문·첨부파일)</p></div></li>
+  <li><span class="tag">ZIP</span><div><a href="sources/application-forms.zip" download="[양식]26-4_제출서류.zip">제출서류 양식 (26-4차)</a><p>연구요약서·연구계획서(필수), 특정상병·약제활용 신청서(선택)와 작성 예시, 특정상병목록(2024), 8차 질병사인코드</p></div></li>
+  <li><span class="tag">ZIP</span><div><a href="sources/data-catalog.zip" download="[참고]데이터_카탈로그_(26.12.).zip">데이터 카탈로그 전체 (26.12.)</a><p>기관별 카탈로그 Excel, 전체기관 통합 카탈로그, 국민건강영양조사 이용지침서·코드셋</p></div></li>
+  <li><span class="tag">PDF</span><div><a href="sources/review-process.pdf">세부 심의 절차 안내</a></div></li>
+  <li><span class="tag">PDF</span><div><a href="sources/document-guidance.pdf">서류 작성 및 성과물 유의사항</a></div></li>
+  <li><span class="tag">PDF</span><div><a href="sources/criteria.pdf">제공 가능 데이터 목록 및 기준(용량)</a></div></li>
+ </ul></div>
+ <div><h2 style="margin-bottom:14px">제공기관 참고 통계</h2><ul class="fl" id="refs"></ul>
+  <p class="note" style="margin-top:14px">문의: 보건의료 빅데이터 플랫폼 사무국 data@khis.kr · (04512) 서울특별시 중구 칠패로 36 8층 한국보건의료정보원</p></div>
+</div></div>
+</section>
+</main>
+
+<footer class="band" style="border-top:2px solid var(--ink);padding-block:20px"><div class="wrap note">출처: 한국보건의료정보원 「보건의료 결합 데이터 활용 2026년 4차 신청 접수 안내」(2026.12.2.) 및 첨부 안내문, 기관별 데이터 카탈로그(26.12.). 변수 수는 카탈로그에 기재된 항목 수이며 실제 제공 여부는 기관검토에서 확정됩니다. 원문과 다르면 원문이 우선합니다.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('hdc26-4:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hdc26-4:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 기관 정보 (제공기관별 데이터 제공 및 제한 기준 26.9.) ---------- */
+const ORGS=[
+ {id:'HIRA',name:'건강보험심사평가원',p:'2016–2025',file:'(26-4)DataCatalog_HIRA.xlsx',cond:['데이터 제공용량 300GB 미만','상병·약품·행위 조건으로 연구대상자를 정의해 명세서 자료 추출 (연구요약서에 상세 추출조건 작성)','상병코드는 3단코드 이하 하위코드 포함 여부를 기재 (예: F00 → F000, F001, F002 …)','민감상병이 필요하면 특정상병 활용신청서 제출','약제는 일반명코드 앞 4자리(성분)만 기본 제공. 함량·투여경로·제형 중 1가지가 더 필요하면 약제활용신청서 제출'],memo:'예) 2014년 A상병(하위코드 포함)으로 진단받은 환자의 2012~2022년 모든 명세서(일반내역·진료내역·상병내역·원외처방전)',ref:['건강보험통계연보','https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020045020000']},
+ {id:'NHIS',name:'국민건강보험공단',p:'2016–2025',file:'(26-4)DataCatalog_NHIS.xlsx',cond:['연구대상자 1,000만 명 이하','데이터 제공용량 300GB 내외','자격·보험료/건강검진/진료내역 조건으로 대상자 추출 후 DB 구축','검진·암검진 변수는 연도 구간마다 제공 여부가 다름(아래 표의 제공 연도 표시 확인)'],memo:'예) 2013년·2017년 모두 검진을 받은 40세 이상이면서 BMI 25 이상인 대상자',ref:['건강검진통계연보','https://www.nhis.or.kr/nhis/together/wbhaec07000m01.do']},
+ {id:'NCC',name:'국립암센터',p:'1999–2023',file:'(26-4)DataCatalog_NCC.xlsx',cond:['초진일 1999~2023년, 조직학적진단은 17개 그룹 단위로 제공','암종은 최대 10개 이내(국가암등록사업 연례보고서 24개 또는 61개 암종분류 기준). 악성암 C00-C96, D45-D47, 상피내암 D00-D09','암등록 자료가 모집단이면 요청기간 5개년 이내(추세연구는 제한 없음)','암등록을 결과(outcome)로 쓰면 타 기관 요청 시작연도부터 가능, 기간 근거 제시','포함·제외조건으로만 쓰면 해당 암종·기간의 암발생 여부(Y/N)만 제공'],memo:'예) 2015~2020년 대장암(C18-C20) 진단자, 나이·ICD-10·T·M code 등. 연구 목적에 맞는 암종(질병코드·한글명)·기간·변수 명시',ref:['국가암등록사업 연례보고서','https://ncc.re.kr/main.ncc?uri=manage0203_2']},
+ {id:'CDM',name:'국립대병원',sub:'부산대·전남대·경북대',p:'2011–2024',file:'(26-4)DataCatalog_CDM.xlsx',cond:['연구대상자 약 100만 명, 국립대병원 3개소 통합 제공','연구책임자가 6개 병원(경북대·칠곡경북대·부산대·양산부산대·전남대·화순전남대) 또는 협의체 참여기관 소속인 경우만 신청 가능','병원별 구분자가 필요하면 상세 사유 작성 후 심의로 결정','포함 시 신청 기관 최대 5개'],memo:'예) 2015~2024년 특정 진단(concept) 환자의 진단·투약·검사 정보'},
+ {id:'NHIMC',name:'국민건강보험공단 일산병원',p:'2012–2025',file:'(26-4)DataCatalog_NHIMC.xlsx',cond:['환자인적사항·수진·진단·검사·수술·방사선종양·신체계측 등 9개 테이블'],memo:'예) 2015~2025년 일산병원 내원 환자 중 특정 진단코드 보유자의 진단검사·병리 결과'},
+ {id:'KOSTAT',name:'국가데이터처',sub:'구 통계청',p:'2012–2024',file:'KOSTAT/(26-4)DataCatalog_KOSTAT.xlsx',cond:['KCD 8차 기준','민감사인(KCD 1·5·19·20장, U12 포함)은 중분류까지, 그 외는 소분류까지 제공','사망자 주소는 시도 단위','inner join 시 사망자 정보만 제공','목적 외 이용·제3자 재제공 금지(통계법 제31조 제4항), 통계적 비밀 보호(제33조)'],memo:'예) 결합 대상자의 2012~2024년 사망 여부·사망원인(left join)',ref:['사망원인통계 결과','https://kostat.go.kr/board.es?mid=a10301060200&bid=218']},
+ {id:'KONOS',name:'국립장기조직혈액관리원',p:'2012–2024',file:'(26-4)DataCatalog_KONOS.xlsx',cond:['기증자정보·이식자정보 2종','연구계획서·요약서에 변수별 상세 신청 사유 명시'],memo:'예) 2012~2024년 신장 이식자. 변수별 신청 사유를 함께 작성',ref:['통계연보','https://www.konos.go.kr/board/boardListPage.do?page=sub4_2_1&boardId=30']},
+ {id:'NMC',name:'국립중앙의료원',p:'2018–2025',file:'(26-4)DataCatalog_NMC.xlsx',cond:['치매관리 12종','제공연도 고정 제공, 연구자의 제공연도 조정 불가'],memo:'예) 치매안심센터 등록 대상자 중 선별검사 결과 보유자',ref:['치매안심센터 활동보고서','https://ansim.nid.or.kr/community/publication_room.aspx?page=1&']},
+ {id:'NRC',name:'국립재활원',p:'2012–2022',file:'(26-4)DataCatalog_NRC.xlsx',cond:['의무기록용 상병정보·상세입력정보 2종'],memo:'예) 2012~2022년 국립재활원 입원 환자 중 특정 KCD 주상병 보유자'},
+ {id:'MMA',name:'병무청',p:'2015–2024',file:'(26-4)DataCatalog_MMA.xlsx',cond:['신체검사기본항목 약 280만 명, 병역판정검사결과 약 270만 명','MMA_BASE: 2024년 검사(2005년생)~2015년 검사(1996년생) 생년별 추출','MMA_BYPJ: 최근 10년 수검자 연도별 추출'],memo:'예) 2015~2024년 병역판정검사 수검자의 BMI·혈압 등 기본 신체검사'},
+ {id:'KDCA',name:'질병관리청',p:'2001–2025',cond:['DB마다 하나의 신청 단위로 계산 (기관 수 제한은 DB 기준)','결핵 DB는 결핵(A15-A19), 2013~2023년 「결핵환자 신고현황 통계 연보」 대상자 마이크로데이터','예방접종 DB로 대상포진 등 비NIP 백신의 접종군·비접종군 비교는 기각될 수 있음'],ref:['국가예방접종 지원사업 관리지침','https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuLv=1&menuCd=162'],
+  dbs:[{id:'KN',name:'국민건강영양조사 기본 DB',p:'2007–2024',file:'(26-4)DataCatalog_KDCA/(26-4)H0004_261202_(HCDL)DataCatalog_KDCA_기본.xlsx'},{id:'AP',name:'국민건강영양조사 대기오염 DB',p:'2007–2022',file:'(26-4)DataCatalog_KDCA/…_대기오염DB.xlsx'},{id:'TB',name:'결핵신고 DB',p:'2013–2025',file:'(26-4)DataCatalog_KDCA/…_결핵신고DB.xlsx'},{id:'KG',name:'KoGES 기반 통합자료',p:'2001–2013',file:'(26-4)DataCatalog_KDCA/…_KoGES.xlsx'},{id:'VC',name:'예방접종 DB',p:'2012–2025',file:'(26-4)DataCatalog_KDCA/…_예방접종DB.xlsx'}]}
+];
+const OM=Object.fromEntries(ORGS.map(o=>[o.id,o]));
+const DBM=Object.fromEntries(OM.KDCA.dbs.map(d=>[d.id,d]));
+const oname=(o,db)=>db?'질병관리청 · '+DBM[db].name:OM[o].name;
+
+/* ---------- 일정 ---------- */
+const STEPS=[
+ {d:'12.14–1.13',m:'접수',t:'연구자 신청 · 사전컨설팅',x:'서류 미비, 타 플랫폼 이용 가능 연구 여부 검토',end:'2027-01-13T17:00:00+09:00',start:'2026-12-14T09:00:00+09:00'},
+ {d:'~ 27.2.',m:'선정심의',t:'연구평가위원회',x:'사회적 기여도·결합 범위 평가. 결과 이의신청 가능',end:'2027-02-28T23:59:59+09:00'},
+ {d:'~ 27.3.',m:'검토',t:'기관검토 · NECA IRB',x:'추출조건 협의(제공기관 ↔ 사무국 ↔ 연구자), 한국보건의료연구원 IRB 총괄 심의',end:'2027-03-31T23:59:59+09:00'},
+ {d:'~ 27.4.',m:'결합',t:'데이터 결합 · 가명처리',x:'연구요약서·계획서 기준 추출, 결합, 가명처리',end:'2027-04-30T23:59:59+09:00'},
+ {d:'~ 27.5.',m:'반출심의',t:'반출적정성 심의',x:'가명처리 적정성 등 외부위원 심의. 통보 결과는 바뀌지 않음',end:'2027-05-31T23:59:59+09:00'},
+ {d:'~ 27.6.',m:'활용',t:'폐쇄환경 활용 · 분석센터',x:'최초 6개월 + 연장 6개월 (+ 보관 1년)',end:'2027-06-30T23:59:59+09:00'}];
+const now=new Date();let cur=STEPS.findIndex(s=>now<=new Date(s.end));
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i===cur?'now':i<cur||cur<0?'done':''}"><span class="num">${esc(s.d)}<small>${esc(s.m)}</small></span><div><h3>${esc(s.t)}</h3><p>${esc(s.x)}</p></div></li>`).join('');
+{const st=new Date(STEPS[0].start),en=new Date(STEPS[0].end),day=86400000;const mid=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+ if(now<st){$('#dday').textContent='D-'+Math.round((mid(st)-mid(now))/day);$('#ddayTxt').textContent='접수 시작(12.14. 09시)까지 · 마감 D-'+Math.round((mid(en)-mid(now))/day)}
+ else if(now<=en){const n=Math.round((mid(en)-mid(now))/day);$('#dday').textContent=n?'D-'+n:'D-DAY';$('#ddayTxt').textContent='접수 중 · 마감 1.13.(수) 17시'}
+ else{$('#dday').textContent='마감';$('#ddayTxt').textContent='26-4차 접수가 끝났습니다'}}
+
+/* ---------- 서류 체크리스트 ---------- */
+const DOCS=[['sum','연구요약서(별지)','26-4차 양식 · PDF 제출',1],['plan','연구계획서(별지)','26-4차 양식 · PDF 제출',1],['cat','데이터 카탈로그','기관별 Excel에서 신청 변수에 Y 표시',1],['irb','IRB 승인서','접수 시 필수 제출 (26-3차부터 의무)',1],['sec','개인정보 및 보안각서','플랫폼 마이페이지에서 연구자 전원 동의',1],['pledge','연구결과 활용 확약서','플랫폼 마이페이지에서 동의',1],['dis','특정상병 활용신청서','비식별처리되는 민감상병이 연구에 필요할 때 · PDF',0],['drug','약제활용신청서','성분 4자리 외 함량·투여경로·제형 중 1가지가 필요할 때 · PDF',0]];
+let dchk=store.get('docs',{});
+const rDocs=()=>{$('#docs').innerHTML=DOCS.map(([k,t,m,r])=>`<li><label><input type="checkbox" data-k="${k}" ${dchk[k]?'checked':''}><span>${esc(t)}<span class="${r?'req':'opt'}">${r?'필수':'선택'}</span><span class="meta">${esc(m)}</span></span></label></li>`).join('');const req=DOCS.filter(d=>d[3]),n=req.filter(d=>dchk[d[0]]).length;$('#progBar').style.width=(n/req.length*100)+'%'};
+rDocs();$('#docs').addEventListener('change',e=>{dchk[e.target.dataset.k]=e.target.checked;store.set('docs',dchk);rDocs()});
+
+/* ---------- 자료실 참고 링크 ---------- */
+$('#refs').innerHTML=ORGS.filter(o=>o.ref).map(o=>`<li><span class="tag">통계</span><div><a href="${esc(o.ref[1])}">${esc(o.name)} ${esc(o.ref[0])}</a></div></li>`).join('');
+
+/* ---------- 데이터 로드 ---------- */
+let V=[],CODES={},TBL=[],byOrg={};
+const cart=new Set(store.get('cart',[]));
+const keyOf=v=>v.o+'|'+v.t+'|'+v.c;
+const saveCart=()=>{store.set('cart',[...cart]);$('#cartN').textContent=cart.size;$('#cartN2').textContent=cart.size};
+saveCart();
+
+function buildOrgTable(){
+ const rows=[];
+ for(const o of ORGS){
+  const tb=TBL.filter(t=>t.o===o.id),vn=tb.reduce((a,t)=>a+t.n,0);
+  rows.push(`<tr><td><a href="#catalog" data-org="${o.id}">${esc(o.name)}</a>${o.sub?` <span class="note">${esc(o.sub)}</span>`:''}</td><td class="num" style="font-weight:600">${esc(o.p)}</td><td class="r">${tb.length||''}</td><td class="r">${vn?vn.toLocaleString():''}</td><td>${esc(o.cond[0])}</td></tr>`);
+ }
+ $('#orgTable tbody').innerHTML=rows.join('');
+}
+$('#orgTable').addEventListener('click',e=>{const a=e.target.closest('a[data-org]');if(a){st.org=a.dataset.org;st.tbl='';st.q='';$('#q').value=''}});
+
+/* ---------- 카탈로그 화면 ---------- */
+const st={org:'HIRA',tbl:'',q:'',all:false,lim:200};
+function rOrgList(){
+ $('#olist').innerHTML=ORGS.map(o=>{const n=TBL.filter(t=>t.o===o.id).reduce((a,t)=>a+t.n,0);return `<li><button type="button" data-o="${o.id}" aria-pressed="${st.org===o.id}"><span>${esc(o.name)}</span><span class="num">${n.toLocaleString()}</span></button></li>`}).join('');
+}
+function rHead(){
+ const o=OM[st.org],tb=TBL.filter(t=>t.o===o.id),vn=tb.reduce((a,t)=>a+t.n,0);
+ const dbs=o.dbs?`<ul class="conds" style="margin-top:10px;list-style:none;padding-left:16px">${o.dbs.map(d=>{const t=tb.filter(x=>x.db===d.id);return `<li><b>${esc(d.name)}</b> · ${esc(d.p)} · 데이터셋 ${t.length} · 변수 ${t.reduce((a,x)=>a+x.n,0).toLocaleString()}</li>`}).join('')}</ul>`:'';
+ $('#ohead').innerHTML=`<h2>${esc(o.name)} <small>${esc(o.sub||'')}</small></h2>
+  <div class="stats"><div><b>제공기간</b><span class="num">${esc(o.p)}</span></div><div><b>데이터셋</b><span class="num">${tb.length}</span></div><div><b>변수</b><span class="num">${vn.toLocaleString()}</span></div></div>
+  <ul class="conds">${o.cond.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${dbs}`;
+ $('#tchips').innerHTML=`<button type="button" data-t="" aria-pressed="${!st.tbl}">전체<small>${tb.length}</small></button>`+tb.map(t=>`<button type="button" data-t="${esc(t.t)}" aria-pressed="${st.tbl===t.t}">${esc(t.tk)} · ${esc(t.t)}<small>${t.n}</small></button>`).join('');
+}
+function filtered(){
+ const q=st.q.trim().toLowerCase();
+ let src=st.all&&q?V:(byOrg[st.org]||[]);
+ if(st.tbl&&!(st.all&&q))src=src.filter(v=>v.t===st.tbl);
+ if(q){const ws=q.split(/\s+/);src=src.filter(v=>{const h=v._h||(v._h=(v.c+' '+(v.k||'')+' '+(v.d||'')+' '+v.tk).toLowerCase());return ws.every(w=>h.includes(w))})}
+ return src;
+}
+function rVars(){
+ const list=filtered(),show=list.slice(0,st.lim);let last='',out=[];
+ for(const v of show){
+  const g=v.o+'|'+v.t;
+  if(g!==last){last=g;out.push(`<tr class="grp"><td colspan="5">${st.all&&st.q?esc(oname(v.o,v.db))+' · ':''}${esc(v.tk)} <code>${esc(v.t)}</code></td></tr>`)}
+  const k=keyOf(v),on=cart.has(k),cs=(CODES[v.o]||{})[v.c];
+  out.push(`<tr class="${on?'on':''}"><td><input type="checkbox" aria-label="${esc(v.c)} 담기" data-k="${esc(k)}" ${on?'checked':''}></td><td class="c"><code>${esc(v.c)}</code>${v.n?`<div class="note">SUB ${esc(v.n)}</div>`:''}</td><td class="k">${esc(v.k||'')}${v.yr?`<br><span class="yr">${esc(v.yr)}</span>`:''}</td><td class="d">${esc(v.d||'')}${cs?`<details class="codes"><summary>코드값 ${cs.length}개</summary><ul>${cs.slice(0,400).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</td><td class="ty">${esc(v.ty||'')}${v.l?' · '+esc(v.l):''}</td></tr>`);
+ }
+ $('#vt tbody').innerHTML=out.join('')||`<tr><td colspan="5" class="empty">검색 결과가 없습니다. 다른 단어로 찾거나 ‘전체 기관에서 검색’을 켜 보세요.</td></tr>`;
+ $('#cnt').textContent=`${st.all&&st.q?'전체 기관':oname(st.org)}에서 ${list.length.toLocaleString()}개 변수${list.length>show.length?` 중 ${show.length.toLocaleString()}개 표시`:''}`;
+ $('#moreBtn').hidden=list.length<=show.length;
+}
+const rCat=()=>{rOrgList();rHead();rVars()};
+$('#olist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.org=b.dataset.o;st.tbl='';st.lim=200;st.all=false;$('#allOrg').checked=false;rCat()});
+$('#tchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tbl=b.dataset.t;st.lim=200;rHead();rVars()});
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;st.lim=200;rVars()},180)});
+$('#allOrg').addEventListener('change',e=>{st.all=e.target.checked;st.lim=200;rVars()});
+$('#moreBtn').addEventListener('click',()=>{st.lim+=400;rVars()});
+$('#vt').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?cart.add(k):cart.delete(k);e.target.closest('tr').classList.toggle('on',e.target.checked);saveCart()});
+$('#addAll').addEventListener('click',()=>{const l=filtered().slice(0,st.lim);l.forEach(v=>cart.add(keyOf(v)));saveCart();rVars();toast(l.length+'개 변수를 담았습니다')});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();location.hash='catalog';setTimeout(()=>$('#q').focus(),0)}});
+
+/* ---------- 결합 설계 점검 ---------- */
+let pick=new Set(store.get('pick',[])),memo=store.get('memo',{});
+const UNITS=[...ORGS.filter(o=>!o.dbs).map(o=>({u:o.id,name:o.name,p:o.p})),...OM.KDCA.dbs.map(d=>({u:'KDCA:'+d.id,name:d.name,p:d.p,sub:1}))];
+function cartUnits(){const s=new Set();for(const k of cart){const [o,t]=k.split('|');if(o==='KDCA'){const v=V.find(x=>x.o==='KDCA'&&x.t===t);if(v)s.add('KDCA:'+v.db)}else s.add(o)}return s}
+function rPick(){
+ cartUnits().forEach(u=>pick.add(u));store.set('pick',[...pick]);
+ const non=UNITS.filter(u=>!u.sub),kd=UNITS.filter(u=>u.sub);
+ const li=u=>`<li${u.sub?' class="sub"':''}><label><input type="checkbox" value="${u.u}" ${pick.has(u.u)?'checked':''}><span>${esc(u.name)}</span><small class="num" style="font-weight:600">${esc(u.p)}</small></label></li>`;
+ $('#pick').innerHTML=non.map(li).join('')+`<li><label style="cursor:default"><b>질병관리청</b><small>DB별 1단위</small></label></li>`+kd.map(li).join('');
+ check();
+}
+function check(){
+ const P=[...pick],orgs=new Set(P.map(u=>u.split(':')[0])),n=P.length,hasCDM=pick.has('CDM'),max=hasCDM?5:4,m=[];
+ $('#uN').textContent=n;$('#uN').classList.toggle('bad',n>max);$('#uMax').textContent=max;
+ $('#uTxt').textContent=`(기관 ${orgs.size}곳${P.some(u=>u.startsWith('KDCA'))?' · 질병관리청은 DB 기준':''})`;
+ $('#ubar').innerHTML=Array.from({length:Math.max(max,n)},(_,i)=>`<i class="${i<n?(i>=max?'x':'f'):''}"></i>`).join('');
+ if(!n)m.push(['','시작','왼쪽에서 신청할 기관을 고르세요. 카탈로그에서 담은 변수의 기관은 자동으로 선택됩니다.']);
+ if(n>max)m.push(['err','신청 불가',`신청 단위가 ${n}개로 최대 ${max}개를 넘습니다. ${hasCDM?'국립대병원 포함 시 최대 5개':'최대 4개(질병관리청은 DB 기준), 국립대병원 포함 시 5개'}까지 가능하며 초과하면 기각됩니다.`]);
+ if(orgs.size===1&&n)m.push(['wrn','단일 기관','결합 없이 단일 기관으로 연구 목적을 달성할 수 있으면 기각될 수 있습니다.']);
+ if(orgs.has('NHIS')&&(orgs.has('HIRA')||orgs.has('KOSTAT'))&&[...orgs].every(o=>['NHIS','HIRA','KOSTAT'].includes(o)))m.push(['err','타 플랫폼 권장','국민건강보험공단 + 건강보험심사평가원/통계청 결합은 건보공단 맞춤형DB 신청이 권장되며 사전컨설팅에서 기각될 수 있습니다.']);
+ if(orgs.has('NCC'))m.push(['wrn','국립암센터',`암등록 기반 암환자 대상 연구는 K-CURE 신청이 권장됩니다. 암종 10개 이내, 모집단이면 요청기간 5개년 이내, 포함·제외조건 용도면 발생 여부만 제공됩니다.`]);
+ if(hasCDM)m.push(['wrn','국립대병원 자격','연구책임자가 경북대·칠곡경북대·부산대·양산부산대·전남대·화순전남대병원 또는 협의체 참여기관 소속이어야 합니다.']);
+ if(orgs.has('KOSTAT'))m.push(['','국가데이터처','inner join이면 사망자 정보만 제공됩니다. 전체 대상자의 사망 여부가 필요하면 left join으로 설계하세요.']);
+ if(pick.has('KDCA:VC'))m.push(['wrn','예방접종 DB','대상포진 등 NIP 외 백신의 접종군·비접종군 비교는 분류 오류·선택편향으로 기각될 수 있습니다.']);
+ if(orgs.has('HIRA'))m.push(['','건강보험심사평가원','10년치 150만 명 이상(300GB)이면 랜덤 샘플링될 수 있습니다. 민감상병은 특정상병 활용신청서, 성분 4자리 외 약제정보는 약제활용신청서를 함께 내세요.']);
+ if(orgs.has('NHIS'))m.push(['','국민건강보험공단','연구대상자 1,000만 명 이하, 300GB 내외. 검진 변수는 연도 구간별 제공 여부를 확인하세요.']);
+ if(orgs.has('NMC'))m.push(['','국립중앙의료원','제공연도(2018~2025)는 고정이며 조정할 수 없습니다.']);
+ if(orgs.has('KONOS'))m.push(['','국립장기조직혈액관리원','변수별 상세 신청 사유를 연구계획서·요약서에 적어야 합니다.']);
+ if(n>=2&&n<=max&&!m.some(x=>x[0]==='err'))m.push(['ok','기관 수 충족',`신청 단위 ${n}개로 제한(${max}개) 안에 있습니다. 결합 모형과 기관별 추출조건을 아래에 정리하세요.`]);
+ $('#msgs').innerHTML=m.map(([c,h,t])=>`<li class="${c}"><b>${esc(h)}</b>${esc(t)}</li>`).join('');
+ $('#memos').innerHTML=P.map(u=>{const [o,db]=u.split(':'),org=OM[o],nm=db?'질병관리청 · '+DBM[db].name:org.name;return `<label for="m-${u.replace(':','-')}">${esc(nm)} 추출조건</label><p class="hint">${esc(org.memo||'예) 대상 기간, 연구대상자 정의, 필요한 데이터셋')}</p><textarea id="m-${u.replace(':','-')}" data-u="${u}">${esc(memo[u]||'')}</textarea>`}).join('');
+ const jm=store.get('jm','');document.querySelectorAll('input[name=jm]').forEach(r=>r.checked=r.value===jm);
+}
+$('#pick').addEventListener('change',e=>{const v=e.target.value;e.target.checked?pick.add(v):pick.delete(v);store.set('pick',[...pick]);check()});
+$('#memos').addEventListener('input',e=>{const u=e.target.dataset.u;if(u){memo[u]=e.target.value;store.set('memo',memo)}});
+document.querySelector('.seg').addEventListener('change',e=>store.set('jm',e.target.value));
+function cartRows(){
+ const idx=new Map(V.map(v=>[keyOf(v),v]));
+ return [...cart].map(k=>idx.get(k)).filter(Boolean).sort((a,b)=>V.indexOf(a)-V.indexOf(b));
+}
+function rCart(){
+ const r=cartRows();
+ $('#cartBody').innerHTML=r.map(v=>`<tr><td>${esc(oname(v.o,v.db))}</td><td>${esc(v.tk)} <code>${esc(v.t)}</code></td><td class="num" style="font-weight:600">${esc(v.n||'')}</td><td><code>${esc(v.c)}</code></td><td>${esc(v.k||'')}</td><td><button class="rm" type="button" data-k="${esc(keyOf(v))}" aria-label="빼기">빼기</button></td></tr>`).join('')||`<tr><td colspan="6" class="empty">아직 담은 변수가 없습니다. 기관별 카탈로그에서 체크해 담으세요.</td></tr>`;
+}
+$('#cartBody').addEventListener('click',e=>{const b=e.target.closest('.rm');if(b){cart.delete(b.dataset.k);saveCart();rCart();rPick()}});
+const fileOf=v=>v.db?DBM[v.db].file:OM[v.o].file;
+const tsv=()=>[['제공기관','원본 카탈로그 파일','데이터셋명','데이터셋 한글명','SUB NO','변수(컬럼명)','변수명','비고'],...cartRows().map(v=>[oname(v.o,v.db),fileOf(v),v.t,v.tk,v.n||'',v.c,v.k||'',v.yr||''])];
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('복사가 막혀 있습니다. 브라우저 권한을 확인하세요')}}
+$('#cpTsv').addEventListener('click',()=>copy(tsv().map(r=>r.map(c=>String(c).replace(/\t|\n/g,' ')).join('\t')).join('\n'),cart.size+'개 변수를 복사했습니다'));
+$('#cpMemo').addEventListener('click',()=>{const jm={inner:'Inner join',left:'기준 기관 Left join'}[store.get('jm','')]||'미정';copy(`[결합 모형] ${jm}\n[신청 기관] ${[...pick].map(u=>{const[o,d]=u.split(':');return d?'질병관리청('+DBM[d].name+')':OM[o].name}).join(', ')}\n\n`+[...pick].map(u=>{const[o,d]=u.split(':');return `■ ${d?'질병관리청 '+DBM[d].name:OM[o].name}\n${memo[u]||'(작성 필요)'}`}).join('\n\n'),'추출조건 메모를 복사했습니다')});
+$('#dlCsv').addEventListener('click',()=>{const csv='﻿'+tsv().map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='26-4_신청변수목록.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV를 내려받습니다. 막히면 ‘목록 복사’를 쓰세요')}catch(e){toast('내려받기가 막혀 있습니다. ‘목록 복사’를 쓰세요')}});
+$('#clr').addEventListener('click',()=>{if(!cart.size)return;const b=$('#clr');if(b.dataset.c){cart.clear();saveCart();rCart();delete b.dataset.c;b.textContent='모두 비우기';toast('비웠습니다')}else{b.dataset.c=1;b.textContent='한 번 더 누르면 비웁니다';setTimeout(()=>{delete b.dataset.c;b.textContent='모두 비우기'},3000)}});
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- 라우팅 ---------- */
+const VIEWS=['guide','catalog','planner','rules','files'];
+function route(){
+ const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'guide';
+ VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(V.length){if(v==='catalog')rCat();if(v==='planner'){rPick();rCart()}}
+ if(h&&VIEWS.includes(h))window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('codes.json').then(r=>r.json()).catch(()=>({}))]).then(([v,c])=>{
+ V=v;CODES=c;const tm=new Map();
+ for(const x of V){(byOrg[x.o]||(byOrg[x.o]=[])).push(x);const k=x.o+'|'+x.t;if(!tm.has(k))tm.set(k,{o:x.o,db:x.db,t:x.t,tk:x.tk,n:0});tm.get(k).n++}
+ TBL=[...tm.values()];$('#loadMsg').hidden=true;buildOrgTable();route();
+}).catch(()=>{$('#loadMsg').textContent='카탈로그 파일(catalog.json)을 불러오지 못했습니다. 페이지를 새로고침하세요.'});
+}
+</script>
+</body>
+</html>
