@@ -105,7 +105,8 @@ def register():
 
 def wanted(group, name):
     n = name.replace(" ", "")
-    if not n.lower().endswith((".xlsx", ".xls", ".xlsm", ".zip")):
+    # Attachment names on the notice page often carry no extension; the bytes are checked when read.
+    if re.search(r"\.(pdf|hwp|hwpx|docx?)$", n.lower()):
         return False
     if group == "fee":
         return "전체판" in n
