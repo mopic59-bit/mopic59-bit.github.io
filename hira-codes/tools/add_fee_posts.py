@@ -62,6 +62,9 @@ def add(notice, work):
             event = [day, label, name, price, detail, index[source]]
             if event not in rec["events"]:
                 rec["events"].append(event)
+    from collections import Counter
+    print(notice["id"], "시트별 코드 행:", json.dumps([f.get("sheets") for f in report["files"]], ensure_ascii=False)[:3000], flush=True)
+    print(notice["id"], "구분별 이력:", dict(Counter(e[1] for r in records.values() for e in r["events"])), flush=True)
     if report["errors"]:
         print(notice["id"], "확인 필요:", json.dumps(report["errors"], ensure_ascii=False)[:2000], flush=True)
     if not records:

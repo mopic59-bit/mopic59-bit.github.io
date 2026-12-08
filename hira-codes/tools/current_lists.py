@@ -120,6 +120,8 @@ def fetch(group, work, asof):
     notices.sort(key=lambda n: (n["effective"], n["posted"], int(n["id"])), reverse=True)
     for notice in notices[:40]:
         items, _ = extract(get(official_url(notice["url"])))
+        names = [display_filename(name) for name, _, _ in items]
+        print(f"{group}: 게시물 {notice['id']} ({notice['effective']}) 첨부 {names}", flush=True)
         chosen = [(display_filename(name), url) for name, _, url in items if wanted(group, display_filename(name))]
         if group == "material" and not any("비급여" in n for n, _ in chosen):
             continue
