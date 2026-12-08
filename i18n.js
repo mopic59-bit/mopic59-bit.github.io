@@ -14,8 +14,8 @@
     "en": "Research Tools"
   },
   "nav.archive": {
-    "ko": "개인 기록",
-    "en": "Personal Archive"
+    "ko": "내 연구 실적",
+    "en": "My Publications"
   },
   "footer.copyright": {
     "ko": "© 2026 이재민 · 개인 연구 홈페이지",
@@ -26,8 +26,8 @@
     "en": "All years"
   },
   "nav.papers": {
-    "ko": "논문",
-    "en": "Publications"
+    "ko": "최신 문헌",
+    "en": "Latest Literature"
   },
   "nav.news": {
     "ko": "뉴스",
@@ -94,12 +94,12 @@
     "en": "GitHub Source ↗"
   },
   "papers.heading": {
-    "ko": "소아혈액종양 주요 논문",
-    "en": "Selected Papers in Pediatric Hematology &amp; Oncology"
+    "ko": "최신 문헌",
+    "en": "Latest Literature in Pediatric Hematology &amp; Oncology"
   },
   "papers.intro": {
-    "ko": "직접 선정한 논문의 핵심 내용과 주제를 정리합니다.<br><a href=\"personal.html#publications\">이재민 교수의 논문 목록 ↗</a>",
-    "en": "Key findings and topics from personally selected papers.<br><a href=\"personal.html#publications\">Jae Min Lee's Publications ↗</a>"
+    "ko": "PubMed에 새로 등재된 소아 혈액·종양·혈전·이식 논문을 매일 골라 핵심 내용과 주제를 정리합니다.<br><a href=\"personal.html#publications\">이재민 교수의 논문 목록 ↗</a>",
+    "en": "New pediatric hematology, oncology, thrombosis and transplant papers from PubMed, selected daily with key findings and topics.<br><a href=\"personal.html#publications\">Jae Min Lee's Publications ↗</a>"
   },
   "tags.all": {
     "ko": "전체",
@@ -274,6 +274,18 @@
   "sidebar.newsFilters": { "ko": "매체·연도 필터", "en": "Source & year filters" },
   "sidebar.personalNews": { "ko": "개인 뉴스", "en": "Personal news" },
   "sidebar.skip": { "ko": "본문으로 바로가기", "en": "Skip to content" },
+  "home.title": { "ko": "소아혈액종양 진료와 연구", "en": "Pediatric Hematology &amp; Oncology Care and Research" },
+  "home.aboutBtn": { "ko": "소개 보기", "en": "About" },
+  "home.today": { "ko": "오늘의 업데이트", "en": "Today's update" },
+  "home.todayPapers": { "ko": "새 문헌", "en": "new papers" },
+  "home.todayNews": { "ko": "새 뉴스", "en": "news" },
+  "home.loading": { "ko": "불러오는 중…", "en": "Loading…" },
+  "home.todayMore": { "ko": "전체 보기 →", "en": "See all →" },
+  "home.recentNews": { "ko": "최근 뉴스", "en": "Recent news" },
+  "home.more": { "ko": "더 보기 →", "en": "More →" },
+  "sidebar.private": { "ko": "내 작업 공간 · 로그인", "en": "My workspace · sign-in" },
+  "sidebar.workspace": { "ko": "연구 워크스페이스", "en": "Research workspace" },
+  "sidebar.workspaceNote": { "ko": "진행 현황 · 연구비 · 아이디어 · 학회 일정", "en": "Progress · grants · ideas · conferences" },
   "nav.clinical": { "ko": "진료 도구", "en": "Clinical Tools" },
   "news.searchLabel": { "ko": "뉴스 검색", "en": "Search news" },
   "news.searchPlaceholder": { "ko": "뉴스 제목·요약·매체 검색", "en": "Search titles, summaries or sources" },

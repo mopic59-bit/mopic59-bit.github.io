@@ -104,7 +104,7 @@
     var recentMount = document.getElementById('paper-recent-controls');
     if (recentMount) recentMount.appendChild(recentNav);
     else tagList.parentNode.insertBefore(recentNav, tagList);
-    var state = { tag: '', q: '', year: '', added: '', sort: 'publication' };
+    var state = { tag: '', q: '', year: '', added: '', sort: 'added' };
     var sortPanel = element('div', 'paper-sort');
     var sortControls = element('div', 'paper-sort-controls');
     sortControls.setAttribute('role', 'group');
@@ -174,7 +174,7 @@
       var params = new URL(window.location.href).searchParams;
       var tag = params.get('tag') || '';
       var year = params.get('year') || '';
-      state = { tag: tags.indexOf(tag) >= 0 ? tag : '', q: params.get('q') || '', year: years.indexOf(year) >= 0 ? year : '', added: papers.some(function (paper) { return paper.addedOn && paper.addedOn === params.get('added'); }) ? params.get('added') : '', sort: params.get('sort') === 'added' ? 'added' : 'publication' };
+      state = { tag: tags.indexOf(tag) >= 0 ? tag : '', q: params.get('q') || '', year: years.indexOf(year) >= 0 ? year : '', added: papers.some(function (paper) { return paper.addedOn && paper.addedOn === params.get('added'); }) ? params.get('added') : '', sort: params.get('sort') === 'publication' ? 'publication' : 'added' };
       searchInput.value = state.q;
       yearSelect.value = state.year;
     }
@@ -186,7 +186,7 @@
         if (state[key]) url.searchParams.set(key, state[key]);
         else url.searchParams.delete(key);
       });
-      if (state.sort === 'added') url.searchParams.set('sort', 'added');
+      if (state.sort === 'publication') url.searchParams.set('sort', 'publication');
       else url.searchParams.delete('sort');
       url.hash = 'publications';
       try { window.history.replaceState(window.history.state, '', url.href); } catch (error) { /* File previews may restrict history updates. */ }
@@ -218,11 +218,11 @@
         var recentCount = papers.filter(function (paper) { return paper.addedOn === latestAdded; }).length;
         var recentUnit = mixedRecords ? (language() === 'en' ? ' records' : '건') : (language() === 'en' ? ' papers' : '편');
         var recentLink = element('a', 'topic-tag', language() === 'en' ? 'Recently added: ' + recentCount + recentUnit + ' (' + latestAdded + ')' : '최근 추가 ' + recentCount + recentUnit + ' 보기 (' + latestAdded + ')');
-        recentLink.href = '?added=' + latestAdded + '&v=recent-' + latestAdded + '-' + recentCount + (state.sort === 'added' ? '&sort=added' : '') + '#topic-papers';
+        recentLink.href = '?added=' + latestAdded + '&v=recent-' + latestAdded + '-' + recentCount + (state.sort === 'publication' ? '&sort=publication' : '') + '#topic-papers';
         recentNav.appendChild(recentLink);
         recentNav.appendChild(document.createTextNode(' · '));
         var allLink = element('a', '', language() === 'en' ? (mixedRecords ? 'View all records' : 'View all papers') : (mixedRecords ? '전체 자료 보기' : '전체 논문 보기'));
-        allLink.href = '?view=all&v=recent-' + latestAdded + '-' + recentCount + (state.sort === 'added' ? '&sort=added' : '') + '#topic-papers';
+        allLink.href = '?view=all&v=recent-' + latestAdded + '-' + recentCount + (state.sort === 'publication' ? '&sort=publication' : '') + '#topic-papers';
         recentNav.appendChild(allLink);
       }
       var query = state.q.trim().toLocaleLowerCase();
