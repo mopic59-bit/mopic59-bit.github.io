@@ -428,11 +428,52 @@ async function showCoverageMetrics(groups) {
   if (groups.some(group => group.key === "fee")) root.append(shared);
 }
 
+let glanceData=null;
+function tryExample(word,kind){$("q").value=word;const r=document.querySelector('[name=kind][value="'+kind+'"]');if(r)r.checked=true;fieldChoices();run();$("resultTitle").scrollIntoView({behavior:"smooth",block:"start"});}
+function idle(){
+  const box=node("div","","idle");
+  if(glanceData){
+    const cards=node("div","","glance");
+    for(const g of glanceData){
+      const c=button("",()=>{const r=document.querySelector('[name=kind][value="'+g.kind+'"]');if(r){r.checked=true;fieldChoices();}$("q").focus();},"gcard");
+      c.append(node("span",g.label,"glabel"),node("b",fmt(g.main)),node("small",g.mainNote),...g.sub.split(" · ").filter(Boolean).map(t=>node("small",t)));
+      cards.append(c);
+    }
+    box.append(node("h3","분류별 현황"),cards);
+  }
+  const feats=node("div","","feats");
+  for(const [title,text,word,kind] of [
+    ["정확 일치와 연관 결과를 나눠 보여 줍니다","입력한 코드·명칭과 똑같은 항목을 맨 위에, 이름이 비슷하거나 같은 분류인 항목은 아래에 따로 묶습니다.","12200","행위"],
+    ["코드마다 현재 상태와 변경 이력을 한 번에","현재 수록·현행 목록에 없음·삭제·시행 예정을 배지로 표시하고, 누르면 최근 금액과 변경 이력이 열립니다.","645302132","약제"],
+    ["기준일 검색과 엑셀 받기","‘기준일’에 날짜를 넣으면 그날 급여 목록에 있던 코드만 남습니다. 결과는 엑셀·CSV로 받을 수 있습니다.","카테터","치료재료"]]){
+    const f=node("div","","feat");f.append(node("h4",title),node("p",text),button("예시 보기: "+word,()=>tryExample(word,kind),"textbtn"));feats.append(f);
+  }
+  box.append(node("h3","검색하면 이렇게 보입니다"),feats);
+  $("items").replaceChildren(box);$("pager").replaceChildren();
+}
+async function loadGlance(meta){
+  const metrics=await json("coverage-metrics.json").catch(()=>null),g=metrics?.groups||{};
+  const latest=k=>g[k]?.latest?.posted?"최근 게시 "+g[k].latest.posted:"";
+  const cur=k=>meta[k]?.current;
+  glanceData=[
+    {kind:"약제",label:"약제",main:cur("drug")?.count||meta.drug.codes,mainNote:cur("drug")?"현재 급여목록 ("+cur("drug").effective+" 기준)":"수록 코드",sub:"이력 코드 "+fmt(meta.drug.codes)+" · "+latest("drug")},
+    {kind:"행위",label:"행위 · 검사",main:cur("fee")?.count||meta.fee.codes,mainNote:cur("fee")?"현행 전체판 ("+cur("fee").effective+" 시행)":"수록 코드",sub:"이력 코드 "+fmt(meta.fee.codes)+" · "+latest("fee")},
+    {kind:"치료재료",label:"치료재료",main:cur("material")?.count||meta.material.codes,mainNote:cur("material")?"현행 목록 ("+cur("material").effective+" 시행)":"수록 코드",sub:"이력 코드 "+fmt(meta.material.codes)+" · "+latest("material")},
+    {kind:"포괄수가(DRG)",label:"포괄수가(DRG)",main:meta.drg.codes,mainNote:"질병군·DRG 항목",sub:"별도보상 등 연결 코드 "+fmt(meta.drg.linkCodes||0)+" · "+latest("drg")}];
+  if(!$("q").value.trim()&&!$("items").querySelector(".hit"))idle();
+}
+function updateBanner(latest){
+  const groups=Object.values(latest.groups||{}),changes=groups.reduce((a,g)=>a+Object.values(g.counts||{}).reduce((x,y)=>x+y,0),0);
+  const b=$("updBanner");b.replaceChildren(node("b","최근 변경"),node("span",+latest.date.slice(5,7)+"월 "+(+latest.date.slice(8,10))+"일 점검 · 새 게시물 "+fmt(latest.posts.length)+"건 · 코드 변경 "+(changes?fmt(changes)+"건":"없음")),node("small","매주 월요일 자동 업데이트 · 자세히 보기"));
+  b.hidden=false;
+}
+
 const updateGroups={fee:"행위 · 검사",material:"치료재료",drug:"약제"};
 async function showUpdates(){
   const list=await json("updates/index.json").catch(()=>null);
   if(!Array.isArray(list)||!list.length)return;
   const latest=await json(list[0].file);
+  updateBanner(latest);
   $("updDate").textContent=latest.date+" 점검 · 매주 월요일 자동 확인";
   const body=$("updBody"),groups=Object.entries(latest.groups||{}).filter(([,g])=>Object.keys(g.counts||{}).length);
   const parts=[];
@@ -471,7 +512,7 @@ async function init(){
   $("field").addEventListener("change",()=>{if(worker&&$("q").value.trim())run();});
   $("form").addEventListener("reset",()=>setTimeout(()=>fieldChoices(),0));
   $("form").onsubmit=e=>{e.preventDefault();run();};$("end").oninput=$("start").oninput=()=>$("end").setCustomValidity("");
-  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("asof-date").value=$("start").value=$("end").value=$("event").value="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());hint("코드나 명칭을 입력하거나 기간과 이력 구분을 선택하세요.");$("status").textContent="검색 대기";$("q").focus();};
+  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("asof-date").value=$("start").value=$("end").value=$("event").value="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());idle();$("status").textContent="검색 대기";$("q").focus();};
   $("close").onclick=()=>$("history").close();$("history").onclose=()=>{openToken++;current=null;};$("share").onclick=copyLink;$("board").ontoggle=showBoard;
   for(const [word,kind] of [["rituximab","약제"],["골수","검사"],["Q2861","행위"],["카테터","치료재료"],["G08100","포괄수가(DRG)"]])$("examples").append(button(word,()=>{$("q").value=word;document.querySelector('[name=kind][value="'+kind+'"]').checked=true;fieldChoices();run();}));
   try{
@@ -479,7 +520,7 @@ async function init(){
     coverage=await json("coverage.json");const groups=await Promise.all(coverage.groups.map(k=>json(k+".json")));
     meta=Object.fromEntries(groups.map(g=>[g.key,g]));$("asof").textContent=coverage.asof+" 자료 점검";
     const kinds=new Set(groups.flatMap(g=>g.labels));
-    showUpdates().catch(()=>{});
+    showUpdates().catch(()=>{});loadGlance(meta).catch(()=>{});
     showCoverageMetrics(groups).catch(()=>{$("metrics").textContent="수록 현황을 표시할 수 없습니다.";});
     [["추가 · 재등재","@add"],["변경 · 정정","@change"],["제외 · 삭제 · 중지","@remove"],["원문에 명시된 예정","@planned"]].forEach(([label,id])=>$("event").add(new Option(label,id)));
     const details=node("optgroup");details.label="원자료 이력 구분";
@@ -497,7 +538,7 @@ async function init(){
     worker.postMessage({type:"init",meta});
     if($("board").open)showBoard();
     $("q").value=p.get("q")||p.get("code")||"";$("asof-date").value=p.get("on")||"";$("start").value=p.get("from")||"";$("end").value=p.get("to")||"";$("event").value=p.get("event")||"";autoOpen=p.get("code")||"";
-    if([...p].length)run(false);else{$("status").textContent="검색 대기";hint("코드나 명칭을 입력하거나 기간과 이력 구분을 선택하세요.");}
+    if([...p].length)run(false);else{$("status").textContent="검색 대기";idle();}
   }catch(e){$("status").textContent="자료 로드 오류";hint(e.message);}
 }
 init();
