@@ -48,3 +48,41 @@ function scheduleDates(records,today) {
   }
   return {first,latest};
 }
+
+// ----- 화면 표시용 공통 규칙 -----
+// 원문 이력 구분(분류마다 15~17종)을 몇 가지 변화 유형으로 묶습니다. 원문 구분은 그대로 함께 표시합니다.
+function unifiedLabel(label) {
+  if (/예정/.test(label)) return "시행 예정";
+  if (label === "현행 목록 제외 확인") return "현행 목록에 없음";
+  if (/재수록|재등재|현행 목록 수록 확인/.test(label)) return "재등재";
+  if (scheduleLabel(label) === "end") return "삭제·중지";
+  if (/신설|신규|목록 추가|최초등재일|등재일 명시/.test(label)) return "신설";
+  if (/금액|단가|약가/.test(label) && /변경|인하|인상|조정/.test(label)) return "금액 변경";
+  if (/품명|명칭|성분|업체/.test(label) && /변경|정정/.test(label)) return "명칭·내용 변경";
+  if (/변경|정정|대비표/.test(label)) return "변경";
+  return "수록 확인";
+}
+
+// records: [[날짜, 원문 구분], ...]. 기준일(day) 시점의 상태를 돌려줍니다.
+function codeStatus(records, day) {
+  let first = "", last = "", lastLabels = [], planned = null;
+  for (const [d, label] of records) {
+    if (d > day || /예정/.test(label)) {
+      if (label === "현행 목록 제외 확인") continue;
+      if (d >= day && (!planned || d < planned[0])) planned = [d, label];
+      continue;
+    }
+    const type = scheduleLabel(label);
+    if (type !== "end" && type !== "reference" && label !== "현행 목록 제외 확인" && (!first || d < first)) first = d;
+    if (d > last) { last = d; lastLabels = [label]; }
+    else if (d === last) lastLabels.push(label);
+  }
+  let state = "none";
+  if (last) {
+    if (lastLabels.includes("현행 목록 제외 확인")) state = "absent";
+    else if (lastLabels.some(l => scheduleLabel(l) === "end") && !lastLabels.some(l => /재수록|재등재|현행 목록 수록 확인/.test(l))) state = "ended";
+    else state = first ? "listed" : "ended";
+  }
+  return {state, first, since: last, planned};
+}
+const STATUS_TEXT = {listed: "현재 수록", ended: "삭제·중지", absent: "현행 목록에 없음", none: "시행 전"};
