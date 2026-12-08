@@ -1,12 +1,5 @@
 name: HIRA 허가초과 항암요법 확인
 on:
-  schedule:
-    - cron: '7 0 1,15 * *'   # 매월 1일·15일 09:07 (한국시간)
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/hira-regimens.yml'
-      - '.github/scripts/regimens_*.py'
   workflow_dispatch:
     inputs:
       apply_ambiguous:
