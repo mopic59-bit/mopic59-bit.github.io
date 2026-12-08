@@ -57,8 +57,10 @@ def read_book(group, name, data, codes, report):
     for member, sheets in members(data, name):
         for sheet, rows, _ in sheets:
             tag = fee_tag(sheet) if group == "fee" else material_tag(member, sheet)
-            if tag and group == "material" and re.search(r"삭제|중지|정지|종료|변경|대비", sheet):
+            if tag and group == "material" and re.search(r"변경|대비", sheet):
                 tag = None
+            elif tag and group == "material" and re.search(r"삭제|중지|정지|종료", sheet):
+                tag = "중지·삭제 목록"  # 이미 끝났거나 끝날 예정인 품목: 현행 판정에서 제외
             if not tag:
                 report.append([member, sheet, 0, "제외(전체 목록 아님)"])
                 continue

@@ -103,6 +103,8 @@ def mark_current(rec, cur, source, stats):
     ended = any(is_end(e[1]) for e in past if e[0] == last_day)
     name = past[-1][2]
     tags = cur["codes"].get(rec["code"])
+    if tags is not None and all(cur["tags"][i] == "중지·삭제 목록" for i in tags):
+        return rec  # 원문 중지·삭제(예정) 목록에 있음: 기존 기록이 상태를 나타냄
     when = cur["effective"].replace("-", ".")
     if tags is None and not ended:
         rec["events"].append([asof, "현행 목록 제외 확인", name, "",
@@ -110,7 +112,7 @@ def mark_current(rec, cur, source, stats):
                               f"실제 삭제일은 그 사이이며 원문 확인 필요", source])
         stats["현행 목록 제외 확인 추가"] += 1
     elif tags is not None and ended:
-        listed = "·".join(cur["tags"][i] for i in tags)
+        listed = "·".join(cur["tags"][i] for i in tags if cur["tags"][i] != "중지·삭제 목록")
         rec["events"].append([asof, "현행 목록 수록 확인", name, "",
                               f"{when} 시행 {listed} 목록에 수록 · 이전 기록 {last_day} 이후 현재 목록에 있음", source])
         stats["현행 목록 수록 확인 추가"] += 1
