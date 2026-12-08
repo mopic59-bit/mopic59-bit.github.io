@@ -21,7 +21,7 @@
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
 	<meta name="format-detection" content="telephone=no, address=no, email=no">
-	<meta name="WT.ti" content="제도·정책_보험인정기준_보험인정기준"/>
+	<meta name="WT.ti" content="제도·정책_보험인정기준_보험인정기준_건강보험인정기준"/>
 	<meta name="WT.userlogin" content="0">
 	<meta name="WT.usergen" content="">
 	<meta name="WT.usertype" content="">
@@ -70,11 +70,13 @@
 	
 		
 	
+		
 	
-	<title>보험인정기준 < 보험인정기준 < 제도·정책 <  건강보험심사평가원</title> 
+	
+	<title>건강보험인정기준 < 보험인정기준 < 보험인정기준 < 제도·정책 <  건강보험심사평가원</title> 
 	
 	<script type="text/javascript">
-		//document.title = "보험인정기준 < 보험인정기준 < 제도·정책 <  건강보험심사평가원";
+		//document.title = "건강보험인정기준 < 보험인정기준 < 보험인정기준 < 제도·정책 <  건강보험심사평가원";
 		function settingScrap(aa){
 			Header.createFavorite("02", aa);
 		}
@@ -86,14 +88,14 @@
         var TOP_DIR = '';
         
         var WWW = 'https://www.hira.or.kr';
-        var PGMID = 'HIRAA030069000400';
+        var PGMID = 'HIRAA030069000410';
         var TIMER_CHECK_LOGIN = 60 * 60;
         var _SERV_NM = "www.hira.or.kr";
         var _SERV_PT = "80";
         
         var Navi = {
-	        path : 'HIRAA040000000000|HIRAA030069000000|HIRAA030069000400',
-	        furl : 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pageIndex=2&pgmid=HIRAA030069000400',
+	        path : 'HIRAA040000000000|HIRAA030069000000|HIRAA030069000400|HIRAA030069000410',
+	        furl : 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410',
 	        mnnm : '' + '|' +  '보험인정기준',  
 	       
 	        contact : function (pgmid) { 
@@ -158,7 +160,7 @@
 	                return;
 	            }
 	            
-	            var sndData={satisType : $("#satisType").val(), menuUrl : location.protocol + '//' + location.host + location.pathname, rmk : encodeURIComponentEx($("#rmk").val()), pgmid : 'HIRAA030069000400'};
+	            var sndData={satisType : $("#satisType").val(), menuUrl : location.protocol + '//' + location.host + location.pathname, rmk : encodeURIComponentEx($("#rmk").val()), pgmid : 'HIRAA030069000410'};
 	    		$.AjaxJSON("/rc/satis/create.do", sndData, function callback(e, textStatus, jqXHR){
 	    			try {
                         window.alert('만족도 조사에 참여해 주셔서 감사합니다.');
@@ -3272,7 +3274,7 @@
 			<h3 class="main-title"> 보험인정기준</h3>
 			<ul id="util">
 				<li id="favorite">
-					<button type="button" class="btn-favorite " onclick="Header.favorite('01', '제도·정책 > 보험인정기준 > 보험인정기준', '/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410','HIRAA030069000400', '',this);">
+					<button type="button" class="btn-favorite " onclick="Header.favorite('01', '제도·정책 > 보험인정기준 > 보험인정기준 > 건강보험인정기준', '/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410','HIRAA030069000410', '',this);">
 						<i class="icon-util-favorite" title="즐겨찾기 추가" aria-label="즐겨찾기 추가"></i>
 					</button>
 				</li>
@@ -3309,9 +3311,13 @@
 	
 		
 		
+		<li><a href="/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410">보험인정기준</a></li>                             
+	
+		
+		
 			
 		
-		<li><a href="#">보험인정기준</a></li>                             
+		<li><a href="#">건강보험인정기준</a></li>                             
 	 
 </ol>
 
@@ -3319,7 +3325,7 @@
                 <div class="wrap_cont">
 
                     <form name="searchForm" id="searchForm" method="post" >
-                        <input type="hidden" id="pageIndex" name="pageIndex" value="2" />
+                        <input type="hidden" id="pageIndex" name="pageIndex" value="1" />
 			            <input type="hidden" id="tabGbn" name="tabGbn" value="01" />
 			            <input type="hidden" id="mtgHmeDd" name="mtgHmeDd" />
 			            <input type="hidden" id="RN" name="RN" />
@@ -3410,7 +3416,7 @@
                     
                         
 
-		                    <p class="total-txt"><i class="icon-total"></i>전체 : <span class="fcO">4622</span>건 [2/463페이지]</p>
+		                    <p class="total-txt"><i class="icon-total"></i>전체 : <span class="fcO">4622</span>건 [1/463페이지]</p>
 
 		                    <div class="bbsCnt">
 
@@ -3456,140 +3462,140 @@
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(1, '20261201', '1', '0009', '11'); return false;" title="Satralizumab 주사제(품명: 엔스프링프리필드시린지주 등)  새창으로 열기">Satralizumab 주사제(품명: 엔스프링프리필드시린지주 등)</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(1, '20261201', '1', '0010', '1'); return false;" title="Anakinra(품명 : 키너렛주)  새창으로 열기">Anakinra(품명 : 키너렛주)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">201</td>
+		                                        <td class="col-views">316</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(2, '20261201', '1', '0011', '12'); return false;" title="Tigecycline주사제(품명: 타이가실주 등)  새창으로 열기">Tigecycline주사제(품명: 타이가실주 등)</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(2, '20261201', '1', '0003', '2'); return false;" title="Bimekizumab 주사제(품명 : 빔젤릭스오토인젝터주)  새창으로 열기">Bimekizumab 주사제(품명 : 빔젤릭스오토인젝터주)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">181</td>
+		                                        <td class="col-views">299</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(3, '20261201', '1', '0004', '13'); return false;" title="Tiopronin 경구제(품명: 비아트리스티올라정)  새창으로 열기">Tiopronin 경구제(품명: 비아트리스티올라정)</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(3, '20261201', '1', '0013', '3'); return false;" title="Eculizumab 주사제(품명: 솔리리스주 등)  새창으로 열기">Eculizumab 주사제(품명: 솔리리스주 등)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">178</td>
+		                                        <td class="col-views">247</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(4, '20261201', '1', '0016', '14'); return false;" title="Tofacitinib 경구제(품명: 젤잔즈정 5밀리그램, 젤잔즈시럽 등)  새창으로 열기">Tofacitinib 경구제(품명: 젤잔즈정 5밀리그램, 젤잔즈시럽 등)</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(4, '20261201', '1', '0005', '4'); return false;" title="Golimumab 주사제(품명: 심퍼니프리필드시린지주 50밀리그램 등)  새창으로 열기">Golimumab 주사제(품명: 심퍼니프리필드시린지주 50밀리그램 등)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">208</td>
+		                                        <td class="col-views">375</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(5, '20261201', '1', '0017', '15'); return false;" title="Upadacitinib 경구제(품명: 린버크서방정 15밀리그램, 30밀리그램)  새창으로 열기">Upadacitinib 경구제(품명: 린버크서방정 15밀리그램, 30밀리그램)</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(5, '20261201', '1', '0007', '5'); return false;" title="Guselkumab 주사제(품명: 트렘피어프리필드시린지주 등)  새창으로 열기">Guselkumab 주사제(품명: 트렘피어프리필드시린지주 등)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">200</td>
+		                                        <td class="col-views">249</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(6, '20261201', '1', '0018', '16'); return false;" title="Ustekinumab 주사제(품명: 스텔라라 프리필드주 45mg 등)  새창으로 열기">Ustekinumab 주사제(품명: 스텔라라 프리필드주 45mg 등)</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(6, '20261201', '1', '0001', '6'); return false;" title="Marstacimab 주사제(품명: 하임파지프리필드펜주 150mg)  새창으로 열기">Marstacimab 주사제(품명: 하임파지프리필드펜주 150mg)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">199</td>
+		                                        <td class="col-views">238</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(7, '20261201', '1', '0006', '17'); return false;" title="[일반원칙] 고가의약품 급여관리에 관한 기준  새창으로 열기">[일반원칙] 고가의약품 급여관리에 관한 기준</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(7, '20261201', '1', '0014', '7'); return false;" title="Ravulizumab 주사제(품명: 울토미리스주 등)  새창으로 열기">Ravulizumab 주사제(품명: 울토미리스주 등)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">225</td>
+		                                        <td class="col-views">246</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
 		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(8, '20261201', '1', '0008', '18'); return false;" title="[일반원칙] 당뇨병용제  새창으로 열기">[일반원칙] 당뇨병용제</a></td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(8, '20261201', '1', '0019', '8'); return false;" title="Riociguat 경구제(품명:아뎀파스정 0.5mg 등)  새창으로 열기">Riociguat 경구제(품명:아뎀파스정 0.5mg 등)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">352</td>
+		                                        <td class="col-views">221</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
-		                                        <td class="col-num2">고시 제2026-248호(행위)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(9, '20261201', '6', '0002', '19'); return false;" title="비관혈적으로 치핵수술 시행시 수가 산정방법  새창으로 열기">비관혈적으로 치핵수술 시행시 수가 산정방법</a></td>
+		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(9, '20261201', '1', '0012', '9'); return false;" title="Risankizumab 주사제(품명: 스카이리치프리필드시린지주 등)  새창으로 열기">Risankizumab 주사제(품명: 스카이리치프리필드시린지주 등)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">175</td>
+		                                        <td class="col-views">245</td>
 		                                    </tr>
 		                                    
 		                                
 		                                    <tr>
 		                                        <td class="col-gubun">고시</td>
-		                                        <td class="col-num2">고시 제2026-248호(행위)</td>
-		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(10, '20261201', '6', '0001', '20'); return false;" title="액화질소를 사용하여 치핵, 종양 등 냉동응고술을 시술하였을 경우 수기료 및 치료재료 산정방법  새창으로 열기">액화질소를 사용하여 치핵, 종양 등 냉동응고술을 시술하였을 경우 수기료 및 치료재료 산정방법</a></td>
+		                                        <td class="col-num2">고시 제2026-242호(약제)</td>
+		                                        <td class="col-tit"><a href="#none" onclick="viewInsuAdtCrtr(10, '20261201', '1', '0015', '10'); return false;" title="Rituximab 주사제(품명: 맙테라주 등)  새창으로 열기">Rituximab 주사제(품명: 맙테라주 등)</a></td>
 					                            <td class="col-file">
 					                                
 					                                    <i class="icon-file-hwp" title="hwp" aria-label="hwp"></i>
 					                                
 					                            </td>
 		                                        <td class="col-date">2026-12-01</td>
-		                                        <td class="col-views">183</td>
+		                                        <td class="col-views">338</td>
 		                                    </tr>
 		                                    
 		                                
@@ -3600,10 +3606,10 @@
 		                    </div>
 
 		                    <div class="pagination" id="pagingPc">
-		                        <a href="#none" onclick="goPage(1); return false;" class="first"><i class="icon-page-first" title="첫 페이지로 이동" aria-label="첫 페이지로 이동"></i></a> <ul><li><a href="#none" onclick="goPage(1); return false;">1</a></li><li class="on"><a href="#none" title="선택됨" onclick="goPage(2); return false;">2</a></li><li><a href="#none" onclick="goPage(3); return false;">3</a></li><li><a href="#none" onclick="goPage(4); return false;">4</a></li><li><a href="#none" onclick="goPage(5); return false;">5</a></li><li><a href="#none" onclick="goPage(6); return false;">6</a></li><li><a href="#none" onclick="goPage(7); return false;">7</a></li><li><a href="#none" onclick="goPage(8); return false;">8</a></li><li><a href="#none" onclick="goPage(9); return false;">9</a></li><li><a href="#none" onclick="goPage(10); return false;">10</a></li></ul> <a href="#none" onclick="goPage(11); return false;" class="next"><i class="icon-page-next" title="다음 페이지로 이동" aria-label="다음 페이지로 이동"></i></a> <a href="#none" onclick="goPage(463); return false;" class="last"><i class="icon-page-last" title="마지막 페이지로 이동" aria-label="마지막 페이지로 이동"></i></a>
+		                        <ul><li class="on"><a href="#none" title="선택됨" onclick="goPage(1); return false;">1</a></li><li><a href="#none" onclick="goPage(2); return false;">2</a></li><li><a href="#none" onclick="goPage(3); return false;">3</a></li><li><a href="#none" onclick="goPage(4); return false;">4</a></li><li><a href="#none" onclick="goPage(5); return false;">5</a></li><li><a href="#none" onclick="goPage(6); return false;">6</a></li><li><a href="#none" onclick="goPage(7); return false;">7</a></li><li><a href="#none" onclick="goPage(8); return false;">8</a></li><li><a href="#none" onclick="goPage(9); return false;">9</a></li><li><a href="#none" onclick="goPage(10); return false;">10</a></li></ul> <a href="#none" onclick="goPage(11); return false;" class="next"><i class="icon-page-next" title="다음 페이지로 이동" aria-label="다음 페이지로 이동"></i></a> <a href="#none" onclick="goPage(463); return false;" class="last"><i class="icon-page-last" title="마지막 페이지로 이동" aria-label="마지막 페이지로 이동"></i></a>
 		                    </div>
 		                    <div class="pagination" id="pagingM">
-		                        <a href="#none" onclick="goPage(1); return false;" class="first"><i class="icon-page-first" title="첫 페이지로 이동" aria-label="첫 페이지로 이동"></i></a> <ul><li><a href="#none" onclick="goPage(1); return false;">1</a></li><li class="on"><a href="#none" title="선택됨" onclick="goPage(2); return false;">2</a></li><li><a href="#none" onclick="goPage(3); return false;">3</a></li><li><a href="#none" onclick="goPage(4); return false;">4</a></li><li><a href="#none" onclick="goPage(5); return false;">5</a></li></ul> <a href="#none" onclick="goPage(6); return false;" class="next"><i class="icon-page-next" title="다음 페이지로 이동" aria-label="다음 페이지로 이동"></i></a> <a href="#none" onclick="goPage(463); return false;" class="last"><i class="icon-page-last" title="마지막 페이지로 이동" aria-label="마지막 페이지로 이동"></i></a>
+		                        <ul><li class="on"><a href="#none" title="선택됨" onclick="goPage(1); return false;">1</a></li><li><a href="#none" onclick="goPage(2); return false;">2</a></li><li><a href="#none" onclick="goPage(3); return false;">3</a></li><li><a href="#none" onclick="goPage(4); return false;">4</a></li><li><a href="#none" onclick="goPage(5); return false;">5</a></li></ul> <a href="#none" onclick="goPage(6); return false;" class="next"><i class="icon-page-next" title="다음 페이지로 이동" aria-label="다음 페이지로 이동"></i></a> <a href="#none" onclick="goPage(463); return false;" class="last"><i class="icon-page-last" title="마지막 페이지로 이동" aria-label="마지막 페이지로 이동"></i></a>
 		                    </div>
 
                             
@@ -3615,7 +3621,7 @@
                                 <input name="endDate" type="hidden" />
                                 <input name="startDt" type="hidden" />
                                 <input name="endDt" type="hidden" />
-                                <input name="pageIndex" type="hidden" value="2" />
+                                <input name="pageIndex" type="hidden" value="1" />
                                 <input name="pageUnit" type="hidden" value="10" />
                                 <input type="hidden" name="divRngCdSc" value="" />
                                 <input type="hidden" name="seqListYn" value="N" />
@@ -3638,14 +3644,14 @@
                 
 <script type="text/javascript">
 	var s = setTimeout(function() {
-		Navi.contact('HIRAA030069000400'); 	
+		Navi.contact('HIRAA030069000410'); 	
 	}, 100);
 </script>
 <div class="satisfaction-wrap">
   
 	<form name="satis-form" id="satis-form" action="/co/satis/create.do" onsubmit="return false;">
 		<input type="hidden" name="menuUrl" value="/rc/insu/insuadtcrtr/InsuAdtCrtrList.do" />
-		<input type="hidden" name="pgmid" value="HIRAA030069000400" />
+		<input type="hidden" name="pgmid" value="HIRAA030069000410" />
 		<input type="hidden" id="satisType" name="satisType" />
 		
 	    <div class="satisfaction-survey">
@@ -3911,7 +3917,7 @@ function goPage(pageNum){
         $("[name='listForm']").submit();
     }else{
         $("#searchForm #pageIndex").val(pageNum);
-        $("#searchForm").attr("action", "InsuAdtCrtrList.do?pgmid=HIRAA030069000400").submit();
+        $("#searchForm").attr("action", "InsuAdtCrtrList.do?pgmid=HIRAA030069000410").submit();
     }
 }
 
@@ -3975,7 +3981,7 @@ function doSearch(txt) {
         $("#seqList").val("");
         $("#pageIndex").val("1");
         $("#searchYn").val("Y");
-        $("#searchForm").attr("action", "InsuAdtCrtrList.do?pgmid=HIRAA030069000400").submit();
+        $("#searchForm").attr("action", "InsuAdtCrtrList.do?pgmid=HIRAA030069000410").submit();
     }else{
         document.listForm.startDate.value = $("#startDt").val();
         document.listForm.endDate.value = $("#endDt").val();
