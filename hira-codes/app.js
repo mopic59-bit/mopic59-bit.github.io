@@ -79,7 +79,7 @@ function lane(r,axis,q){
 }
 function axisRow(axis,q){
   const row=node("div",undefined,"maprow axisrow"),track=node("span",undefined,"lane axis");
-  row.append(node("span","코드"),node("span","명칭 · 급여 기간"),track,node("span",q.kind==="행위"||q.kind==="검사"?"상대가치점수":"최근 금액·점수","pricecol"));
+  row.append(node("span",q.kind==="약제"?"제품코드 · 주성분코드":"코드"),node("span","명칭 · 급여 기간"),track,node("span",q.kind==="행위"||q.kind==="검사"?"상대가치점수":"최근 금액·점수","pricecol"));
   for(let y=Math.ceil(axis.lo/axis.step)*axis.step;y<=axis.hi;y+=axis.step){const t=node("span",String(y),"yr");t.style.left=axis.x(y+"-01-01")+"%";track.append(t);}
   if(q.pfrom||q.pto){const t=node("span","연구 기간","yr rlabel");t.style.left=axis.x(q.pfrom||axis.lo+"-01-01")+"%";track.append(t);}
   return row;
@@ -120,7 +120,9 @@ function renderResults(m) {
     if(!head){$("items").append(axisRow(axis,query));head=true;}
     const b=button("",()=>openHistory(r),"maprow hit");
     const st=info.status||{state:"none"};
-    const code=node("span",undefined,"mcode");code.append(node("b",r[0]));if(!query.kind)code.append(node("small",r[2]));
+    const code=node("span",undefined,"mcode");code.append(node("b",r[0]));
+    if(r[2]==="약제"&&r[9]?.[1]){const ing=node("span",undefined,"ming");ing.append(node("small","주성분"),node("b",r[9][1]));code.append(ing);}
+    if(!query.kind)code.append(node("small",r[2]));
     const name=node("span",undefined,"mname");
     const top=node("span",undefined,"mtop");top.append(node("span",STATUS_TEXT[st.state],"pill pill-"+st.state),node("strong",r[1]));
     name.append(top);
@@ -394,7 +396,8 @@ async function dossier(r,events,sources,q){
 }
 async function openHistory(r){
   const token=++openToken;current=r;
-  $("itemKind").textContent=r[2];$("itemCode").textContent=r[0];$("itemName").textContent=r[1];
+  $("itemKind").textContent=r[2];$("itemCode").textContent=r[0];
+  $("itemIng").replaceChildren();if(r[2]==="약제"&&r[9]?.[1])$("itemIng").append(node("span","주성분코드"),node("b",r[9][1]));$("itemName").textContent=r[1];
   const v=r[9];$("hstatus").textContent=v?(r[2]==="약제"?[v[2],v[3]]:r[2]==="치료재료"?[v[1],v[2]]:[v[1],v[3]]).filter(Boolean).join(" · "):"";
   $("timeline").replaceChildren(node("p","이력 불러오는 중","hint"));$("share").textContent="링크 복사";
   if(!$("history").open)$("history").showModal();
