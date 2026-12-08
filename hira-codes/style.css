@@ -94,3 +94,27 @@
   .mast nav { flex-basis: 100%; }
   .mast nav a { white-space: nowrap; }
 }
+/* 3단계: 정확/연관 구분, 상태 배지, 상태 카드, 관련 사이트 */
+.result-section{display:flex;gap:.7rem;align-items:baseline;padding:.75rem .7rem .45rem;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.result-section strong{font-size:.95rem;color:var(--navy)}
+.result-section.exact{background:#eaf5f4}.result-section.exact strong{color:#00575b}
+.result-section.related{margin-top:.9rem}
+.state-badge{display:inline-block;margin:.25rem .35rem 0 0;font-size:.76rem;font-weight:650;border-radius:4px;padding:.08rem .45rem;line-height:1.5}
+.state-listed .state-badge.state-listed,.state-badge.state-listed{color:#0b5d3b;background:#e1f3ea}
+.state-badge.state-ended{color:#8a2630;background:#fbe9ea}
+.state-badge.state-absent{color:#6b4a00;background:#fbf1d6}
+.state-badge.state-none,.state-badge.state-planned{color:#28507a;background:#e6eef8}
+.status-card{border:1px solid var(--line);border-left:5px solid #2f8f63;border-radius:8px;padding:.9rem 1rem;margin:.9rem 0 1.1rem;background:#fbfdfc}
+.status-card.state-ended{border-left-color:#b23a45}.status-card.state-absent{border-left-color:#c9961a}.status-card.state-none{border-left-color:#3d6ea5}
+.status-top{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}.status-top .state-badge{font-size:.95rem;padding:.15rem .6rem;margin:0}.status-top small{color:var(--muted)}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.55rem 1rem;margin:.75rem 0 0}
+.status-grid div{min-width:0}.status-grid dt{font-size:.76rem;color:var(--muted)}.status-grid dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.status-source,.status-drg{font-size:.83rem;color:var(--muted);margin-top:.6rem;overflow-wrap:anywhere}.status-drg strong{color:var(--navy)}
+.orig-label{margin-left:.5rem;color:var(--muted);font-size:.76rem}
+.badge.kind-삭제중지{color:#8a2630;background:#fbe9ea}.badge.kind-신설,.badge.kind-재등재{color:#0b5d3b;background:#e1f3ea}.badge.kind-금액변경{color:#6b4a00;background:#fbf1d6}.badge.kind-시행예정{color:#28507a;background:#e6eef8}
+#pager .export{font-weight:650}
+.related{margin:2rem 0;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px}
+.related h2{font-size:1rem;margin-bottom:.6rem}
+.related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.related a{display:block;padding:.55rem .75rem;border:1px solid #dbe1e4;border-radius:8px;text-decoration:none;color:var(--text)}
+.related a:hover{border-color:var(--accent);background:#f2f8f8}.related b{display:block;color:#075f73}.related small{color:var(--muted);font-size:.8rem}

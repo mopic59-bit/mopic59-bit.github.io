@@ -23,7 +23,7 @@ function official(url) {
 }
 function link(title,url){const a=node("a",title);a.href=url;a.target="_blank";a.rel="noopener";return a;}
 function hint(t){$("items").replaceChildren(node("div",t,"hint"));$("pager").replaceChildren();}
-function takeQuery(){return {text:$("q").value.trim(),kind:document.querySelector("[name=kind]:checked")?.value||"",field:$("field").value,start:$("start").value,end:$("end").value,label:$("event").value};}
+function takeQuery(){return {text:$("q").value.trim(),kind:document.querySelector("[name=kind]:checked")?.value||"",field:$("field").value,asof:$("asof-date").value,start:$("start").value,end:$("end").value,label:$("event").value};}
 function fieldChoices(selected=""){
   const kind=takeQuery().kind,schema=kind?(FIELD_SCHEMA[kind]||[]):[...new Set(Object.values(FIELD_SCHEMA).flat())];
   $("field").replaceChildren(new Option("모든 항목",""),...schema.map(k=>new Option(k,k)));
@@ -36,7 +36,7 @@ function fieldsView(kind,code,values){
 }
 function updateUrl(q, code="") {
   const url=new URL(location.href);url.search="";
-  for(const [k,v] of Object.entries({q:q.text,kind:q.kind,field:q.field,from:q.start,to:q.end,event:q.label,code}))if(v)url.searchParams.set(k,v);
+  for(const [k,v] of Object.entries({q:q.text,kind:q.kind,field:q.field,on:q.asof,from:q.start,to:q.end,event:q.label,code}))if(v)url.searchParams.set(k,v);
   history.replaceState(null,"",url);
 }
 function run(resetLink=true){
@@ -49,7 +49,8 @@ function run(resetLink=true){
   worker.postMessage({type:"search",id:generation,query:q});
 }
 function renderResults(m) {
-  pageNum=m.page;$("status").textContent=fmt(m.total)+"개 코드";
+  pageNum=m.page;
+  $("status").textContent=fmt(m.total)+"개 코드"+(m.exact?" · 정확 일치 "+fmt(m.exact)+"개":"");
   if(resultObserver)resultObserver.disconnect();
   summaryQueue.length=0;
   if(!m.total){hint("해당 조건에 맞는 코드가 없습니다. 명칭 일부 또는 다른 기간으로 검색해 보세요.");return;}
@@ -62,6 +63,8 @@ function renderResults(m) {
     drugList?"제품명 · 성분":"명칭 · 분류 정보",firstLabel,lastLabel];
   columns.forEach(t=>header.append(node("span",t)));
   $("items").replaceChildren(header);
+  let section="";
+  const related=m.total-m.exact;
   const pending=new WeakMap();
   resultObserver=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -74,10 +77,25 @@ function renderResults(m) {
     if(summaryQueue.length)loadVisibleSummaries();
   },{rootMargin:"150px"});
   for(const r of m.rows){
+    const info=r[12]||{};
+    const want=info.exact?"exact":"related";
+    if(query.text && want!==section){
+      section=want;
+      const cap=node("div",undefined,"result-section "+want);
+      cap.append(node("strong",want==="exact"?"정확 일치":"연관 결과"),
+        node("span",want==="exact"?fmt(m.exact)+"개 · 코드·명칭·성분코드 등이 검색어와 똑같은 항목":fmt(related)+"개 · 검색어가 명칭·성분·업체 등에 포함된 항목"));
+      $("items").append(cap);
+    }
     const b=button("",()=>openHistory(r),"hit drug-hit");
     const id=node("span",r[0],"mono"),product=node("span",undefined,"drug-hit-product");
     if(!query.kind)id.prepend(node("small",r[2],"result-kind"));
     product.append(node("strong",r[1]));
+    if(info.status){
+      const st=info.status, badge=node("span",STATUS_TEXT[st.state],"state-badge state-"+st.state);
+      badge.title=st.state==="absent"?"최신 전체 목록에 없음 · 실제 삭제일은 원문 확인":st.since?"기준 기록 "+st.since:"";
+      product.append(badge);
+      if(st.planned)product.append(node("span","예정 "+st.planned[0]+" "+unifiedLabel(st.planned[1]),"state-badge state-planned"));
+    }
     const v=r[9];
     if(v){
       const info=r[2]==="약제"?[v[2],v[3],v[1]]:r[2]==="치료재료"?[v[1],v[2]]:[v[1],v[3]];
@@ -101,8 +119,8 @@ function renderResults(m) {
   const max=Math.ceil(m.total/25), goto=p=>worker.postMessage({type:"page",id:generation,page:p});
   const prev=button("이전",()=>goto(pageNum-1)),next=button("다음",()=>goto(pageNum+1));
   prev.disabled=pageNum===1;next.disabled=pageNum===max;
-  const csv=button("검색 결과 CSV",()=>{csv.disabled=true;csv.textContent="CSV 준비 중";worker.postMessage({type:"export",id:generation});});
-  csv.id="exportResults";$("pager").replaceChildren(prev,node("span",fmt(pageNum)+" / "+fmt(max)),next,csv);
+  const download=(label,format)=>{const b=button(label,()=>{b.disabled=true;b.textContent="파일 준비 중";worker.postMessage({type:"export",id:generation,format});},"textbtn export");b.dataset.format=format;b.dataset.label=label;return b;};
+  $("pager").replaceChildren(prev,node("span",fmt(pageNum)+" / "+fmt(max)),next,download("엑셀로 받기","xlsx"),download("CSV로 받기","csv"));
   if(autoOpen){const hit=m.rows.find(r=>r[0]===autoOpen);autoOpen="";if(hit)openHistory(hit);}
 }
 const sourcesCache={};
@@ -189,7 +207,7 @@ async function originalRecords(r,events,sources,q,isDrug){
   if(sharedSchedule)frag.append(node("p","같은 적용일에 서로 다른 명칭이 수록된 코드입니다. 각 행의 원문 시트와 수가 분류를 확인하세요.","hint"));
   for(let i=events.length-1;i>=0;i--){
     const e=events[i],before=events[i-1],prev=isDrug && before && before[0]<e[0]?before:null,s=sources[e[5]],article=node("article",undefined,"entry");
-    const top=node("div",e[0],"mono");top.append(node("span",e[1],"badge"));
+    const top=node("div",e[0],"mono");const kind=unifiedLabel(e[1]);top.append(node("span",kind,"badge kind-"+kind.replace(/[·\s]/g,"")));if(kind!==e[1])top.append(node("small","원문 구분 "+e[1],"orig-label"));
     if(q.start||q.end||q.label)if(within(e))top.append(node("span","선택한 조건","badge"));
     article.append(top,node("h3",e[2]));
     const amount=v=>(["약제","치료재료"].includes(r[2]) && /^\d+(\.\d+)?$/.test(String(v)))?Number(v).toLocaleString("ko-KR")+"원":String(v??"");
@@ -215,6 +233,51 @@ async function originalRecords(r,events,sources,q,isDrug){
   return frag;
 }
 
+let drgLinks;
+function drgLinksFor(code){
+  const path=meta.drg?.links;
+  if(!path)return Promise.resolve(null);
+  drgLinks??=binary(path).catch(()=>{drgLinks=undefined;return {};});
+  return drgLinks.then(all=>all[code]||null);
+}
+function amountText(kind,value){
+  const v=String(value??"").trim();
+  if(!v)return "";
+  if(/^\d+(\.\d+)?$/.test(v))return Number(v).toLocaleString("ko-KR")+"원";
+  return v.split(/\s+·\s+/).slice(0,3).map(t=>t.replace(/(\d+(?:\.\d+)?)(원|점)/g,(_,n,u)=>Number(n).toLocaleString("ko-KR",{maximumFractionDigits:2})+u)).join(" · ");
+}
+// 코드 하나의 현재 상태를 한눈에: 상태 · 현재 명칭 · 현재 금액 · 근거 게시물 · 예정 변경 · DRG 연결
+async function statusCard(r,events,sources){
+  const today=koreaDay(), st=codeStatus(events.map(e=>[e[0],e[1]]),today);
+  const past=events.filter(e=>e[0]<=today && !/예정/.test(e[1]) && e[1]!=="현행 목록 제외 확인");
+  const named=[...past].reverse().find(e=>e[2]);
+  const priced=[...past].reverse().find(e=>e[3]!==""&&e[3]!=null&&scheduleLabel(e[1])!=="end");
+  const card=node("section",undefined,"status-card state-"+st.state);
+  const top=node("div",undefined,"status-top");
+  top.append(node("span",STATUS_TEXT[st.state],"state-badge state-"+st.state));
+  const when={listed:"마지막 기록 "+st.since,ended:st.since+" 삭제·중지",absent:"최신 전체 목록 기준 · 실제 삭제일은 원문 확인",none:"아직 시행 전"}[st.state];
+  if(when)top.append(node("small",when));
+  card.append(top);
+  const dl=node("dl",undefined,"status-grid");
+  const item=(k,v)=>{if(!v)return;const d=node("div");d.append(node("dt",k),node("dd",v));dl.append(d);};
+  item("최근 명칭",named?.[2]);
+  item(r[2]==="약제"||r[2]==="치료재료"?"상한금액":"금액·점수",priced?amountText(r[2],priced[3])+" ("+priced[0]+")":"");
+  item("처음 확인",st.first);
+  if(st.planned)item("시행 예정",st.planned[0]+" · "+unifiedLabel(st.planned[1])+(st.planned[1]!==unifiedLabel(st.planned[1])?" ("+st.planned[1]+")":""));
+  card.append(dl);
+  const basis=[...events].reverse().find(e=>e[0]<=today);
+  const src=basis&&sources[basis[5]], url=official(src?.[2]);
+  if(url){const p=node("p",undefined,"status-source");p.append("근거 ",link([src[0],src[1]].filter(Boolean).join(" · "),url));card.append(p);}
+  if(r[2]!=="약제" && r[3]!=="drg"){
+    const links=await drgLinksFor(r[0]).catch(()=>null);
+    if(links?.length){
+      const p=node("p",undefined,"status-drg");
+      p.append(node("strong","포괄수가(DRG) "),links.map(([kind,start,seen,end])=>kind+" "+start+"부터"+(end?" "+end+" 종료":seen>start?" (최근 기록 "+seen+")":"")).join(" · "));
+      card.append(p);
+    }
+  }
+  return card;
+}
 async function openHistory(r){
   const token=++openToken;current=r;$("itemCode").textContent=r[2]+"　"+r[0];$("itemName").textContent=r[1];
   $("hstatus").textContent="이력 불러오는 중";$("timeline").replaceChildren();$("share").textContent="이력 링크 복사";
@@ -227,7 +290,9 @@ async function openHistory(r){
     if(token!==openToken)return;
     const q=takeQuery();
     const isDrug=g.key==="drug";
-    $("timeline").replaceChildren(renderCodeHistory(events,r,sources,q));
+    const card=await statusCard(r,events,sources);
+    if(token!==openToken)return;
+    $("timeline").replaceChildren(card,renderCodeHistory(events,r,sources,q));
     $("hstatus").textContent=r[2]+" 이력 · 원자료 기록 "+fmt(events.length)+"건";
     const raw=node("details",undefined,"drug-originals");
     raw.append(node("summary",isDrug?"원자료 기록·제품 정보·첨부파일 보기":"원자료 기록·분류 정보·첨부파일 보기"));
@@ -371,7 +436,7 @@ async function init(){
   $("field").addEventListener("change",()=>{if(worker&&$("q").value.trim())run();});
   $("form").addEventListener("reset",()=>setTimeout(()=>fieldChoices(),0));
   $("form").onsubmit=e=>{e.preventDefault();run();};$("end").oninput=$("start").oninput=()=>$("end").setCustomValidity("");
-  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("start").value=$("end").value=$("event").value="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());hint("코드나 명칭을 입력하거나 기간과 이력 구분을 선택하세요.");$("status").textContent="검색 대기";$("q").focus();};
+  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("asof-date").value=$("start").value=$("end").value=$("event").value="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());hint("코드나 명칭을 입력하거나 기간과 이력 구분을 선택하세요.");$("status").textContent="검색 대기";$("q").focus();};
   $("close").onclick=()=>$("history").close();$("history").onclose=()=>{openToken++;current=null;};$("share").onclick=copyLink;$("board").ontoggle=showBoard;
   for(const [word,kind] of [["rituximab","약제"],["골수","검사"],["Q2861","행위"],["카테터","치료재료"],["G08100","포괄수가(DRG)"]])$("examples").append(button(word,()=>{$("q").value=word;document.querySelector('[name=kind][value="'+kind+'"]').checked=true;fieldChoices();run();}));
   try{
@@ -386,15 +451,16 @@ async function init(){
     $("event").append(details);
     const ul=node("ul");coverage.notes.forEach(t=>ul.append(node("li",t)));$("notes").replaceChildren(ul);
     if(coverage.edition==="quick"){const progress=node("p");progress.append("현재 우선 공개판입니다. ",link("전체 기간 자료 수집 진행 상황","https://github.com/mopic59-bit/mopic59-bit.github.io/actions/workflows/hira-public-build.yml"));$("notes").prepend(progress);}
-    worker=new Worker("search.js?v=code-history-2");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
+    worker=new Worker("search.js?v=code-history-3");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
       if(m.type==="progress")$("status").textContent="검색 중 "+Math.round(m.completed/m.total*100)+"%";
       if(m.type==="results")renderResults(m);
-      if(m.type==="csv"){const url=URL.createObjectURL(m.blob),a=node("a");a.href=url;a.download="HIRA_code_search.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);const b=$("exportResults");if(b){b.disabled=false;b.textContent="검색 결과 CSV";}}
+      if(m.type==="file"){const url=URL.createObjectURL(m.blob),a=node("a");a.href=url;a.download="HIRA_코드검색_"+koreaDay()+"."+m.format;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+        for(const b of document.querySelectorAll("#pager .export")){b.disabled=false;b.textContent=b.dataset.label;}}
       if(m.type==="error"){$("status").textContent="검색 오류";hint(m.message+" 다시 검색해 주세요.");}};
     worker.onerror=()=>{hint("검색 프로그램을 시작할 수 없습니다. 페이지를 새로 고쳐 주세요.");$("status").textContent="검색 오류";};
     worker.postMessage({type:"init",meta});
     if($("board").open)showBoard();
-    $("q").value=p.get("q")||p.get("code")||"";$("start").value=p.get("from")||"";$("end").value=p.get("to")||"";$("event").value=p.get("event")||"";autoOpen=p.get("code")||"";
+    $("q").value=p.get("q")||p.get("code")||"";$("asof-date").value=p.get("on")||"";$("start").value=p.get("from")||"";$("end").value=p.get("to")||"";$("event").value=p.get("event")||"";autoOpen=p.get("code")||"";
     if([...p].length)run(false);else{$("status").textContent="검색 대기";hint("코드나 명칭을 입력하거나 기간과 이력 구분을 선택하세요.");}
   }catch(e){$("status").textContent="자료 로드 오류";hint(e.message);}
 }
