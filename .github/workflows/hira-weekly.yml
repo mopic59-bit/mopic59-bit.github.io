@@ -1,0 +1,83 @@
+name: Weekly HIRA code update
+on:
+  schedule:
+    - cron: '0 0 * * 1'   # 매주 월요일 09:00 (한국시간)
+  workflow_dispatch:
+  push:
+    branches: [hira-weekly]
+    paths:
+      - '.github/workflows/hira-weekly.yml'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: hira-weekly
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl xlrd lxml pyxlsb
+      - name: 새 게시물 확인 (자료실, 약제급여목록표)
+        working-directory: hira-codes
+        run: python tools/update_register.py
+      - name: 새 게시물의 코드 변경 준비 (행위, 치료재료, 약제)
+        working-directory: hira-codes
+        run: |
+          python tools/add_fee_posts.py --work "$RUNNER_TEMP/fee" --new || echo "::warning::행위 새 게시물 처리 실패"
+          python tools/add_material_posts.py --work "$RUNNER_TEMP/material" || echo "::warning::치료재료 새 게시물 처리 실패"
+          python tools/add_drug_lists.py --work "$RUNNER_TEMP/drug" || echo "::warning::약제 새 목록 처리 실패"
+          python tools/weekly_summary.py pending --out "$RUNNER_TEMP/pending.json"
+      - name: 최신 전체 목록 대조와 이력 반영
+        working-directory: hira-codes
+        run: |
+          python tools/current_lists.py fetch fee --work "$RUNNER_TEMP/current" || echo "::warning::행위 전체판 확인 실패 - 이전 대조 결과 유지"
+          python tools/current_lists.py fetch material --work "$RUNNER_TEMP/current" || echo "::warning::치료재료 전체 목록 확인 실패 - 이전 대조 결과 유지"
+          python tools/normalize.py drug fee material
+          python - <<'PY'
+          import json, datetime, pathlib
+          p = pathlib.Path("data/coverage.json"); c = json.loads(p.read_text("utf8"))
+          c["asof"] = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date().isoformat()
+          p.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf8")
+          PY
+      - name: 수록 현황과 변경 요약
+        id: summary
+        run: |
+          node hira-codes/tools/coverage_metrics.mjs
+          python hira-codes/tools/weekly_summary.py report --pending "$RUNNER_TEMP/pending.json" --markdown "$RUNNER_TEMP/summary.md" | tee "$RUNNER_TEMP/changed.txt"
+          grep -q "CHANGED=1" "$RUNNER_TEMP/changed.txt" && echo "changed=1" >> "$GITHUB_OUTPUT" || echo "changed=0" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: 커밋
+        run: |
+          git config user.name "HIRA weekly update"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A hira-codes ':!hira-codes/tools/__pycache__'
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "Weekly HIRA code update $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && exit 0; sleep 10; done
+          exit 1
+      - name: 변경 요약 알림 (GitHub 이슈)
+        if: steps.summary.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prefix=""; [ "$BRANCH" = "main" ] || prefix="[시험 · $BRANCH] "
+          title="${prefix}심평원 코드 주간 업데이트 $(TZ=Asia/Seoul date +%F)"
+          python - "$title" "$RUNNER_TEMP/summary.md" > "$RUNNER_TEMP/issue.json" <<'PY'
+          import json, sys
+          body = open(sys.argv[2], encoding="utf8").read()
+          body += "\n실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n"
+          print(json.dumps({"title": sys.argv[1], "body": body[:60000]}, ensure_ascii=False))
+          PY
+          gh api "repos/${{ github.repository }}/issues" --input "$RUNNER_TEMP/issue.json" --jq .html_url

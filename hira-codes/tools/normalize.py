@@ -10,6 +10,9 @@ python tools/normalize.py drug fee material drg
 - 포괄수가(DRG): keep 질병군 and DRG-only items. Fee and material codes that appear only as
   별도보상·응급가산·질병군 목록 items move to data/drg-links-*.bin, keyed by code.
 
+- 새 게시물: data/pending/<group>-*.json.gz (add_fee_posts.py, add_material_posts.py,
+  add_drug_lists.py) are merged once; posts already in the sources are skipped.
+
 Each run starts from the data as published, so running it twice gives the same result.
 """
 import argparse
@@ -119,15 +122,16 @@ def mark_current(rec, cur, source, stats):
     return rec
 
 
-# ----- 행위: 새 게시물 추가분 (add_fee_posts.py) -----
-def pending(sources):
-    """Read data/pending/fee-*.json.gz and append their sources. Returns {code: (kind, name, events)}."""
+# ----- 새 게시물 추가분 (add_fee_posts.py, add_material_posts.py, add_drug_lists.py) -----
+def pending(key, sources):
+    """Read data/pending/<key>-*.json.gz and append their sources. Returns {code: (kind, name, events)}."""
     have = {m.group(1) for s in sources if (m := re.search(r"brdBltNo=(\d+)", s[2] or ""))}
     extra = {}
-    for path in sorted((DATA / "pending").glob("fee-*.json.gz")):
+    for path in sorted((DATA / "pending").glob(f"{key}-*.json.gz")):
         add = json.loads(gzip.decompress(path.read_bytes()))
-        if add["post"] in have:
-            print(f"fee: 게시물 {add['post']}은 이미 반영되어 있어 건너뜁니다.", flush=True)
+        posts = add.get("posts") or [add["post"]]
+        if all(p in have for p in posts):
+            print(f"{key}: 게시물 {', '.join(posts)}은 이미 반영되어 있어 건너뜁니다.", flush=True)
             continue
         base = len(sources)
         sources.extend(add["sources"])
@@ -136,15 +140,43 @@ def pending(sources):
             kind, name, old = extra.get(code, (rec["kind"], "", []))
             name = next((e[2] for e in reversed(events) if e[2]), name)
             extra[code] = ("검사" if "검사" in (kind, rec["kind"]) else kind, name, old + events)
-        print(f"fee: 게시물 {add['post']} 추가 - 코드 {len(add['records']):,}개", flush=True)
+        print(f"{key}: 게시물 {', '.join(posts)} 추가 - 코드 {len(add['records']):,}개", flush=True)
     return extra
 
 
-def merge(rec, extra, stats):
+LISTED = ("적용 내역", "기준일 수록", "게시자료 수록", "동일자 원문 수록")
+
+
+def same_name(a, b):
+    return SPACES.sub("", a or "").casefold() == SPACES.sub("", b or "").casefold()
+
+
+def relabel_material(rec, events, stats):
+    """A full-list row that repeats the code's last name and price adds nothing; others are changes."""
+    out = []
+    for e in sorted(events, key=lambda e: e[0]):
+        if e[1] in LISTED:
+            prior = [x for x in rec["events"] + out if x[0] <= e[0] and x[3] and not is_end(x[1])]
+            if prior:
+                last = prior[-1]
+                if last[3] == e[3] and same_name(last[2], e[2]):
+                    stats["새 게시물 중복 행 제외"] += 1
+                    continue
+                e = [e[0], "상한금액 변경" if last[3] != e[3] else "품명 기재 변경", *e[2:]]
+        out.append(e)
+    return out
+
+
+def merge(key, rec, extra, stats):
     kind, name, events = extra
+    if key == "material":
+        events = relabel_material(rec, events, stats)
     have = {json.dumps(e[:5], ensure_ascii=False) for e in rec["events"]}
     new = [e for e in events if json.dumps(e[:5], ensure_ascii=False) not in have]
     rec["events"].extend(new)
+    rec["events"].sort(key=lambda e: e[0])
+    if new and key == "drug":
+        rec["name"] = next((e[2] for e in reversed(rec["events"]) if e[2]), rec["name"])
     stats["새 게시물 이력 추가"] += len(new)
     return rec
 
@@ -204,7 +236,7 @@ def run(key):
         else:
             sources[source] = entry
     others = other_codes() if key == "drg" else None
-    extra = pending(sources) if key == "fee" else {}
+    extra = pending(key, sources) if key in ("fee", "material", "drug") else {}
     links = {}
     with tempfile.TemporaryDirectory() as tmp:
         stream = Path(tmp) / "records.jsonl.gz"
@@ -212,7 +244,7 @@ def run(key):
             def stream_records():
                 for rec in records(key):
                     if rec["code"] in extra:
-                        rec = merge(rec, extra.pop(rec["code"]), stats)
+                        rec = merge(key, rec, extra.pop(rec["code"]), stats)
                     yield rec
                 for code, (kind, name, events) in sorted(extra.items()):
                     stats["새 게시물 신규 코드"] += 1

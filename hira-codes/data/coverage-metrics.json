@@ -1,9 +1,9 @@
 {
-  "board": "notices-21095e9daecc.bin",
+  "board": "notices-5f483ce62c75.bin",
   "groups": {
     "drug": {
-      "sourceVersion": "f99f98ca4cc6f421b8827b422ce9ac7f0072f4b93b50970b88a9f521867beb4c",
-      "updatedAt": "2026-12-08T08:05:35.844Z",
+      "sourceVersion": "43029e30fad0efbb3331f1407281bb3d7e87d0f10fc14121a98c9f505de2e7ab",
+      "updatedAt": "2026-12-08T10:54:35.126Z",
       "codes": 96533,
       "events": 445153,
       "posts": 1566,
@@ -14,14 +14,14 @@
       "reviewed": 257
     },
     "fee": {
-      "sourceVersion": "3192bd9faa2c7ae821a7fe167c565a1b2ef7576e91d49e777a94e5656963354f",
-      "updatedAt": "2026-12-08T09:01:48.319Z",
+      "sourceVersion": "dc39e104361a54a9cf1530cc55168b0755356ef6dae7162625dccc9d26455622",
+      "updatedAt": "2026-12-08T10:54:35.135Z",
       "codes": 1279632,
       "events": 7709685,
-      "posts": 1374,
+      "posts": 1375,
       "latest": {
-        "posted": "2026-12-04",
-        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53252&isPopupYn=Y"
+        "posted": "2026-12-08",
+        "url": "https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53253&isPopupYn=Y"
       },
       "reviewed": 649,
       "kinds": {
