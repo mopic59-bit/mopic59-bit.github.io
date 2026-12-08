@@ -16,14 +16,12 @@ jobs:
           UA='Mozilla/5.0 (HIRA public code archive)'
           J=probe/jar
           get(){ n=$1; shift; curl -sS -L -A "$UA" -b $J -c $J -m 60 -o "probe/$n.html" -w "$n %{http_code} %{size_download} %{url_effective}\n" "$@" || echo "$n failed"; }
-          get boot 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410'
-          get room1 -X POST -e 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410' --data-urlencode tabGbn=99 --data-urlencode pageIndex=1 --data-urlencode pageUnit=50 --data-urlencode decIteTpCd=01 --data-urlencode seqListYn=N --data-urlencode searchCondition5=TXT13NOT --data-urlencode searchKeyword5=자보 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410'
-          get room2 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410&tabGbn=99&pageIndex=2&pageUnit=50'
-          get drug1 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA030014050000'
-          get drug2 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA030014050000&brdScnBltNo=4&pageIndex=1'
-          get drug3 'https://www.hira.or.kr/bbsDummyKR.do?pgmid=HIRAA030014050000&brdScnBltNo=4&brdBltNo=1712&pageIndex=1&pageIndex2=1'
-          get drug4 'https://www.hira.or.kr/bbs/bbsList.do?pgmid=HIRAA030014050000&brdScnBltNo=4'
+          get d1712 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA030014050000&brdScnBltNo=4&brdBltNo=1712&pageIndex=1&pageIndex2=1'
+          get d1713 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA030014050000&brdScnBltNo=4&brdBltNo=1713&pageIndex=1&pageIndex2=1'
+          get dlist 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA030014050000&brdScnBltNo=4&pageIndex=1&pageIndex2=1'
+          get dlist2 -X POST --data 'pgmid=HIRAA030014050000&brdScnBltNo=4&pageIndex=1' 'https://www.hira.or.kr/bbsDummy.do'
+          get v53253 'https://www.hira.or.kr/rc/drug/insuadtcrtr/bbsView.do?pgmid=HIRAA030069000400&brdScnBltNo=4&brdBltNo=53253&isPopupYn=Y'
           rm -f $J
           for f in probe/*.html; do echo "== $f"; grep -o "brdBltNo=[0-9]*\|bbsView([^)]*)\|goView([^)]*)" "$f" | sort -u | head -8; done
           git config user.name probe; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A probe && git commit -qm "probe 2" && git push -q origin HEAD:hira-weekly
+          git add -A probe && git commit -qm "probe 3" && git push -q origin HEAD:hira-weekly
