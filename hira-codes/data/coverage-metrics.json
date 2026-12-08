@@ -14,8 +14,8 @@
       "reviewed": 257
     },
     "fee": {
-      "sourceVersion": "d5c9a75985a02120f2062808fe4e286518e07d407d00b8f1230788aaf9450d81",
-      "updatedAt": "2026-12-08T08:52:59.861Z",
+      "sourceVersion": "3192bd9faa2c7ae821a7fe167c565a1b2ef7576e91d49e777a94e5656963354f",
+      "updatedAt": "2026-12-08T09:01:48.319Z",
       "codes": 1279632,
       "events": 7709685,
       "posts": 1374,
@@ -48,10 +48,10 @@
       }
     },
     "material": {
-      "sourceVersion": "8eab58718b821721a02e279605b4fd333cd6417346aa10edebc832c9b0542cb9",
-      "updatedAt": "2026-12-08T08:53:11.066Z",
+      "sourceVersion": "282adfcc349ed8d972be13738a9e94845ad7afae072666f74b675f5caf2c45aa",
+      "updatedAt": "2026-12-08T09:01:55.411Z",
       "codes": 51344,
-      "events": 735835,
+      "events": 729603,
       "posts": 1453,
       "latest": {
         "posted": "2026-12-01",
