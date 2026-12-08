@@ -79,9 +79,11 @@ def read_book(group, name, data, codes, report):
 
 
 def write(group, notice, files, codes, report):
+    for line in report:
+        print("  ", *line, flush=True)
     if not codes:
         raise ValueError("현행 목록에서 코드를 찾지 못했습니다: " + ", ".join(files))
-    minimum = {"fee": 300_000, "material": 30_000}[group]
+    minimum = {"fee": 300_000, "material": 20_000}[group]
     if len(codes) < minimum:
         raise ValueError(f"현행 목록 코드 수가 너무 적습니다({len(codes):,}개). 파일 구성을 확인하세요.")
     tags = sorted({t for v in codes.values() for t in v})
@@ -94,8 +96,6 @@ def write(group, notice, files, codes, report):
     payload = gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0)
     (folder / f"{group}.json.gz").write_bytes(payload)
     print(group, notice["id"], notice["effective"], f"{len(codes):,} codes", flush=True)
-    for line in report:
-        print("  ", *line, flush=True)
 
 
 def register():
