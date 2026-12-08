@@ -110,7 +110,8 @@ def wanted(group, name):
         return False
     if group == "fee":
         return "전체판" in n
-    return any(k in n for k in ("(급여)", "(비급여)", "(정액수가)", "급여)", "비급여"))
+    # 재료대 파일: "..._파일(급여)", "..._파일(비급여)", "..._파일(정액수가)"
+    return bool(re.search(r"파일\((급여|비급여|정액수가)\)", n))
 
 
 def fetch(group, work, asof):
