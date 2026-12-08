@@ -23,7 +23,7 @@ function official(url) {
 }
 function link(title,url){const a=node("a",title);a.href=url;a.target="_blank";a.rel="noopener";return a;}
 function hint(t){$("items").replaceChildren(node("div",t,"hint"));$("pager").replaceChildren();}
-function takeQuery(){return {text:$("q").value.trim(),kind:document.querySelector("[name=kind]:checked")?.value||"",field:$("field").value,asof:$("asof-date").value,start:$("start").value,end:$("end").value,label:$("event").value};}
+function takeQuery(){return {text:$("q").value.trim(),kind:document.querySelector("[name=kind]:checked")?.value||"",field:$("field").value,asof:$("asof-date").value,start:$("start").value,end:$("end").value,label:$("event").value,pfrom:$("pfrom").value,pto:$("pto").value,ponly:$("ponly").checked};}
 function fieldChoices(selected=""){
   const kind=takeQuery().kind,schema=kind?(FIELD_SCHEMA[kind]||[]):[...new Set(Object.values(FIELD_SCHEMA).flat())];
   $("field").replaceChildren(new Option("모든 항목",""),...schema.map(k=>new Option(k,k)));
@@ -36,7 +36,7 @@ function fieldsView(kind,code,values){
 }
 function updateUrl(q, code="") {
   const url=new URL(location.href);url.search="";
-  for(const [k,v] of Object.entries({q:q.text,kind:q.kind,field:q.field,on:q.asof,from:q.start,to:q.end,event:q.label,code}))if(v)url.searchParams.set(k,v);
+  for(const [k,v] of Object.entries({q:q.text,kind:q.kind,field:q.field,on:q.asof,from:q.start,to:q.end,event:q.label,pf:q.pfrom,pt:q.pto,po:q.ponly?"1":"",code}))if(v)url.searchParams.set(k,v);
   history.replaceState(null,"",url);
 }
 function run(resetLink=true){
@@ -44,76 +44,100 @@ function run(resetLink=true){
   if(!$("form").reportValidity())return;
   const q=takeQuery();
   if(q.start && q.end && q.end<q.start){$("end").setCustomValidity("종료일은 시작일 이후여야 합니다.");$("end").reportValidity();return;}
+  if(q.pfrom && q.pto && q.pto<q.pfrom){$("pto").setCustomValidity("연구 종료일은 시작일 이후여야 합니다.");$("pto").reportValidity();return;}
   if(resetLink){autoOpen="";updateUrl(q);}
   generation++;current=null;$("status").textContent="검색 중";hint("선택한 자료의 코드를 대조하고 있습니다.");
   worker.postMessage({type:"search",id:generation,query:q});
 }
+// 검색 결과 = 급여 기간 지도: 코드마다 급여 목록에 있던 기간을 연도 축 위 막대로 그립니다.
+function yearOf(day){return Number(String(day).slice(0,4));}
+function axisFor(rows,q){
+  const today=koreaDay();let lo=yearOf(today)-5;
+  for(const r of rows)for(const [s] of listedSpans(r[13]||[]))lo=Math.min(lo,yearOf(s));
+  if(q.pfrom)lo=Math.min(lo,yearOf(q.pfrom));
+  lo=Math.max(lo,1977);
+  const hi=Math.max(yearOf(today),q.pto?yearOf(q.pto):0)+1;
+  const t0=Date.parse(lo+"-01-01"),t1=Date.parse(hi+"-12-31");
+  const x=day=>Math.min(100,Math.max(0,(Date.parse(day)-t0)/(t1-t0)*100));
+  const step=hi-lo>30?10:hi-lo>12?5:2;
+  return {lo,hi,x,step,today};
+}
+function lane(r,axis,q){
+  const el=node("span",undefined,"lane"),records=r[13]||[];
+  if(q.pfrom||q.pto){const band=node("span",undefined,"rband");const a=axis.x(q.pfrom||axis.lo+"-01-01"),b=axis.x(q.pto||axis.today);band.style.left=a+"%";band.style.width=Math.max(.4,b-a)+"%";el.append(band);}
+  for(let y=Math.ceil(axis.lo/axis.step)*axis.step;y<=axis.hi;y+=axis.step){const g=node("span",undefined,"grid");g.style.left=axis.x(y+"-01-01")+"%";el.append(g);}
+  const now=node("span",undefined,"now");now.style.left=axis.x(axis.today)+"%";el.append(now);
+  const spans=listedSpans(records);
+  for(const [s,e,how] of spans){
+    const bar=node("span",undefined,"bar"+(e?" closed":"")+(how==="end"?" endcap":"")+(how==="absent"?" fade":""));
+    const a=axis.x(s),b=axis.x(e||axis.today);bar.style.left=a+"%";bar.style.width=Math.max(.6,b-a)+"%";
+    bar.title=s+" ~ "+(e?e+(how==="absent"?" (최근 기록, 현행 목록에 없음)":" 삭제·중지"):"현재");
+    el.append(bar);
+  }
+  for(const d of changeDays(records)){if(!spans.some(([s,e])=>d>=s&&(!e||d<=e)))continue;const t=node("span",undefined,"tick");t.style.left=axis.x(d)+"%";el.append(t);}
+  return {el,spans};
+}
+function axisRow(axis,q){
+  const row=node("div",undefined,"maprow axisrow"),track=node("span",undefined,"lane axis");
+  row.append(node("span","코드"),node("span","명칭 · 급여 기간"),track,node("span",q.kind==="행위"||q.kind==="검사"?"상대가치점수":"최근 금액·점수","pricecol"));
+  for(let y=Math.ceil(axis.lo/axis.step)*axis.step;y<=axis.hi;y+=axis.step){const t=node("span",String(y),"yr");t.style.left=axis.x(y+"-01-01")+"%";track.append(t);}
+  if(q.pfrom||q.pto){const t=node("span","연구 기간","yr rlabel");t.style.left=axis.x(q.pfrom||axis.lo+"-01-01")+"%";track.append(t);}
+  return row;
+}
 function renderResults(m) {
   pageNum=m.page;
-  $("status").textContent=fmt(m.total)+"개 코드"+(m.exact?" · 정확 일치 "+fmt(m.exact)+"개":"");
+  const query=takeQuery(), period=!!(query.pfrom||query.pto), related=m.total-m.exact;
+  $("status").textContent=fmt(m.total)+"개 코드";
+  const parts=[];
+  if(query.text)parts.push("정확 일치 "+fmt(m.exact)+"개","연관 "+fmt(related)+"개");
+  if(period&&m.period!=null)parts.push((query.ponly?"모두 ":"그중 ")+"연구 기간에 급여 목록에 있던 코드 "+fmt(m.period)+"개");
+  $("summary").textContent=parts.join(" · ");
   if(resultObserver)resultObserver.disconnect();
   summaryQueue.length=0;
-  if(!m.total){hint("해당 조건에 맞는 코드가 없습니다. 명칭 일부 또는 다른 기간으로 검색해 보세요.");return;}
-  const query=takeQuery(), filtered=!!(query.start||query.end||query.label);
-  const drugList=query.kind==="약제";
-  const firstLabel=drugList?"목록 첫 확인":"자료 첫 확인";
-  const lastLabel=drugList?"최근 변경 표기일":"최근 변경 확인일";
-  const header=node("div",undefined,"listHead drug-list-head");
-  const columns=[drugList?"약제 · 제품코드":query.kind?query.kind+" · 코드":"분류 · 코드",
-    drugList?"제품명 · 성분":"명칭 · 분류 정보",firstLabel,lastLabel];
-  columns.forEach(t=>header.append(node("span",t)));
-  $("items").replaceChildren(header);
-  let section="";
-  const related=m.total-m.exact;
+  if(!m.total){$("summary").textContent="";hint(period&&query.ponly?"연구 기간에 급여 목록에 있던 코드가 없습니다. 기간을 넓히거나 ‘이 기간에 있던 코드만’을 꺼 보세요.":"해당 조건에 맞는 코드가 없습니다. 명칭 일부나 성분명으로 검색해 보세요.");return;}
+  const filtered=!!(query.start||query.end||query.label);
+  const axis=axisFor(m.rows,query);
+  $("items").replaceChildren();
+  const legend=node("p",undefined,"maplegend");
+  legend.append(node("span","급여 목록에 있던 기간","lg lg-bar"),node("span","금액·명칭 변경","lg lg-tick"),node("span","삭제·중지","lg lg-end"),node("span","현행 목록에 없음(실제 삭제일 미상)","lg lg-fade"));
+  if(period)legend.append(node("span","연구 기간","lg lg-band"));
+  $("items").append(legend);
+  let section="", head=false;
   const pending=new WeakMap();
   resultObserver=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      if(entry.isIntersecting && pending.has(entry.target)){
-        summaryQueue.push(pending.get(entry.target));
-        resultObserver.unobserve(entry.target);
-      }
-    }
+    for(const entry of entries)if(entry.isIntersecting && pending.has(entry.target)){summaryQueue.push(pending.get(entry.target));resultObserver.unobserve(entry.target);}
     loadVisibleSummaries();
-    if(summaryQueue.length)loadVisibleSummaries();
-  },{rootMargin:"150px"});
+  },{rootMargin:"200px"});
   for(const r of m.rows){
-    const info=r[12]||{};
-    const want=info.exact?"exact":"related";
+    const info=r[12]||{}, want=info.exact?"exact":"related";
     if(query.text && want!==section){
       section=want;
       const cap=node("div",undefined,"result-section sec-"+want);
       cap.append(node("strong",want==="exact"?"정확 일치":"연관 결과"),
-        node("span",want==="exact"?fmt(m.exact)+"개 · 코드·명칭·성분코드 등이 검색어와 똑같은 항목":fmt(related)+"개 · 검색어가 명칭·성분·업체 등에 포함된 항목"));
-      $("items").append(cap);
+        node("span",want==="exact"?fmt(m.exact)+"개 · 코드나 명칭, 성분코드가 검색어와 같은 항목":fmt(related)+"개 · 검색어가 명칭·성분·업체 등에 들어 있는 항목"));
+      $("items").append(cap);head=false;
     }
-    const b=button("",()=>openHistory(r),"hit drug-hit");
-    const id=node("span",r[0],"mono"),product=node("span",undefined,"drug-hit-product");
-    if(!query.kind)id.prepend(node("small",r[2],"result-kind"));
-    product.append(node("strong",r[1]));
-    if(info.status){
-      const st=info.status, badge=node("span",STATUS_TEXT[st.state],"state-badge state-"+st.state);
-      badge.title=st.state==="absent"?"최신 전체 목록에 없음 · 실제 삭제일은 원문 확인":st.since?"기준 기록 "+st.since:"";
-      product.append(badge);
-      if(st.planned)product.append(node("span","예정 "+st.planned[0]+" "+unifiedLabel(st.planned[1]),"state-badge state-planned"));
-    }
+    if(!head){$("items").append(axisRow(axis,query));head=true;}
+    const b=button("",()=>openHistory(r),"maprow hit");
+    const st=info.status||{state:"none"};
+    const code=node("span",undefined,"mcode");code.append(node("b",r[0]));if(!query.kind)code.append(node("small",r[2]));
+    const name=node("span",undefined,"mname");
+    const top=node("span",undefined,"mtop");top.append(node("span",STATUS_TEXT[st.state],"pill pill-"+st.state),node("strong",r[1]));
+    name.append(top);
     const v=r[9];
-    if(v){
-      const info=r[2]==="약제"?[v[2],v[3],v[1]]:r[2]==="치료재료"?[v[1],v[2]]:[v[1],v[3]];
-      const subtitle=info.filter(Boolean).join(" · ");if(subtitle)product.append(node("small",subtitle));
-    }
-    function dateCell(label,value){
-      const cell=node("span",undefined,"drug-hit-date");
-      const text=node("span",value);cell.append(node("small",label),text);b.append(cell);return text;
-    }
-    b.append(id,product);
-    dateCell(firstLabel,r[11]?.first||"확인 필요");
-    const last=dateCell(lastLabel,r[11]?.latest||"상세 확인");
-    if(r[3]!=="drug"){
-      last.textContent="자료 비교 중";
-      pending.set(b,{r,last});
-      resultObserver.observe(b);
-    }
-    if(filtered)product.append(node("small","검색 조건 일치　"+r[6]+" · "+r[7],"drug-match"));
+    if(v){const sub=(r[2]==="약제"?[v[2],v[3]]:r[2]==="치료재료"?[v[1],v[2]]:[v[1],v[3]]).filter(Boolean).join(" · ");if(sub)name.append(node("small",sub,"msub"));}
+    const {el,spans}=lane(r,axis,query);
+    const changes=changeDays(r[13]||[]).length;
+    const first=spans[0]?.[0]||r[11]?.first||"", lastSpan=spans.at(-1);
+    const range=first?first+" ~ "+(lastSpan?.[1]?lastSpan[1]+(lastSpan[2]==="absent"?"(최근 기록)":""):"현재"):"수록 기록 확인 필요";
+    const meta=node("small",range+(changes?" · 변경 "+changes+"회":""),"mrange");
+    if(period){const inside=listedDuring(spans,query.pfrom,query.pto);meta.append(node("em",inside?"연구 기간에 수록":"연구 기간에 없음",inside?"pin":"pout"));}
+    name.append(meta);
+    if(st.planned)name.append(node("small","예정 "+st.planned[0]+" "+unifiedLabel(st.planned[1]),"mplan"));
+    if(filtered)name.append(node("small","검색 조건 일치 "+r[6]+" · "+r[7],"mplan"));
+    const price=node("span",undefined,"mprice"),amount=node("b","…"),since=node("small","");price.append(amount,since);
+    b.append(code,name,el,price);
+    pending.set(b,{r,amount,since});resultObserver.observe(b);
     $("items").append(b);
   }
   const max=Math.ceil(m.total/25), goto=p=>worker.postMessage({type:"page",id:generation,page:p});
@@ -122,6 +146,28 @@ function renderResults(m) {
   const download=(label,format)=>{const b=button(label,()=>{b.disabled=true;b.textContent="파일 준비 중";worker.postMessage({type:"export",id:generation,format});},"textbtn export");b.dataset.format=format;b.dataset.label=label;return b;};
   $("pager").replaceChildren(prev,node("span",fmt(pageNum)+" / "+fmt(max)),next,download("엑셀로 받기","xlsx"),download("CSV로 받기","csv"));
   if(autoOpen){const hit=m.rows.find(r=>r[0]===autoOpen);autoOpen="";if(hit)openHistory(hit);}
+}
+// 금액 문자열에서 그래프용 숫자 하나: 약제·재료는 상한금액, 행위는 첫 번째 '원' 금액(없으면 점수)
+const isFee=kind=>kind==="행위"||kind==="검사";
+function priceNumber(v,kind){
+  const s=String(v??"").trim();if(!s)return null;
+  if(isFee(kind)){const rv=s.match(/상대가치\s*([\d,]+(?:\.\d+)?)\s*점/);return rv?Number(rv[1].replaceAll(",","")):null;}
+  if(/^\d+(\.\d+)?$/.test(s))return Number(s);
+  const won=s.match(/(\d[\d,]*(?:\.\d+)?)\s*원/);return won?Number(won[1].replaceAll(",","")):null;
+}
+function priceLabel(n,kind){return n.toLocaleString("ko-KR",{maximumFractionDigits:2})+(isFee(kind)?"점":"원");}
+function clinicPrice(v){const m=String(v??"").match(/(?:의원단가|적용단가)\s*([\d,]+)\s*원/);return m?Number(m[1].replaceAll(",","")).toLocaleString("ko-KR")+"원":"";}
+function isClosed(e){return /삭제|급여중지|급여정지|목록 제외/.test(e[1])||/급여구분\s+(?:삭제|중지|급여정지)/.test(e[4]||"");}
+function priceSeries(events,kind){
+  const today=koreaDay(),out=[];
+  for(const e of events){
+    if(e[0]>today||/예정/.test(e[1])||e[1]==="현행 목록 제외 확인"||isClosed(e))continue;
+    const n=priceNumber(e[3],kind);if(n==null)continue;
+    if(out.length&&out.at(-1)[0]===e[0]){out.at(-1)[1]=n;out.at(-1)[2]=e;continue;}
+    if(out.length&&out.at(-1)[1]===n)continue;
+    out.push([e[0],n,e]);
+  }
+  return out;
 }
 const sourcesCache={};
 let resultObserver, runningSummaries=0;
@@ -149,23 +195,20 @@ async function loadVisibleSummaries(){
   runningSummaries++;
   try{
     while(summaryQueue.length){
-      const {r,last}=summaryQueue.shift();
-      if(!last.isConnected)continue;
+      const {r,amount,since}=summaryQueue.shift();
+      if(!amount.isConnected)continue;
       const key=[koreaDay(),r[3],r[0]].join("/");
       try{
-        let text=dateCache.get(key);
-        if(!text){
-          const {events,sources}=await historyRecords(r);
-          if(!last.isConnected)continue;
-          const history=buildScheduleHistory(events,r[10]||[],r[2],sources,koreaDay());
-          text=history.days.filter(day=>day.changed).at(-1)?.date||"확인된 변경 없음";
-          dateCache.set(key,text);
+        let s=dateCache.get(key);
+        if(!s){
+          const {events}=await historyRecords(r);
+          const series=priceSeries(events,r[2]),last=series.at(-1);
+          s=last?[priceLabel(last[1],r[2]),last[0]+"부터"]:["–","금액 기재 없음"];
+          dateCache.set(key,s);
           if(dateCache.size>250)dateCache.delete(dateCache.keys().next().value);
         }
-        last.textContent=text;
-      }catch{
-        last.textContent=r[11]?.latest?r[11].latest+" (원문 표기)":"상세 확인";
-      }
+        amount.textContent=s[0];since.textContent=s[1];
+      }catch{amount.textContent="–";since.textContent="상세에서 확인";}
     }
   }finally{runningSummaries--;}
 }
@@ -246,68 +289,138 @@ function amountText(kind,value){
   if(/^\d+(\.\d+)?$/.test(v))return Number(v).toLocaleString("ko-KR")+"원";
   return v.split(/\s+·\s+/).slice(0,3).map(t=>t.replace(/(\d+(?:\.\d+)?)(원|점)/g,(_,n,u)=>Number(n).toLocaleString("ko-KR",{maximumFractionDigits:2})+u)).join(" · ");
 }
-// 코드 하나의 현재 상태를 한눈에: 상태 · 현재 명칭 · 현재 금액 · 근거 게시물 · 예정 변경 · DRG 연결
-async function statusCard(r,events,sources){
-  const today=koreaDay(), st=codeStatus(events.map(e=>[e[0],e[1]]),today);
-  const past=events.filter(e=>e[0]<=today && !/예정/.test(e[1]) && e[1]!=="현행 목록 제외 확인");
-  const named=[...past].reverse().find(e=>e[2]);
-  const priced=[...past].reverse().find(e=>e[3]!==""&&e[3]!=null&&scheduleLabel(e[1])!=="end");
-  const card=node("section",undefined,"status-card state-"+st.state);
-  const top=node("div",undefined,"status-top");
-  top.append(node("span",STATUS_TEXT[st.state],"state-badge state-"+st.state));
-  const when={listed:"마지막 기록 "+st.since,ended:st.since+" 삭제·중지",absent:"최신 전체 목록 기준 · 실제 삭제일은 원문 확인",none:"아직 시행 전"}[st.state];
-  if(when)top.append(node("small",when));
-  card.append(top);
-  const dl=node("dl",undefined,"status-grid");
-  const item=(k,v)=>{if(!v)return;const d=node("div");d.append(node("dt",k),node("dd",v));dl.append(d);};
-  item("최근 명칭",named?.[2]);
-  item(r[2]==="약제"||r[2]==="치료재료"?"상한금액":"금액·점수",priced?amountText(r[2],priced[3])+" ("+priced[0]+")":"");
-  item("처음 확인",st.first);
-  if(st.planned)item("시행 예정",st.planned[0]+" · "+unifiedLabel(st.planned[1])+(st.planned[1]!==unifiedLabel(st.planned[1])?" ("+st.planned[1]+")":""));
-  card.append(dl);
-  const basis=[...events].reverse().find(e=>e[0]<=today);
-  const src=basis&&sources[basis[5]], url=official(src?.[2]);
-  if(url){const p=node("p",undefined,"status-source");p.append("근거 ",link([src[0],src[1]].filter(Boolean).join(" · "),url));card.append(p);}
-  if(r[2]!=="약제" && r[3]!=="drg"){
-    const links=await drgLinksFor(r[0]).catch(()=>null);
-    if(links?.length){
-      const p=node("p",undefined,"status-drg");
-      p.append(node("strong","포괄수가(DRG) "),links.map(([kind,start,seen,end])=>kind+" "+start+"부터"+(end?" "+end+" 종료":seen>start?" (최근 기록 "+seen+")":"")).join(" · "));
-      card.append(p);
+const SVGNS="http://www.w3.org/2000/svg";
+function svg(tag,attrs,text){const e=document.createElementNS(SVGNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!=null)e.textContent=text;return e;}
+function priceChart(series,spans,q,kind){
+  const W=680,H=200,L=78,R=12,T=14,B=26,today=koreaDay();
+  const start=spans[0]?.[0]&&spans[0][0]<series[0][0]?spans[0][0]:series[0][0];
+  const lastSpan=spans.at(-1),end=lastSpan?.[1]||today;
+  const t0=Date.parse(start),t1=Math.max(Date.parse(end),t0+86400000*180);
+  const vals=series.map(s=>s[1]);let lo=Math.min(...vals),hi=Math.max(...vals);
+  if(lo===hi){lo=lo*.8;hi=hi*1.2||1;}else{const pad=(hi-lo)*.15;lo=Math.max(0,lo-pad);hi+=pad;}
+  const x=d=>L+(Math.min(Math.max(Date.parse(d),t0),t1)-t0)/(t1-t0)*(W-L-R), y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  const el=svg("svg",{viewBox:`0 0 ${W} ${H}`,class:"pchart",role:"img","aria-label":"금액 변화 그래프"});
+  if(q.pfrom||q.pto){const a=x(q.pfrom||start),b=x(q.pto||today);el.append(svg("rect",{x:a,y:T-6,width:Math.max(2,b-a),height:H-T-B+6,class:"pband"}));
+    el.append(svg("text",{x:a+4,y:T+4,class:"pbandt"},"연구 기간"));}
+  const y0=new Date(t0).getFullYear(),y1=new Date(t1).getFullYear(),step=y1-y0>20?5:y1-y0>8?2:1;
+  for(let yr=Math.ceil(y0/step)*step;yr<=y1;yr+=step){const xx=x(yr+"-01-01");if(xx<L)continue;el.append(svg("line",{x1:xx,x2:xx,y1:T,y2:H-B,class:"pgrid"}),svg("text",{x:xx,y:H-8,class:"pyr"},String(yr)));}
+  const unit=isFee(kind)?"점":"원";
+  for(const v of [hi,lo]){const yy=y(v);el.append(svg("line",{x1:L,x2:W-R,y1:yy,y2:yy,class:"pgrid"}),svg("text",{x:L-6,y:yy+4,class:"pval"},v.toLocaleString("ko-KR",{maximumFractionDigits:isFee(kind)?1:0})+unit));}
+  let d="";series.forEach(([day,v],i)=>{const xx=x(day),yy=y(v);d+=i?` H${xx} V${yy}`:`M${xx} ${yy}`;});
+  const tail=x(end);d+=` H${tail}`;
+  el.append(svg("path",{d,class:"pline"+(lastSpan?.[1]?" pended":"")}));
+  series.forEach(([day,v],i)=>{const c=svg("circle",{cx:x(day),cy:y(v),r:i?3.5:3,class:i?"pdot":"pdot first"});c.append(svg("title",{},day+" · "+v.toLocaleString("ko-KR")+unit));el.append(c);});
+  if(lastSpan?.[1])el.append(svg("line",{x1:tail,x2:tail,y1:y(series.at(-1)[1])-9,y2:y(series.at(-1)[1])+9,class:lastSpan[2]==="end"?"pend":"pfade"}));
+  return el;
+}
+function changeRows(events,spans,kind){
+  const today=koreaDay(),rows=[];let prevPrice=null,prevName="";
+  const sameDay=new Map();for(const e of events){if(!sameDay.has(e[0]))sameDay.set(e[0],new Set());if(e[2])sameDay.get(e[0]).add(e[2]);}
+  const price=v=>priceLabel(priceNumber(v,kind),kind);
+  for(const e of events){
+    if(e[0]>today||/예정/.test(e[1]))continue;
+    if(e[1]==="현행 목록 제외 확인"){rows.push([e[0],"현행 목록에 없음","",""]);continue;}
+    if(isClosed(e)){rows.push([e[0],unifiedLabel(e[1]),"",""]);prevPrice=null;continue;}
+    const n=priceNumber(e[3],kind);
+    if(prevPrice==null&&!prevName){rows.push([e[0],"처음 수록","",n!=null?price(e[3]):e[2]]);}
+    else{
+      if(n!=null&&prevPrice!=null&&n!==prevPrice[0])rows.push([e[0],isFee(kind)?"점수 변경":"금액 변경",prevPrice[1],price(e[3])]);
+      else if(n!=null&&prevPrice==null)rows.push([e[0],unifiedLabel(e[1]),"",price(e[3])]);
+      if(e[2]&&prevName&&e[2]!==prevName&&!sameDay.get(e[0]).has(prevName))rows.push([e[0],"명칭 변경",prevName,e[2]]);
     }
+    if(n!=null)prevPrice=[n,price(e[3])];
+    if(e[2])prevName=e[2];
   }
-  return card;
+  return rows.reverse();
+}
+function changeList(rows){
+  const wrap=node("div",undefined,"clist");
+  const line=([day,label,before,after])=>{const li=node("li");li.append(node("span",day,"cday"),node("span",label,"clabel c-"+label.replace(/[·\s]/g,"")));
+    const v=node("span",undefined,"cval");if(before){v.append(node("s",before),node("span"," → ","arrow"));}v.append(node("b",after));li.append(v);return li;};
+  const ul=node("ul");rows.slice(0,8).forEach(r=>ul.append(line(r)));wrap.append(ul);
+  if(rows.length>8){const more=node("details");more.append(node("summary","이전 기록 "+fmt(rows.length-8)+"건 더 보기"));const ul2=node("ul");rows.slice(8).forEach(r=>ul2.append(line(r)));more.append(ul2);wrap.append(more);}
+  return wrap;
+}
+function searchFor(text,kind,field=""){
+  $("history").close();$("q").value=text;const radio=document.querySelector('[name=kind][value="'+kind+'"]');if(radio)radio.checked=true;fieldChoices(field);$("field").value=field;
+  if(field)document.querySelector(".more").open=true;run();$("resultTitle").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function dossier(r,events,sources,q){
+  const today=koreaDay(),st=codeStatus(events.map(e=>[e[0],e[1]]),today),spans=listedSpans(events.map(e=>[e[0],e[1]]));
+  const series=priceSeries(events,r[2]),last=series.at(-1),frag=document.createDocumentFragment();
+  const top=node("div",undefined,"dtop");
+  top.append(node("span",STATUS_TEXT[st.state],"pill pill-"+st.state));
+  const when={listed:"마지막 기록 "+st.since,ended:st.since+"부터 삭제·중지",absent:"최신 전체 목록에 없음 · 실제 삭제일은 원문 확인",none:"아직 시행 전"}[st.state];
+  if(when)top.append(node("small",when));
+  if(st.planned)top.append(node("span","예정 "+st.planned[0]+" "+unifiedLabel(st.planned[1]),"pill pill-planned"));
+  frag.append(top);
+  const facts=node("dl",undefined,"facts");
+  const fact=(k,v,s)=>{const d=node("div");d.append(node("dt",k),node("dd",v||"–"));if(s)d.append(node("small",s));facts.append(d);};
+  const money=r[2]==="약제"||r[2]==="치료재료";
+  const latest=[...events].reverse().find(e=>e[0]<=today&&!/예정/.test(e[1])&&!isClosed(e)&&priceNumber(e[3],r[2])!=null);
+  if(isFee(r[2]))fact("상대가치점수",last?priceLabel(last[1],r[2]):"",latest?(clinicPrice(latest[3])?"의원단가 "+clinicPrice(latest[3])+" · ":"")+latest[0]+" 기준":"원자료에 점수 없음");
+  else fact(money?"상한금액":"금액",last?priceLabel(last[1],r[2]):"",latest?latest[0]+" 기준":"원자료에 금액 없음");
+  fact("처음 수록",spans[0]?.[0]||st.first,spans.length>1?"수록 기간 "+spans.length+"번":"");
+  fact(isFee(r[2])?"점수 변경":"금액 변경",series.length?fmt(Math.max(0,series.length-1))+"회":"–",series.length>1?"최초 "+priceLabel(series[0][1],r[2]):"");
+  if(q.pfrom||q.pto){
+    const inside=listedDuring(spans,q.pfrom,q.pto),inPeriod=series.filter(([d],i)=>{const next=series[i+1]?.[0];return (!q.pto||d<=q.pto)&&(!q.pfrom||!next||next>q.pfrom);});
+    fact("연구 기간",inside?"수록":"목록에 없음",(q.pfrom||"처음")+" ~ "+(q.pto||"현재")+(inside&&inPeriod.length>1?(isFee(r[2])?" · 점수 ":" · 금액 ")+inPeriod.length+"가지":""));
+  }else{const ch=changeDays(events.map(e=>[e[0],e[1]])).filter(d=>d<=today).at(-1);fact("최근 변경",ch||"",ch?"":"변경 기록 없음");}
+  frag.append(facts);
+  if(series.length){
+    const box=node("section",undefined,"dsec");box.append(node("h3",money?"상한금액 변화":isFee(r[2])?"상대가치점수 변화":"금액 변화"));
+    box.append(priceChart(series,spans,q,r[2]));frag.append(box);
+  }
+  const rows=changeRows(events,spans,r[2]);
+  if(rows.length){const box=node("section",undefined,"dsec");box.append(node("h3","무엇이 바뀌었나"),changeList(rows));frag.append(box);}
+  const kin=node("section",undefined,"dsec kin");kin.append(node("h3","연결된 코드"));
+  const grid=node("div",undefined,"kingrid");
+  const v=r[9]||[];
+  if(r[2]==="약제"&&v[1])grid.append(button("",()=>searchFor(v[1],"약제","주성분코드"),"kinbox"),button("",()=>searchFor(String(v[2]||r[1]).split(/[\s(]/)[0],"약제","성분명"),"kinbox"));
+  if(grid.children.length){
+    grid.children[0].append(node("b","같은 주성분코드 제품"),node("small",v[1]+" · 함량·제형이 같은 다른 회사 제품"));
+    if(grid.children[1])grid.children[1].append(node("b","같은 성분 전체"),node("small",String(v[2]||r[1]).split(/[\s(]/)[0]+" · 다른 함량·제형·회사 포함"));
+  }
+  if(r[2]!=="약제"&&r[3]!=="drg"){
+    const links=await drgLinksFor(r[0]).catch(()=>null);
+    for(const [kind,start,seen,end] of links||[]){const d=node("div",undefined,"kinbox static");d.append(node("b","포괄수가 "+kind),node("small",start+"부터"+(end?" "+end+" 종료":seen>start?" · 최근 기록 "+seen:"")));grid.append(d);}
+  }
+  if(r[2]==="치료재료"&&v[2]){const b=button("",()=>searchFor(v[2],"치료재료","중분류코드"),"kinbox");b.append(node("b","같은 중분류 재료"),node("small",[v[2],v[1]].filter(Boolean).join(" · ")));grid.append(b);}
+  if((r[2]==="행위"||r[2]==="검사")&&v[1]){const b=button("",()=>searchFor(v[1],r[2],"분류번호"),"kinbox");b.append(node("b","같은 분류번호 코드"),node("small",v[1]));grid.append(b);}
+  if(grid.children.length){kin.append(grid);frag.append(kin);}
+  const basis=[...events].reverse().find(e=>e[0]<=today),src=basis&&sources[basis[5]],url=official(src?.[2]);
+  if(url){const p=node("p",undefined,"dsource");p.append("최근 근거 ",link([src[0],src[1]].filter(Boolean).join(" · "),url));frag.append(p);}
+  return frag;
 }
 async function openHistory(r){
-  const token=++openToken;current=r;$("itemCode").textContent=r[2]+"　"+r[0];$("itemName").textContent=r[1];
-  $("hstatus").textContent="이력 불러오는 중";$("timeline").replaceChildren();$("share").textContent="이력 링크 복사";
-  $("history").classList.add("drug-dialog");
+  const token=++openToken;current=r;
+  $("itemKind").textContent=r[2];$("itemCode").textContent=r[0];$("itemName").textContent=r[1];
+  const v=r[9];$("hstatus").textContent=v?(r[2]==="약제"?[v[2],v[3]]:r[2]==="치료재료"?[v[1],v[2]]:[v[1],v[3]]).filter(Boolean).join(" · "):"";
+  $("timeline").replaceChildren(node("p","이력 불러오는 중","hint"));$("share").textContent="링크 복사";
   if(!$("history").open)$("history").showModal();
   $("history").scrollTop=0;
   const g=meta[r[3]];
   try {
     const {events,sources}=await historyRecords(r);
     if(token!==openToken)return;
-    const q=takeQuery();
-    const isDrug=g.key==="drug";
-    const card=await statusCard(r,events,sources);
+    const q=takeQuery(),isDrug=g.key==="drug";
+    const body=await dossier(r,events,sources,q);
     if(token!==openToken)return;
-    $("timeline").replaceChildren(card,renderCodeHistory(events,r,sources,q));
-    $("hstatus").textContent=r[2]+" 이력 · 원자료 기록 "+fmt(events.length)+"건";
-    const raw=node("details",undefined,"drug-originals");
-    raw.append(node("summary",isDrug?"원자료 기록·제품 정보·첨부파일 보기":"원자료 기록·분류 정보·첨부파일 보기"));
+    $("timeline").replaceChildren(body);
+    const full=node("details",undefined,"dmore");full.append(node("summary","일자별 전체 이력"));
+    full.ontoggle=()=>{if(full.open&&full.children.length<2)full.append(renderCodeHistory(events,r,sources,q));};
+    const raw=node("details",undefined,"dmore");
+    raw.append(node("summary",(isDrug?"원자료 기록·제품 정보·첨부파일":"원자료 기록·분류 정보·첨부파일")+" ("+fmt(events.length)+"건)"));
     const contents=node("div");raw.append(contents);
     let loading=false;
     raw.ontoggle=async()=>{
       if(!raw.open || loading)return;
       loading=true;contents.textContent="원자료 불러오는 중";
-      try{
-        const frag=await originalRecords(r,events,sources,q,isDrug);
-        if(token===openToken)contents.replaceChildren(frag);
-      }catch(error){loading=false;contents.textContent=error.message;}
+      try{const frag=await originalRecords(r,events,sources,q,isDrug);if(token===openToken)contents.replaceChildren(frag);}
+      catch(error){loading=false;contents.textContent=error.message;}
     };
-    $("timeline").append(raw);
-  }catch(e){if(token===openToken)$("hstatus").textContent=e.message;}
+    $("timeline").append(full,raw);
+  }catch(e){if(token===openToken)$("timeline").replaceChildren(node("p",e.message,"hint"));}
 }
 async function copyLink(){
   if(!current)return;
@@ -429,7 +542,7 @@ async function showCoverageMetrics(groups) {
 }
 
 let glanceData=null;
-function tryExample(word,kind){$("q").value=word;const r=document.querySelector('[name=kind][value="'+kind+'"]');if(r)r.checked=true;fieldChoices();run();$("resultTitle").scrollIntoView({behavior:"smooth",block:"start"});}
+function tryExample(word,kind,pf="",pt=""){$("q").value=word;$("pfrom").value=pf;$("pto").value=pt;const r=document.querySelector('[name=kind][value="'+kind+'"]');if(r)r.checked=true;fieldChoices();run();$("resultTitle").scrollIntoView({behavior:"smooth",block:"start"});}
 function idle(){
   const box=node("div","","idle");
   if(glanceData){
@@ -442,11 +555,11 @@ function idle(){
     box.append(node("h3","분류별 현황"),cards);
   }
   const feats=node("div","","feats");
-  for(const [title,text,word,kind] of [
-    ["정확 일치와 연관 결과를 나눠 보여 줍니다","입력한 코드·명칭과 똑같은 항목을 맨 위에, 이름이 비슷하거나 같은 분류인 항목은 아래에 따로 묶습니다.","12200","행위"],
-    ["코드마다 현재 상태와 변경 이력을 한 번에","현재 수록·현행 목록에 없음·삭제·시행 예정을 배지로 표시하고, 누르면 최근 금액과 변경 이력이 열립니다.","645302132","약제"],
-    ["기준일 검색과 엑셀 받기","‘기준일’에 날짜를 넣으면 그날 급여 목록에 있던 코드만 남습니다. 결과는 엑셀·CSV로 받을 수 있습니다.","카테터","치료재료"]]){
-    const f=node("div","","feat");f.append(node("h4",title),node("p",text),button("예시 보기: "+word,()=>tryExample(word,kind),"textbtn"));feats.append(f);
+  for(const [title,text,word,kind,pf,pt] of [
+    ["코드마다 급여 기간을 막대로","급여 목록에 있던 기간이 연도 축 위 막대로, 금액·명칭이 바뀐 때는 파란 눈금으로 보입니다. 정확 일치와 연관 결과는 나눠서 묶습니다.","rituximab","약제"],
+    ["연구 기간을 겹쳐 보기","연구 기간을 넣으면 그 구간이 음영으로 표시되고, 기간 안에 목록에 있던 코드 수를 알려 줍니다. 그 코드만 남길 수도 있습니다.","카테터","치료재료","2018-01-01","2022-12-31"],
+    ["코드를 누르면 한 장으로","상태, 현재 금액·점수, 금액 변화 그래프, ‘이전 → 새’ 변경 목록, 같은 성분·분류 코드가 한 화면에 열립니다.","Q2861","행위"]]){
+    const f=node("div","","feat");f.append(node("h4",title),node("p",text),button("예시 보기: "+word+(pf?" · "+pf.slice(0,4)+"~"+pt.slice(0,4)+"년":""),()=>tryExample(word,kind,pf,pt),"textbtn"));feats.append(f);
   }
   box.append(node("h3","검색하면 이렇게 보입니다"),feats);
   $("items").replaceChildren(box);$("pager").replaceChildren();
@@ -511,8 +624,9 @@ async function init(){
   $("types").addEventListener("change",()=>{fieldChoices($("field").value);if(worker)run();});
   $("field").addEventListener("change",()=>{if(worker&&$("q").value.trim())run();});
   $("form").addEventListener("reset",()=>setTimeout(()=>fieldChoices(),0));
-  $("form").onsubmit=e=>{e.preventDefault();run();};$("end").oninput=$("start").oninput=()=>$("end").setCustomValidity("");
-  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("asof-date").value=$("start").value=$("end").value=$("event").value="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());idle();$("status").textContent="검색 대기";$("q").focus();};
+  $("form").onsubmit=e=>{e.preventDefault();run();};$("end").oninput=$("start").oninput=()=>$("end").setCustomValidity("");$("pto").oninput=$("pfrom").oninput=()=>$("pto").setCustomValidity("");
+  $("ponly").onchange=()=>{if(worker&&($("pfrom").value||$("pto").value))run();};
+  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("asof-date").value=$("start").value=$("end").value=$("event").value=$("pfrom").value=$("pto").value="";$("ponly").checked=false;$("summary").textContent="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());idle();$("status").textContent="검색 대기";$("q").focus();};
   $("close").onclick=()=>$("history").close();$("history").onclose=()=>{openToken++;current=null;};$("share").onclick=copyLink;$("board").ontoggle=showBoard;
   for(const [word,kind] of [["rituximab","약제"],["골수","검사"],["Q2861","행위"],["카테터","치료재료"],["G08100","포괄수가(DRG)"]])$("examples").append(button(word,()=>{$("q").value=word;document.querySelector('[name=kind][value="'+kind+'"]').checked=true;fieldChoices();run();}));
   try{
@@ -528,7 +642,7 @@ async function init(){
     $("event").append(details);
     const ul=node("ul");coverage.notes.forEach(t=>ul.append(node("li",t)));$("notes").replaceChildren(ul);
     if(coverage.edition==="quick"){const progress=node("p");progress.append("현재 우선 공개판입니다. ",link("전체 기간 자료 수집 진행 상황","https://github.com/mopic59-bit/mopic59-bit.github.io/actions/workflows/hira-public-build.yml"));$("notes").prepend(progress);}
-    worker=new Worker("search.js?v=code-history-3");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
+    worker=new Worker("search.js?v=map-1");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
       if(m.type==="progress")$("status").textContent="검색 중 "+Math.round(m.completed/m.total*100)+"%";
       if(m.type==="results")renderResults(m);
       if(m.type==="file"){const url=URL.createObjectURL(m.blob),a=node("a");a.href=url;a.download="HIRA_코드검색_"+koreaDay()+"."+m.format;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -537,7 +651,7 @@ async function init(){
     worker.onerror=()=>{hint("검색 프로그램을 시작할 수 없습니다. 페이지를 새로 고쳐 주세요.");$("status").textContent="검색 오류";};
     worker.postMessage({type:"init",meta});
     if($("board").open)showBoard();
-    $("q").value=p.get("q")||p.get("code")||"";$("asof-date").value=p.get("on")||"";$("start").value=p.get("from")||"";$("end").value=p.get("to")||"";$("event").value=p.get("event")||"";autoOpen=p.get("code")||"";
+    $("q").value=p.get("q")||p.get("code")||"";$("asof-date").value=p.get("on")||"";$("start").value=p.get("from")||"";$("end").value=p.get("to")||"";$("event").value=p.get("event")||"";$("pfrom").value=p.get("pf")||"";$("pto").value=p.get("pt")||"";$("ponly").checked=p.get("po")==="1";if(["field","on","from","to","event"].some(k=>p.get(k)))document.querySelector(".more").open=true;autoOpen=p.get("code")||"";
     if([...p].length)run(false);else{$("status").textContent="검색 대기";idle();}
   }catch(e){$("status").textContent="자료 로드 오류";hint(e.message);}
 }

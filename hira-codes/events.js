@@ -86,3 +86,39 @@ function codeStatus(records, day) {
   return {state, first, since: last, planned};
 }
 const STATUS_TEXT = {listed: "현재 수록", ended: "삭제·중지", absent: "현행 목록에 없음", none: "시행 전"};
+
+// 급여 목록에 있던 기간: [[시작일, 끝난 날 또는 "", 끝난 방식("end"|"absent"|"")], ...]
+// '현행 목록 제외 확인'은 실제 삭제일을 모르므로 마지막 수록 기록에서 끝난 것으로 그립니다.
+function listedSpans(records) {
+  const sorted = [...records].sort((a, b) => a[0].localeCompare(b[0]));
+  const spans = [];
+  let open = null, lastSeen = "";
+  for (const [day, label] of sorted) {
+    if (/예정/.test(label)) continue;
+    if (label === "현행 목록 제외 확인") {
+      if (open) { open[1] = lastSeen || day; open[2] = "absent"; spans.push(open); open = null; }
+      continue;
+    }
+    const type = scheduleLabel(label);
+    if (type === "reference") continue;
+    if (type === "end") {
+      if (open) { open[1] = day; open[2] = "end"; spans.push(open); open = null; }
+      continue;
+    }
+    if (!open) open = [day, "", ""];
+    lastSeen = day;
+  }
+  if (open) spans.push(open);
+  return spans;
+}
+function listedDuring(spans, from, to) {
+  return spans.some(([s, e]) => (!to || s <= to) && (!from || !e || e >= from));
+}
+function changeDays(records) {
+  const out = new Set();
+  for (const [day, label] of records) {
+    const u = unifiedLabel(label);
+    if (u === "금액 변경" || u === "명칭·내용 변경" || u === "변경") out.add(day);
+  }
+  return [...out].sort();
+}
