@@ -97,8 +97,8 @@
 /* 3단계: 정확/연관 구분, 상태 배지, 상태 카드, 관련 사이트 */
 .result-section{display:flex;gap:.7rem;align-items:baseline;padding:.75rem .7rem .45rem;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--muted)}
 .result-section strong{font-size:.95rem;color:var(--navy)}
-.result-section.exact{background:#eaf5f4}.result-section.exact strong{color:#00575b}
-.result-section.related{margin-top:.9rem}
+.result-section.sec-exact{background:#eaf5f4}.result-section.sec-exact strong{color:#00575b}
+.result-section.sec-related{margin-top:.9rem}
 .state-badge{display:inline-block;margin:.25rem .35rem 0 0;font-size:.76rem;font-weight:650;border-radius:4px;padding:.08rem .45rem;line-height:1.5}
 .state-listed .state-badge.state-listed,.state-badge.state-listed{color:#0b5d3b;background:#e1f3ea}
 .state-badge.state-ended{color:#8a2630;background:#fbe9ea}

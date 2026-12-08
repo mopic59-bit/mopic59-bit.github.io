@@ -81,7 +81,7 @@ function renderResults(m) {
     const want=info.exact?"exact":"related";
     if(query.text && want!==section){
       section=want;
-      const cap=node("div",undefined,"result-section "+want);
+      const cap=node("div",undefined,"result-section sec-"+want);
       cap.append(node("strong",want==="exact"?"정확 일치":"연관 결과"),
         node("span",want==="exact"?fmt(m.exact)+"개 · 코드·명칭·성분코드 등이 검색어와 똑같은 항목":fmt(related)+"개 · 검색어가 명칭·성분·업체 등에 포함된 항목"));
       $("items").append(cap);
