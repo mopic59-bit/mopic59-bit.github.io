@@ -277,7 +277,7 @@
   "sidebar.newsFilters": { "ko": "매체·연도 필터", "en": "Source & year filters" },
   "sidebar.personalNews": { "ko": "개인 뉴스", "en": "Personal news" },
   "sidebar.skip": { "ko": "본문으로 바로가기", "en": "Skip to content" },
-  "home.title": { "ko": "소아혈액종양<br>진료와 연구", "en": "Pediatric Hematology &amp; Oncology<br>Care and Research" },
+  "home.title": { "ko": "소아혈액종양 진료와 연구", "en": "Pediatric Hematology &amp; Oncology Care and Research" },
   "home.aboutBtn": { "ko": "소개 보기", "en": "About" },
   "home.today": { "ko": "오늘의 업데이트", "en": "Today's update" },
   "home.todayPapers": { "ko": "새 문헌", "en": "new papers" },
