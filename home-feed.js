@@ -19,11 +19,12 @@
     document.getElementById('today-papers').textContent = P.length;
     document.getElementById('today-news').textContent = N.length;
     var list = document.getElementById('today-list'); list.replaceChildren();
-    P.slice(0, 3).forEach(function (p) {
+    var nn = Math.min(N.length, 2);
+    P.slice(0, 6 - nn).forEach(function (p) {
       var li = el('li'); li.appendChild(link(pick(p, 'title'), safe(p.pubmedUrl) || safe(p.url)));
       li.appendChild(el('small', '', ' · ' + (pick(p, 'journal') || ''))); list.appendChild(li);
     });
-    N.slice(0, 1).forEach(function (n) {
+    N.slice(0, 6 - Math.min(P.length, 6 - nn)).forEach(function (n) {
       var li = el('li'); li.appendChild(link('[' + (pick(n, 'publisher') || '') + '] ' + pick(n, 'title'), safe(n.url))); list.appendChild(li);
     });
     if (!list.children.length) list.appendChild(el('li', '', lang() === 'en' ? 'No items yet today.' : '오늘 추가된 항목이 없습니다.'));
