@@ -277,7 +277,7 @@
   "sidebar.newsFilters": { "ko": "매체·연도 필터", "en": "Source & year filters" },
   "sidebar.personalNews": { "ko": "개인 뉴스", "en": "Personal news" },
   "sidebar.skip": { "ko": "본문으로 바로가기", "en": "Skip to content" },
-  "home.title": { "ko": "소아혈액종양 진료와 연구", "en": "Pediatric Hematology &amp; Oncology Care and Research" },
+  "home.title": { "ko": "소아혈액종양<br>진료와 연구", "en": "Pediatric Hematology &amp; Oncology<br>Care and Research" },
   "home.aboutBtn": { "ko": "소개 보기", "en": "About" },
   "home.today": { "ko": "오늘의 업데이트", "en": "Today's update" },
   "home.todayPapers": { "ko": "새 문헌", "en": "new papers" },
@@ -312,17 +312,65 @@
     "ko": "외부 링크",
     "en": "External Links"
   },
+  "external.group1": {
+    "ko": "진료·보험 기준",
+    "en": "Clinical & reimbursement criteria"
+  },
   "external.hira": {
     "ko": "건강보험심사평가원 암질환 사용약제 및 요법 ↗",
-    "en": "HIRA · Cancer Drugs & Regimens (Korean) ↗"
+    "en": "HIRA · Cancer Drugs & Regimens ↗"
+  },
+  "external.hiraCriteria": {
+    "ko": "건강보험심사평가원 보험인정기준 ↗",
+    "en": "HIRA · Reimbursement Criteria ↗"
+  },
+  "external.koicd": {
+    "ko": "질병분류정보센터 ↗",
+    "en": "Korean Disease Classification Center (KOICD) ↗"
+  },
+  "external.group2": {
+    "ko": "보건의료 빅데이터",
+    "en": "Health data platforms"
+  },
+  "external.hcdl": {
+    "ko": "보건의료 빅데이터 통합 플랫폼 ↗",
+    "en": "MOHW Health & Medical Big Data Platform ↗"
+  },
+  "external.hiraOpen": {
+    "ko": "보건의료빅데이터개방시스템 ↗",
+    "en": "HIRA Healthcare Big Data Hub ↗"
+  },
+  "external.nhiss": {
+    "ko": "건강보험빅데이터플랫폼 ↗",
+    "en": "NHIS National Health Insurance Data Sharing Service ↗"
+  },
+  "external.biobigdata": {
+    "ko": "국가통합바이오빅데이터구축사업단 ↗",
+    "en": "National Project of Bio Big Data ↗"
+  },
+  "external.group3": {
+    "ko": "통계·공공데이터",
+    "en": "Statistics & open data"
+  },
+  "external.kosis": {
+    "ko": "국가통계포털 (KOSIS) ↗",
+    "en": "Korean Statistical Information Service (KOSIS) ↗"
+  },
+  "external.kosisApi": {
+    "ko": "KOSIS 공유서비스 (Open API) ↗",
+    "en": "KOSIS Open API ↗"
+  },
+  "external.dataGo": {
+    "ko": "공공데이터포털 ↗",
+    "en": "Public Data Portal ↗"
+  },
+  "external.group4": {
+    "ko": "도서관",
+    "en": "Library"
   },
   "external.pnuLibrary": {
     "ko": "부산대학교 도서관 ↗",
     "en": "Pusan National University Library ↗"
-  },
-  "external.yuMedicalLibrary": {
-    "ko": "영남대학교 의학도서관 ↗",
-    "en": "Yeungnam University Medical Library ↗"
   },
   "about.downloadCv": {
     "ko": "CV 다운로드 (PDF) ↓",
