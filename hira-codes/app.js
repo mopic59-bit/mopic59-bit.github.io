@@ -6,7 +6,7 @@ const node = (tag, text, cls) => {
 const button = (text, fn, cls) => {const b=node("button",text,cls);b.type="button";b.onclick=fn;return b;};
 const fmt = n => n.toLocaleString("ko-KR");
 const labels = {drug:"약제",fee:"행위 · 검사",material:"치료재료",drg:"포괄수가(DRG)"};
-const types=["전체","약제","행위","검사","치료재료","포괄수가(DRG)"];
+const types=["전체","약제","행위","검사","치료재료","포괄수가(DRG)","백신"];
 let meta={}, coverage, worker, generation=0,pageNum=1, current, openToken=0, autoOpen="";
 const binary = async path => {
   const r=await fetch("data/"+path);
@@ -46,9 +46,17 @@ function run(resetLink=true){
   if(q.start && q.end && q.end<q.start){$("end").setCustomValidity("종료일은 시작일 이후여야 합니다.");$("end").reportValidity();return;}
   if(q.pfrom && q.pto && q.pto<q.pfrom){$("pto").setCustomValidity("연구 종료일은 시작일 이후여야 합니다.");$("pto").reportValidity();return;}
   if(resetLink){autoOpen="";updateUrl(q);}
-  generation++;current=null;$("status").textContent="검색 중";hint("선택한 자료의 코드를 대조하고 있습니다.");
+  generation++;current=null;
+  if(q.kind==="백신"){
+    worker.postMessage({type:"cancel",id:generation});$("summary").textContent="";$("items").replaceChildren();$("pager").replaceChildren();$("status").textContent="백신 검색 중";
+    const id=generation;Vaccine.render(q,$("vaccineHits"),true).then(n=>{if(id===generation)$("status").textContent=q.text?fmt(n)+"개 백신":"예방접종 일정";});
+    return;
+  }
+  $("status").textContent="검색 중";hint("선택한 자료의 코드를 대조하고 있습니다.");
+  if(!q.kind||q.kind==="약제")Vaccine.render(q,$("vaccineHits"),false).catch(()=>{});else $("vaccineHits").replaceChildren();
   worker.postMessage({type:"search",id:generation,query:q});
 }
+function searchVaccines(text){$("q").value=text;const r=document.querySelector('[name=kind][value="백신"]');if(r)r.checked=true;fieldChoices();run();$("resultTitle").scrollIntoView({behavior:"smooth",block:"start"});}
 // 검색 결과 = 급여 기간 지도: 코드마다 급여 목록에 있던 기간을 연도 축 위 막대로 그립니다.
 function yearOf(day){return Number(String(day).slice(0,4));}
 function axisFor(rows,q){
@@ -94,7 +102,7 @@ function renderResults(m) {
   $("summary").textContent=parts.join(" · ");
   if(resultObserver)resultObserver.disconnect();
   summaryQueue.length=0;
-  if(!m.total){$("summary").textContent="";hint(period&&query.ponly?"연구 기간에 급여 목록에 있던 코드가 없습니다. 기간을 넓히거나 ‘이 기간에 있던 코드만’을 꺼 보세요.":"해당 조건에 맞는 코드가 없습니다. 명칭 일부나 성분명으로 검색해 보세요.");return;}
+  if(!m.total){$("summary").textContent="";hint(period&&query.ponly?"연구 기간에 급여 목록에 있던 코드가 없습니다. 기간을 넓히거나 ‘이 기간에 있던 코드만’을 꺼 보세요.":$("vaccineHits").querySelector(".vrow")?"급여 목록에는 해당 코드가 없습니다. 예방 목적 백신은 대부분 비급여이므로 위 ‘예방접종 백신’ 결과를 확인하세요.":"해당 조건에 맞는 코드가 없습니다. 명칭 일부나 성분명으로 검색해 보세요.");return;}
   const filtered=!!(query.start||query.end||query.label);
   const axis=axisFor(m.rows,query);
   $("items").replaceChildren();
@@ -629,9 +637,9 @@ async function init(){
   $("form").addEventListener("reset",()=>setTimeout(()=>fieldChoices(),0));
   $("form").onsubmit=e=>{e.preventDefault();run();};$("end").oninput=$("start").oninput=()=>$("end").setCustomValidity("");$("pto").oninput=$("pfrom").oninput=()=>$("pto").setCustomValidity("");
   $("ponly").onchange=()=>{if(worker&&($("pfrom").value||$("pto").value))run();};
-  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("asof-date").value=$("start").value=$("end").value=$("event").value=$("pfrom").value=$("pto").value="";$("ponly").checked=false;$("summary").textContent="";$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());idle();$("status").textContent="검색 대기";$("q").focus();};
-  $("close").onclick=()=>$("history").close();$("history").onclose=()=>{openToken++;current=null;};$("share").onclick=copyLink;$("board").ontoggle=showBoard;
-  for(const [word,kind] of [["rituximab","약제"],["골수","검사"],["Q2861","행위"],["카테터","치료재료"],["G08100","포괄수가(DRG)"]])$("examples").append(button(word,()=>{$("q").value=word;document.querySelector('[name=kind][value="'+kind+'"]').checked=true;fieldChoices();run();}));
+  $("clear").onclick=()=>{$("form").reset();document.querySelector("[name=kind]").checked=true;$("q").value=$("asof-date").value=$("start").value=$("end").value=$("event").value=$("pfrom").value=$("pto").value="";$("ponly").checked=false;$("summary").textContent="";$("vaccineHits").replaceChildren();$("end").setCustomValidity("");if(worker)worker.postMessage({type:"cancel",id:++generation});updateUrl(takeQuery());idle();$("status").textContent="검색 대기";$("q").focus();};
+  $("close").onclick=()=>$("history").close();$("vClose").onclick=()=>$("vaccineDlg").close();$("history").onclose=()=>{openToken++;current=null;};$("share").onclick=copyLink;$("board").ontoggle=showBoard;
+  for(const [word,kind] of [["rituximab","약제"],["골수","검사"],["Q2861","행위"],["카테터","치료재료"],["G08100","포괄수가(DRG)"],["DTaP","백신"]])$("examples").append(button(word,()=>{$("q").value=word;document.querySelector('[name=kind][value="'+kind+'"]').checked=true;fieldChoices();run();}));
   try{
     if(!window.Worker || !window.DecompressionStream)throw new Error("최신 Chrome, Edge, Safari 또는 Firefox에서 열어 주세요.");
     coverage=await json("coverage.json");const groups=await Promise.all(coverage.groups.map(k=>json(k+".json")));

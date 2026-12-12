@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#142f47"><title>급여코드 이력 검색 | 건강보험 수가 자료</title>
-<meta name="description" content="심평원 약제·행위·검사·치료재료 코드와 시기별 변경 내역, 원자료를 검색합니다.">
+<meta name="description" content="심평원 약제·행위·검사·치료재료 코드와 시기별 변경 내역, 원자료, 예방접종 백신 표준코드와 접종 일정을 검색합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=front-1"><link rel="stylesheet" href="map.css?v=2">
+<link rel="stylesheet" href="style.css?v=front-1"><link rel="stylesheet" href="map.css?v=2"><link rel="stylesheet" href="vaccine.css?v=1">
 </head><body>
 <header><div class="wrap mast"><a class="brand" href="./"><b aria-hidden="true">+</b> 급여코드 자료실</a><nav aria-label="메뉴"><a href="#search">코드 검색</a><a href="#updates">최근 변경</a><a href="#coverage">수록 범위</a><a href="#related">관련 사이트</a><a href="https://hira-drug-history.jaeminlee269.chatgpt.site/">기존 약제 검색</a><a href="/#clinical-tools">진료도구 바로가기</a></nav></div></header>
 <section id="search" class="band"><div class="wrap">
-<h1>급여코드 이력 검색 <small>약제 · 행위 · 검사 · 치료재료 · 포괄수가(DRG)</small></h1>
+<h1>급여코드 이력 검색 <small>약제 · 행위 · 검사 · 치료재료 · 포괄수가(DRG) · 백신</small></h1>
 <form id="form" class="query">
 <fieldset id="types"><legend class="sr">자료 분류</legend></fieldset>
 <label for="q" class="sr">코드, 명칭 또는 성분명</label>
@@ -25,7 +25,7 @@
 <a id="updBanner" class="updbanner" href="#updates" hidden></a>
 </div></section>
 <main class="wrap">
-<section aria-labelledby="resultTitle" class="results"><div class="sectioncap"><h2 id="resultTitle">검색 결과</h2><span id="status" role="status" aria-live="polite">자료 목록을 불러오는 중입니다.</span></div><p id="summary" class="summary"></p><div id="items"></div><div id="pager"></div></section>
+<section aria-labelledby="resultTitle" class="results"><div class="sectioncap"><h2 id="resultTitle">검색 결과</h2><span id="status" role="status" aria-live="polite">자료 목록을 불러오는 중입니다.</span></div><p id="summary" class="summary"></p><div id="vaccineHits" class="vhits"></div><div id="items"></div><div id="pager"></div></section>
 <section id="updates" class="updates" aria-labelledby="updTitle" hidden><div class="sectioncap"><h2 id="updTitle">최근 변경</h2><span id="updDate"></span></div><div id="updBody"></div></section>
 <nav id="related" class="related" aria-labelledby="relTitle"><h2 id="relTitle">관련 사이트</h2><ul>
 <li><a href="https://opendata.hira.or.kr/" target="_blank" rel="noopener"><b>보건의료빅데이터개방시스템</b><small>건강보험심사평가원 · 의료통계·공공데이터</small></a></li>
@@ -40,4 +40,5 @@
 <div class="links"><a href="https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400">심평원 보험인정기준</a><a href="https://www.data.go.kr/data/15021028/openapi.do">공공데이터포털 수가기준정보조회서비스</a><a href="https://github.com/mopic59-bit/mopic59-bit.github.io/tree/main/hira-codes">GitHub 자료와 코드</a></div>
 </section></main><footer><div class="wrap">자료 출처 · 건강보험심사평가원　|　이재민 연구 홈페이지</div></footer>
 <dialog id="history" class="drawer" aria-labelledby="itemName"><div class="dlghead"><span id="itemKind"></span><span class="dlgact"><button id="share" class="textbtn">링크 복사</button><button id="close" aria-label="닫기">닫기</button></span></div><p id="itemCode" class="bigcode"></p><p id="itemIng" class="biging"></p><h2 id="itemName"></h2><p id="hstatus" class="dsub"></p><div id="timeline"></div></dialog>
-<script src="events.js?v=map-1" defer></script><script src="fields.js" defer></script><script src="schedule-history.js?v=2" defer></script><script src="drug-history.js?v=2" defer></script><script src="app.js?v=map-2" defer></script></body></html>
+<dialog id="vaccineDlg" class="drawer vdlg" aria-labelledby="vName"><div class="dlghead"><span>예방접종 백신 · 의약품 표준코드</span><span class="dlgact"><button id="vClose" aria-label="닫기">닫기</button></span></div><p id="vCode" class="bigcode"></p><h2 id="vName"></h2><div id="vBody"></div></dialog>
+<script src="events.js?v=map-1" defer></script><script src="fields.js" defer></script><script src="schedule-history.js?v=2" defer></script><script src="drug-history.js?v=2" defer></script><script src="vaccine.js?v=1" defer></script><script src="app.js?v=vac-1" defer></script></body></html>
