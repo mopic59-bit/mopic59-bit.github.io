@@ -1,0 +1,61 @@
+name: HIRA new files to Dropbox
+# 매주 월요일 09:00(한국 시간)에 심평원 자료실·약제급여목록표의 새 게시물을 확인하고,
+# 첨부파일을 Dropbox /200_심평원빅데이터신청 의 분류 폴더에 저장합니다. 사이트 데이터는 바꾸지 않습니다.
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [hira-dropbox]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: hira-dropbox
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+      DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+      DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dropbox 연결 정보 읽기
+        working-directory: hira-codes
+        run: |
+          if [ -z "$DROPBOX_REFRESH_TOKEN" ] && [ -f tools/dropbox-token.enc ] && [ -n "$DROPBOX_APP_SECRET" ]; then
+            token=$(openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -base64 -A -pass env:DROPBOX_APP_SECRET -in tools/dropbox-token.enc)
+            echo "::add-mask::$token"
+            echo "DROPBOX_REFRESH_TOKEN=$token" >> "$GITHUB_ENV"
+          fi
+      - name: 새 게시물 확인 (자료실, 약제급여목록표)
+        working-directory: hira-codes
+        run: python tools/update_register.py --report "$RUNNER_TEMP/new-posts.json"
+      - name: 첨부파일을 Dropbox에 저장
+        id: save
+        working-directory: hira-codes
+        run: |
+          python tools/save_to_dropbox.py --report "$RUNNER_TEMP/new-posts.json" --summary "$RUNNER_TEMP/dropbox.md" | tee "$RUNNER_TEMP/save.txt"
+          [ -f "$RUNNER_TEMP/dropbox.md" ] && cat "$RUNNER_TEMP/dropbox.md" >> "$GITHUB_STEP_SUMMARY"
+          if grep -qE "^(SAVED|FAILED)=[1-9]" "$RUNNER_TEMP/save.txt"; then echo "notify=1" >> "$GITHUB_OUTPUT"; fi
+      - name: 저장 결과 알림 (GitHub 이슈)
+        if: steps.save.outputs.notify == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="심평원 새 파일 Dropbox 저장 $(TZ=Asia/Seoul date +%F)"
+          python - "$title" "$RUNNER_TEMP/dropbox.md" > "$RUNNER_TEMP/issue.json" <<'PY'
+          import json, sys
+          body = open(sys.argv[2], encoding="utf8").read().replace("[", "\\[").replace("]", "\\]")
+          body += "\n실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n"
+          print(json.dumps({"title": sys.argv[1], "body": body[:60000]}, ensure_ascii=False))
+          PY
+          gh api "repos/${{ github.repository }}/issues" --input "$RUNNER_TEMP/issue.json" --jq .html_url
