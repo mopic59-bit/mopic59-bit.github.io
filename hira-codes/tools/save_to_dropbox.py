@@ -143,7 +143,10 @@ def main():
                 listings[folder] = box.listing(folder)
             have = {e["content_hash"] for e in listings[folder]}
             names = {e["name"].lower() for e in listings[folder]}
-            items, status = attachments(post)
+            try:
+                items, status = attachments(post)
+            except OSError as exc:
+                items, status = [], f"게시물 확인 실패: {exc}"
             if not items:
                 failed.append(f"{post['id']} {post['title'][:60]} — 첨부 없음 ({status})")
                 continue
@@ -161,6 +164,8 @@ def main():
                     skipped.append(f"{folder_name}/{item[0]}")
                     continue
                 original = file.name.split("_", 3)[-1]  # download() names files stamp_id_apndNo_name
+                if "+" in original and " " not in original:  # HIRA sends form-encoded names (공백 → +)
+                    original = original.replace("+", " ")
                 if post.get("board") == "약제급여목록표":
                     name = clean(f"{post['id']}_{original}")
                 else:
@@ -178,6 +183,15 @@ def main():
                 listings[folder].append({"name": name, "content_hash": digest})
                 saved.append(f"{folder_name}/{meta.get('name', name)}")
                 print(" 저장", folder_name, meta.get("name", name), flush=True)
+    if dry:
+        lines = ["## Dropbox 연결 전 확인 (저장하지 않음)", ""] + [f"- 받을 파일: {x.replace(' (연결 전, 저장 안 함)', '')}" for x in saved]
+        lines += [f"- 확인 필요: {x}" for x in failed]
+        print("\n".join(lines))
+        if args.summary:
+            args.summary.write_text("\n".join(lines) + "\n", encoding="utf8")
+        print("SAVED=0")
+        print(f"FAILED={len(failed)}")
+        return
     lines = [f"## Dropbox 저장 ({args.root})", ""]
     lines += [f"- 저장: {s}" for s in saved] or ["- 새로 저장한 파일 없음"]
     lines += [f"- 이미 있음: {s}" for s in skipped]
