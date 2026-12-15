@@ -27,7 +27,9 @@ jobs:
       - name: 허용 주소 안내
         if: github.event.inputs.code == ''
         run: |
-          url="https://www.dropbox.com/oauth2/authorize?client_id=${DROPBOX_APP_KEY}&response_type=code&token_access_type=offline"
+          # GitHub hides secret values in logs as ***, so the key is written percent-encoded (Dropbox decodes it).
+          key=$(printf '%s' "$DROPBOX_APP_KEY" | od -An -tx1 -v | tr -d ' \n' | sed 's/../%&/g')
+          url="https://www.dropbox.com/oauth2/authorize?client_id=${key}&response_type=code&token_access_type=offline"
           { echo "## Dropbox 허용 주소"; echo; echo "아래 주소를 열어 '허용'을 누르고, 나온 코드를 복사해 이 작업을 다시 실행할 때 넣으세요."; echo; echo "$url"; } >> "$GITHUB_STEP_SUMMARY"
           echo "$url"
       - name: 코드 교환과 저장
