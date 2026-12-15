@@ -1,0 +1,55 @@
+name: Dropbox 연결
+# 1) 코드 없이 실행하면 Dropbox 허용 주소를 실행 요약에 보여 줍니다.
+# 2) 그 주소에서 '허용'을 누르고 받은 코드를 넣어 다시 실행하면 연결 정보를 암호화해 저장합니다.
+#    (암호 키는 저장소 비밀값 DROPBOX_APP_SECRET 이며, 코드는 한 번 쓰면 다시 쓸 수 없습니다.)
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: 'Dropbox에서 받은 코드 (처음에는 비워 두고 실행)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    env:
+      DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+      DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 비밀값 확인
+        run: |
+          if [ -z "$DROPBOX_APP_KEY" ] || [ -z "$DROPBOX_APP_SECRET" ]; then
+            echo "::error::저장소 Settings > Secrets and variables > Actions 에 DROPBOX_APP_KEY, DROPBOX_APP_SECRET 을 먼저 넣어 주세요."; exit 1
+          fi
+      - name: 허용 주소 안내
+        if: github.event.inputs.code == ''
+        run: |
+          url="https://www.dropbox.com/oauth2/authorize?client_id=${DROPBOX_APP_KEY}&response_type=code&token_access_type=offline"
+          { echo "## Dropbox 허용 주소"; echo; echo "아래 주소를 열어 '허용'을 누르고, 나온 코드를 복사해 이 작업을 다시 실행할 때 넣으세요."; echo; echo "$url"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "$url"
+      - name: 코드 교환과 저장
+        if: github.event.inputs.code != ''
+        env:
+          CODE: ${{ github.event.inputs.code }}
+        run: |
+          echo "::add-mask::$CODE"
+          resp=$(curl -sS https://api.dropboxapi.com/oauth2/token -d grant_type=authorization_code --data-urlencode "code=$CODE" -u "$DROPBOX_APP_KEY:$DROPBOX_APP_SECRET")
+          token=$(printf '%s' "$resp" | python3 -c "import json,sys; print(json.load(sys.stdin).get('refresh_token',''))")
+          if [ -z "$token" ]; then
+            echo "::error::코드 교환 실패: $(printf '%s' "$resp" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('error_description') or d.get('error'))")"; exit 1
+          fi
+          echo "::add-mask::$token"
+          printf '%s' "$token" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -base64 -A -pass env:DROPBOX_APP_SECRET -out hira-codes/tools/dropbox-token.enc
+          access=$(curl -sS https://api.dropboxapi.com/oauth2/token -d grant_type=refresh_token --data-urlencode "refresh_token=$token" -u "$DROPBOX_APP_KEY:$DROPBOX_APP_SECRET" | python3 -c "import json,sys; print(json.load(sys.stdin)['access_token'])")
+          echo "::add-mask::$access"
+          curl -sS -X POST https://api.dropboxapi.com/2/files/get_metadata -H "Authorization: Bearer $access" -H "Content-Type: application/json" \
+            --data '{"path":"/200_심평원빅데이터신청"}' | python3 -c "import json,sys; d=json.load(sys.stdin); print('Dropbox 폴더 확인:', d.get('path_display') or d)"
+          git config user.name "Dropbox connect"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hira-codes/tools/dropbox-token.enc
+          git commit -q -m "Store encrypted Dropbox connection for the weekly file save"
+          git push -q origin "HEAD:${{ github.ref_name }}"
+          echo "## Dropbox 연결 완료" >> "$GITHUB_STEP_SUMMARY"
