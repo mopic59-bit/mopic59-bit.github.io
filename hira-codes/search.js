@@ -7,11 +7,27 @@ const routing = new Map();
 function normalize(value) {
   return String(value || "").normalize("NFKC").toLocaleLowerCase().replace(/[\s·ㆍ_-]+/g, "");
 }
+// One file is retried up to 3 times (timeout 30 s each) so a single network blip
+// among the hundreds of shard requests no longer ends the whole search.
 async function get(url) {
-  const response = await fetch(folder + url);
-  if (!response.ok) throw new Error("자료 파일 수신 실패 (" + response.status + ")");
-  if (!url.endsWith(".bin")) return response.json();
-  return new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).json();
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise(r => setTimeout(r, 800 * attempt));
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(folder + url, {signal: controller.signal, cache: attempt ? "reload" : "default"});
+      if (!response.ok) {
+        lastError = new Error("자료 파일 수신 실패 (" + response.status + ")");
+        if (response.status === 404) { lastError = new Error("자료가 방금 갱신되었습니다. 페이지를 새로 고친 뒤"); break; }
+        continue;
+      }
+      if (!url.endsWith(".bin")) return await response.json();
+      return await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).json();
+    } catch (error) {
+      lastError = controller.signal.aborted ? new Error("자료 파일 수신 시간 초과") : error;
+    } finally { clearTimeout(timer); }
+  }
+  throw lastError;
 }
 async function index(part) {
   if (cache.has(part)) {

@@ -653,7 +653,7 @@ async function init(){
     $("event").append(details);
     const ul=node("ul");coverage.notes.forEach(t=>ul.append(node("li",t)));$("notes").replaceChildren(ul);
     if(coverage.edition==="quick"){const progress=node("p");progress.append("현재 우선 공개판입니다. ",link("전체 기간 자료 수집 진행 상황","https://github.com/mopic59-bit/mopic59-bit.github.io/actions/workflows/hira-public-build.yml"));$("notes").prepend(progress);}
-    worker=new Worker("search.js?v=map-1");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
+    worker=new Worker("search.js?v=retry-1");worker.onmessage=({data:m})=>{if(m.id!==generation)return;
       if(m.type==="progress")$("status").textContent="검색 중 "+Math.round(m.completed/m.total*100)+"%";
       if(m.type==="results")renderResults(m);
       if(m.type==="file"){const url=URL.createObjectURL(m.blob),a=node("a");a.href=url;a.download="HIRA_코드검색_"+koreaDay()+"."+m.format;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
