@@ -34,10 +34,35 @@
       var d = el('div'); d.appendChild(link(pick(n, 'title'), safe(n.url))); d.appendChild(el('small', '', ' · ' + (pick(n, 'publisher') || ''))); li.appendChild(d); newsList.appendChild(li);
     });
   }
+  // Same source and order as personal.html (orcid-live.js): ORCID record, then publisher-only papers from papers.js.
+  var ORCID = '0000-0001-6822-1051', orcidKey = 'orcid-' + ORCID, orcidPapers = null;
+  try { var c = JSON.parse(localStorage.getItem(orcidKey)); if (c && Array.isArray(c.papers)) orcidPapers = c.papers; } catch (e) {}
+  function dateKey(p) { var s = (p.date || String(p.year || 0)).split('-'); return Number(s[0] || 0) * 10000 + Number(s[1] || 0) * 100 + Number(s[2] || 0); }
+  function myPapers() {
+    var base = typeof publications === 'undefined' ? [] : publications;
+    if (!orcidPapers) return base.slice();
+    var dois = {}; orcidPapers.forEach(function (p) { if (p.doi) dois[p.doi.toLowerCase()] = 1; });
+    return orcidPapers.concat(base.filter(function (p) { return p.publisher && p.doi && !dois[p.doi.toLowerCase()]; }));
+  }
+  function loadOrcid() {
+    fetch('https://pub.orcid.org/v3.0/' + ORCID + '/works', { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data || !Array.isArray(data.group)) return;
+      var old = orcidPapers || [];
+      orcidPapers = data.group.map(function (g) {
+        var s = g['work-summary'].slice().sort(function (a, b) { return Number(b['display-index']) - Number(a['display-index']); })[0];
+        var d = s['publication-date'] || {}, parts = ['year', 'month', 'day'].map(function (k) { return (d[k] && d[k].value) || ''; });
+        var ids = (g['external-ids'] && g['external-ids']['external-id']) || [];
+        var doi = (ids.filter(function (i) { return i['external-id-type'] === 'doi'; })[0] || {})['external-id-value'] || '';
+        var prev = old.filter(function (p) { return p.putCode === s['put-code'] || (doi && (p.doi || '').toLowerCase() === doi.toLowerCase()); })[0];
+        return { year: Number(parts[0]), date: parts.filter(Boolean).map(function (x) { return x.padStart(2, '0'); }).join('-'), title: s.title.title.value, authors: (prev && prev.authors) || '', journal: (s['journal-title'] && s['journal-title'].value) || '', doi: doi, putCode: s['put-code'], type: s.type };
+      });
+      mine();
+    }).catch(function () {});
+  }
   function mine() {
-    var list = document.getElementById('home-mine'); if (!list || typeof publications === 'undefined') return;
+    var list = document.getElementById('home-mine'); if (!list) return;
     list.replaceChildren();
-    publications.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).slice(0, 4).forEach(function (p) {
+    myPapers().sort(function (a, b) { return dateKey(b) - dateKey(a) || (a.title || '').localeCompare(b.title || ''); }).slice(0, 4).forEach(function (p) {
       var li = el('li'); li.appendChild(el('time', '', String(p.year || '')));
       var d = el('div'); var doi = p.doi ? 'https://doi.org/' + p.doi : '';
       d.appendChild(link(p.title, safe(doi) || safe(p.publisher))); d.appendChild(el('small', '', ' · ' + (p.journal || '').split(/\s\d/)[0])); li.appendChild(d); list.appendChild(li);
@@ -55,7 +80,7 @@
     }).catch(function () {});
   }
   function relang() { document.querySelectorAll('[data-tool-status]').forEach(function (n) { if (n.dataset.ko) n.textContent = lang() === 'en' ? n.dataset.en : n.dataset.ko; }); today(); mine(); }
-  function start() { today(); mine(); statuses(); }
+  function start() { today(); mine(); statuses(); loadOrcid(); }
   window.addEventListener('lab-language-change', relang);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
